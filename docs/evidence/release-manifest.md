@@ -6,7 +6,7 @@ Date: 10 December 2026. State: **SOFT_FORMS_LOCAL_APP_RUNNING / NOT_READY_FOR_PI
 |---|---|
 | Candidate / commands / findings | [Softer forms report](../release/checkpoint07-soft-forms.md) and [current machine summary](../release/checkpoint07-soft-forms-verification.json) |
 | Implementation inventory hash | See current machine summary and `artifacts/quality/soft-forms-candidate-files.json` |
-| Commit / external CI | Unavailable in extracted workspace / not executed |
+| Commit / external CI | Private [zahid162514/NIAWMS](https://github.com/zahid162514/NIAWMS), `main`; initial source commit `9fec8d7e394cf03e4ebaa5fbe29f878e39ea7eb7`. [Hosted verification](https://github.com/zahid162514/NIAWMS/actions/runs/48540664020) started and was in progress at publication; success not yet claimed. Publication-note commits may follow without implementation changes |
 | Published artifact hash | NOT PRODUCED; no deployment artifact acceptance claimed |
 | Last migration | `20261115192629_ImportProvenanceAndReportIndexes` |
 | Generated migration SQL SHA-256 | `a01cc7df10e139cf8e5549dee98fb46aef287279761c76bc2bd735ecfe087549` |
