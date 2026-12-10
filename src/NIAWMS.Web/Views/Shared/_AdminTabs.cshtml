@@ -1,0 +1,11 @@
+@{
+    var action=ViewContext.RouteData.Values["action"]?.ToString();
+    var section=WorkspaceNavigation.Section("Admin",action);
+    string? Active(string key) => section==key ? "is-active" : null;
+    string? Current(string a) => action==a && Context.Request.Method=="GET" ? "page" : null;
+}
+<nav class="admin-tabs" aria-label="Administration">
+    <a asp-controller="Admin" asp-action="Accounts" class="@(Active("accounts"))" aria-current="@(Current("Accounts"))">Accounts</a>
+    <a asp-controller="Admin" asp-action="Organization" class="@(Active("organization"))" aria-current="@(Current("Organization"))">Organization</a>
+    <a asp-controller="Admin" asp-action="Audit" class="@(Active("audit"))" aria-current="@(Current("Audit"))">Security audit</a>
+</nav>

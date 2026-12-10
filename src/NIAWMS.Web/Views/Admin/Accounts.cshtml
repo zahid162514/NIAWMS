@@ -1,0 +1,50 @@
+@model AccountsPage
+@{
+    ViewData["Title"]="Accounts";
+    var query=Model.Query ?? new AdminDirectoryQuery();
+    var create=Model.Draft as CreateAccountInput ?? new CreateAccountInput();
+    var createInvalid=Model.Action=="CreateAccount";
+    var mode=Model.Action switch {"CreateAccount"=>"create","ChangeAccess"=>"access","IssueReset"=>"password","ResetMfa"=>"mfa",_=>query.Mode};
+    var target=Model.Target ?? query.Selected;
+    var account=target is {} id ? Model.Accounts.FirstOrDefault(x=>x.Id==id) : null;
+    var editing=mode is "access" or "password" or "mfa";
+    var results=query.Slice(Model.Accounts.Where(x=>query.Matches(x.IsActive,x.UserName,string.Join(" ",x.Roles.Select(IdentityPresentation.Role)))));
+    ViewData["ValidationPrefix"]=createInvalid?"create-":Model.Action+"-"+Model.Target+"-";
+}
+<div class="page-heading"><partial name="_PageHeadingText" model='@(new PageHeadingText("Administration", "People & access", "Manage accounts, roles and credential recovery."))' />@if(mode!="create"){<a class="button button--primary" asp-action="Accounts" asp-route-mode="create">Create account</a>}</div>
+<partial name="_AdminTabs" /><partial name="_AdminFeedback" />@{ ViewData["ValidationTargets"] = createInvalid ? new string[] { "UserName", "InitialPassword", "EmployeeId", "Roles" } : account is null ? Array.Empty<string>() : Model.Action=="ChangeAccess" ? new string[] { "IsActive", "Roles", "Reason" } : Model.Action=="IssueReset" ? new string[] { "Reason" } : Model.Action=="ResetMfa" ? new string[] { "Reason", "identityVerified" } : Array.Empty<string>(); }<partial name="_AssetValidation" />
+@if(mode=="create"){
+<section class="panel admin-card admin-editor" id="create-account">
+    <h2>Create a managed account</h2><p>Business roles require an active employee link. Share the initial password privately; the user must change it at first sign-in.</p>
+    <form asp-action="CreateAccount" method="post" class="identity-form account-create-form">
+        <div class="field"><label for="create-UserName">Username</label><input id="create-UserName" name="UserName" value="@create.UserName" maxlength="160" autocomplete="off" required aria-invalid="@(createInvalid?Html.Invalid("UserName"):null)" aria-describedby="create-UserName-error" />@Html.IdentityFieldError("UserName","create-",createInvalid)</div>
+        <div class="field"><label for="create-InitialPassword">Initial password</label><input id="create-InitialPassword" name="InitialPassword" type="password" minlength="14" maxlength="256" autocomplete="new-password" required aria-invalid="@(createInvalid?Html.Invalid("InitialPassword"):null)" aria-describedby="create-password-help create-InitialPassword-error" />@Html.IdentityFieldError("InitialPassword","create-",createInvalid)<p id="create-password-help" class="field-help">At least 14 characters. Choose a long, unique passphrase. Re-enter after an unsuccessful attempt.</p></div>
+        <div class="field field--wide"><label for="create-EmployeeId">Employee</label><select id="create-EmployeeId" data-entity-select name="EmployeeId" aria-invalid="@(createInvalid?Html.Invalid("EmployeeId"):null)" aria-describedby="create-EmployeeId-error"><option value="">Administrator without employee link</option>@foreach(var employee in Model.Organization.Employees.Where(x=>x.IsActive && x.UserId is null)){<option value="@employee.Id" selected="@(create.EmployeeId==employee.Id)">@employee.Code · @employee.Name</option>}</select>@Html.IdentityFieldError("EmployeeId","create-",createInvalid)</div>
+        <fieldset class="role-options" id="create-Roles" tabindex="-1" aria-describedby="create-Roles-error"><legend>Roles</legend>@foreach(var role in Roles.All){<label class="check-label" for="create-@role"><input id="create-@role" name="Roles" type="checkbox" value="@role" checked="@create.Roles.Contains(role)" />@IdentityPresentation.Role(role)</label>}</fieldset>@Html.IdentityFieldError("Roles","create-",createInvalid)
+        <div class="form-actions"><button class="button button--primary" type="submit">Create managed account</button><a class="button button--secondary" asp-action="Accounts">Cancel and return</a></div>
+    </form>
+</section>
+}else if(editing){
+    if(account is not null){<partial name="_AccountEditor" model="@(new AccountEditor(account,mode,Model.Draft,Model.Action is not null))" />}
+    else{<section class="panel empty-state"><h2>Account not in the loaded directory</h2><p>Reload the directory before editing. No further action is available from this screen.</p><a class="button button--secondary" asp-action="Accounts">Return to accounts</a></section>}
+}else{
+<section class="admin-overview" aria-label="Loaded account totals">
+    <div class="panel"><span>Loaded accounts</span><strong>@Model.Accounts.Count</strong></div><div class="panel"><span>Active</span><strong>@Model.Accounts.Count(x=>x.IsActive)</strong></div><div class="panel"><span>MFA not enrolled (active)</span><strong>@Model.Accounts.Count(x=>x.IsActive && !x.MfaEnabled)</strong></div>
+</section>
+<section class="panel admin-directory">
+    <h2>Account directory</h2><p class="admin-help">Search and pagination cover up to 100 loaded accounts, not the entire database.</p>
+    <form asp-action="Accounts" method="get" class="admin-filter directory-toolbar">
+        <div class="field"><label for="account-search">Username or role</label><input id="account-search" name="search" value="@query.Search" maxlength="160" type="search" /></div>
+        <div class="field"><label for="account-state">Account state</label><select id="account-state" name="state"><option value="all" selected="@(query.State=="all")">All states</option><option value="active" selected="@(query.State=="active")">Active</option><option value="inactive" selected="@(query.State=="inactive")">Disabled</option></select></div>
+        <button type="submit" class="button button--primary">Search</button><a class="button button--tertiary" asp-action="Accounts">Clear filters</a>
+    </form>
+    @if(results.Rows.Count==0){<div class="empty-state"><h3>@(results.Total>0?"No accounts on this page":Model.Accounts.Count==0?"No accounts loaded":"No matching accounts")</h3><a asp-action="Accounts">Reset directory</a></div>}
+    else{
+        <partial name="_DirectoryScrollHint" />
+        <div class="directory-scroll" role="region" aria-label="Account directory" tabindex="0"><table class="directory-table"><caption class="sr-only">Loaded accounts</caption><thead><tr><th scope="col">Username</th><th scope="col">Roles</th><th scope="col">Access</th><th scope="col">Security</th><th scope="col">Action</th></tr></thead><tbody>
+        @foreach(var row in results.Rows){<tr><td><strong>@row.UserName</strong></td><td>@string.Join(" · ",row.Roles.Select(IdentityPresentation.Role))</td><td><span class="status @(row.IsActive?"status--success":"status--danger")">@(row.IsActive?"Active":"Disabled")</span></td><td><span class="status @(row.MfaEnabled?"status--success":"status--warning")">@(row.MfaEnabled?"MFA enabled":"MFA not enrolled")</span>@if(row.MustChangePassword){<small>Password change required</small>}</td><td><a class="button button--secondary" asp-action="Accounts" asp-route-mode="access" asp-route-selected="@row.Id" aria-label="Manage @row.UserName">Manage</a></td></tr>}
+        </tbody></table></div>
+    }
+    <partial name="_DirectoryPagination" model='@(DirectoryPagination.Create(results,"Accounts","Account pages",("search",query.Search),("state",query.State)))' />
+</section>
+}

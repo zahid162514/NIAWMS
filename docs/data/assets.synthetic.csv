@@ -1,0 +1,3 @@
+SourceKey,ItemCode,AssetTag,SerialNumber,Make,Model,LocationCode,Condition
+asset-001,CAMERA,SYNTH-IMPORT-001,SYNTHETIC-IMPORT-001,Demo,Field camera,A,Good
+asset-002,LAPTOP,SYNTH-IMPORT-002,SYNTHETIC-IMPORT-002,Demo,Newsroom laptop,A,Fair

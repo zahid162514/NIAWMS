@@ -1,0 +1,17 @@
+@{
+    var targets = ViewData["ValidationTargets"] as string[] ?? Array.Empty<string>();
+    var prefix = ViewData["ValidationPrefix"]?.ToString() ?? "";
+}
+@if(!ViewData.ModelState.IsValid){
+    <div class="feedback feedback--error validation-summary" role="alert" tabindex="-1" data-focus-on-load>
+        <h2>Check the information</h2>
+        <p>Correct the highlighted fields or follow the recovery guidance below.</p>
+        <ul>@foreach(var entry in ViewData.ModelState.Where(x => x.Value?.Errors.Count > 0)){
+            @foreach(var error in entry.Value!.Errors){
+                var message=string.IsNullOrWhiteSpace(error.ErrorMessage)?"Check the entered value or review the current record.":error.ErrorMessage;
+                var target=targets.FirstOrDefault(x=>string.Equals(x,entry.Key,StringComparison.OrdinalIgnoreCase));
+                <li>@if(target is not null){<a href="#@(prefix+target)">@message</a>}else{@message}</li>
+            }
+        }</ul>
+    </div>
+}

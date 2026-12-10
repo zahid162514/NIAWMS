@@ -1,0 +1,14 @@
+@model StockPostInput
+@{ViewData["Title"]="Confirm posting outcome";var issue=ViewData["Issue"] is true;var rejected=ViewData["Rejected"] is true;}
+<section class="panel stock-post"><p class="eyebrow">@(rejected?"Posting needs attention":"Posting outcome unconfirmed")</p><h1>@(rejected?"Posting rejected":"Posting outcome not confirmed")</h1><p>Original submission retained.</p>
+@if(rejected){<div asp-validation-summary="All" class="feedback feedback--error validation-summary" role="alert" tabindex="-1" data-focus-on-load></div><p>The posting was rejected. Restore the item's eligibility before retrying this exact submission, or review the failed information and deliberately start a new transaction.</p>}
+else{<partial name="_UnconfirmedNotice" />}
+<p>A matching retry returns the original movement if it already committed. No second posting is created for that same operation key and information.</p>
+<dl class="identity-list"><dt>Operation</dt><dd>@(issue?"Issue":"Receipt")</dd><dt>Item identifier</dt><dd><code>@Model.ItemId</code></dd><dt>Location identifier</dt><dd><code>@Model.LocationId</code></dd><dt>Quantity</dt><dd>@Model.Quantity</dd></dl><partial name="_OperationRecoveryDetails" model="@Model.OperationKey" />
+<dl class="identity-list">@if(issue){<dt>Employee recipient identifier</dt><dd>@(Model.RecipientEmployeeId?.ToString()??"None")</dd><dt>Department recipient identifier</dt><dd>@(Model.RecipientDepartmentId?.ToString()??"None")</dd><dt>Reason</dt><dd>@Model.Reason</dd>}else{<dt>Business reference</dt><dd>@Model.Reference</dd><dt>Business date</dt><dd>@Model.BusinessDate?.ToString("yyyy-MM-dd") (Asia/Dhaka)</dd>}</dl>
+<form method="post" asp-action="@(issue?"Issue":"Receive")" class="identity-form">
+<input type="hidden" name="ItemId" value="@Model.ItemId" /><input type="hidden" name="LocationId" value="@Model.LocationId" /><input type="hidden" name="OperationKey" value="@Model.OperationKey" /><input type="hidden" name="Quantity" value="@(Model.Quantity is {} q?StockPresentation.InputQuantity(q):null)" /><input type="hidden" name="Reference" value="@Model.Reference" /><input type="hidden" name="BusinessDate" value="@Model.BusinessDate?.ToString("yyyy-MM-dd")" /><input type="hidden" name="Reason" value="@Model.Reason" /><input type="hidden" name="RecipientEmployeeId" value="@Model.RecipientEmployeeId" /><input type="hidden" name="RecipientDepartmentId" value="@Model.RecipientDepartmentId" />
+<div class="form-actions"><button class="button button--primary" type="submit">Retry exact submission</button><a class="text-link" asp-action="Movements">Check posted history</a></div>
+</form><p class="divider-note">Do not start a new transaction until the outcome of this one is known. If recovery needs support, provide the operation key through your approved internal channel.</p></section>
+
+

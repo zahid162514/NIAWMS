@@ -1,0 +1,14 @@
+@model LoginInput
+@{ ViewData["Title"]="Sign in"; }
+<p class="auth-stage">Account access</p><h1>Sign in to your workspace</h1>
+<p class="auth-intro">Use the account provided by your administrator.</p>
+@if(TempData["AuthNotice"] is string notice){<div class="feedback feedback--success" role="status">@notice</div>}
+@{ ViewData["ValidationTargets"] = new string[] { "UserName", "Password" }; }<partial name="_AssetValidation" />
+<form method="post" asp-action="Login" class="identity-form">
+    <input asp-for="ReturnUrl" type="hidden" />
+    <div class="field"><label asp-for="UserName">Username</label><input asp-for="UserName" autocomplete="username" maxlength="160" required aria-invalid="@Html.Invalid("UserName")" aria-describedby="UserName-error" /><span id="UserName-error" asp-validation-for="UserName" class="field-error"></span></div>
+    <div class="field"><label for="Password">Password</label><div class="auth-password-field"><input id="Password" name="Password" type="password" autocomplete="current-password" maxlength="256" required aria-invalid="@Html.Invalid("Password")" aria-describedby="Password-error" /><partial name="_PasswordToggle" model='@("Password")' /></div><span id="Password-error" asp-validation-for="Password" class="field-error"></span></div>
+    <button class="button button--primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+</form>
+<div class="auth-help"><h2>Need help signing in?</h2><p>Contact your administrator for account access or a password reset token.</p><a class="text-link" asp-action="ResetPassword">I have a reset token <span aria-hidden="true">→</span></a></div>
+

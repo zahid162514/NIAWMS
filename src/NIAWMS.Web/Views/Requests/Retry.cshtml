@@ -1,0 +1,8 @@
+@model RequestRetry
+@{ViewData["Title"]="Request outcome not confirmed";}
+<div class="page-heading"><partial name="_PageHeadingText" model='@(new PageHeadingText("Equipment request", "Outcome not confirmed", "The connection ended before confirmation. This operation may already have completed."))' /></div>
+<section class="panel request-retry"><partial name="_UnconfirmedNotice" /><h2>Retry the original operation</h2><p>Intended action: <strong>@RequestPresentation.ActionLabel(Model.Action,Model.Input?.Approve)</strong></p>
+<form method="post" asp-action="@Model.Action" asp-route-id="@(Model.Action=="Save"?null:Model.Id)" class="identity-form">
+@if(Model.Draft is {} d){<input type="hidden" name="Id" value="@d.Id" /><input type="hidden" name="AssetId" value="@d.AssetId" /><input type="hidden" name="Purpose" value="@d.Purpose" /><input type="hidden" name="From" value="@d.From" /><input type="hidden" name="Due" value="@d.Due" /><input type="hidden" name="Version" value="@d.Version" /><input type="hidden" name="OperationKey" value="@d.OperationKey" /><dl class="identity-list"><dt>Purpose</dt><dd>@d.Purpose</dd><dt>Dates (Dhaka)</dt><dd>@d.From → @d.Due</dd></dl>}
+@if(Model.Input is {} i){<input type="hidden" name="Version" value="@i.Version" /><input type="hidden" name="OperationKey" value="@i.OperationKey" /><input type="hidden" name="Reason" value="@i.Reason" /><input type="hidden" name="Approve" value="@i.Approve?.ToString().ToLowerInvariant()" /><dl class="identity-list"><dt>Original reason</dt><dd class="request-purpose">@i.Reason</dd></dl>}
+<button class="button button--primary" type="submit">Retry original operation</button></form></section>

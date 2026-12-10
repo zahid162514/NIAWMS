@@ -1,0 +1,6 @@
+@model MaintenanceRetry
+@{var i=Model.Input;var ticket=Model.Action is "Note" or "Inspect" or "Close";}
+<section class="panel review-section maintenance-rejected"><h2>Original attempted action</h2><p>The action was not accepted. Review the current record before resubmitting.</p>
+<dl class="identity-list"><dt>Action</dt><dd>@Model.Action</dd><dt>Notes</dt><dd>@i.Notes</dd>@if(i.Outcome is {} outcome){<dt>Inspection</dt><dd>@outcome</dd>}@if(i.Condition is {} condition){<dt>Condition</dt><dd>@condition</dd>}</dl>
+<details><summary>Original transaction details</summary><dl class="identity-list"><dt>Operation key</dt><dd><code>@i.OperationKey</code></dd><dt>Asset version</dt><dd><code>@i.AssetVersion</code></dd><dt>Ticket version</dt><dd><code>@i.TicketVersion</code></dd></dl></details>
+<a class="button button--secondary" asp-action="@(ticket?"Ticket":"Asset")" asp-route-id="@Model.Id">Reload latest service state</a></section>

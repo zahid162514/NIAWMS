@@ -1,0 +1,4 @@
+@model ReviewLifecycle
+<ol class="review-lifecycle" aria-label="Review lifecycle">
+@foreach(var step in Model.Steps){<li class="review-step review-step--@step.Tone" aria-current="@(step.Current?"step":null)"><span class="review-step-marker" aria-hidden="true">@step.Number</span><div><strong>@step.Label</strong><small>@(step.At is {} at?at.ToOffset(TimeSpan.FromHours(6)).ToString("dd MMM yyyy HH:mm")+" Dhaka":step.Current?"Current stage":"Not reached")</small></div></li>}
+</ol>

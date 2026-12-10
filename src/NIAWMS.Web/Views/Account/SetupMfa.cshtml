@@ -1,0 +1,16 @@
+@model MfaSetup
+@{ ViewData["Title"]="Set up authenticator"; var qr = AuthenticatorQr.Create(Model.Uri); }
+<p class="auth-stage">Account security · Setup 2 of 3</p>
+<h1>Add your authenticator</h1>
+<p class="auth-intro">Add NIAWMS to your authenticator app, then enter the current code to confirm enrollment.</p>
+<ol class="auth-steps" aria-label="Authenticator setup progress"><li><span>1</span> Prepare</li><li aria-current="step"><span>2</span> Verify</li><li><span>3</span> Save codes</li></ol>
+@{ ViewData["ValidationTargets"] = new string[] { "code" }; }<partial name="_AssetValidation" />
+<div class="secret-panel auth-enrollment">
+    <p class="field-help">NIAWMS · @User.Identity?.Name</p>
+    @if(qr is not null){<details><summary>Reveal private setup QR code</summary><p class="field-help">Scan with your authenticator app. Do not share this QR code.</p><svg class="auth-qr" role="img" aria-label="Private authenticator enrollment QR code; manual setup key is available below" width="240" height="240" viewBox="0 0 @qr.Size @qr.Size" shape-rendering="crispEdges"><rect width="@qr.Size" height="@qr.Size" fill="white"/><path d="@qr.Path" fill="black"/></svg></details>}
+    <details><summary>Reveal private setup key</summary><p class="field-help">Choose time-based setup in your app and enter this key manually.</p><code class="secret-value">@Model.Secret</code></details>
+</div>
+<form method="post" asp-action="SetupMfa" class="identity-form">
+    <div class="field"><label for="code">Six-digit authenticator code</label><input id="code" name="code" maxlength="20" inputmode="numeric" autocomplete="one-time-code" required aria-invalid="@Html.Invalid("code")" aria-describedby="code-error" class="auth-code" /><span id="code-error" class="field-error">@(ViewData.ModelState["code"]?.Errors.FirstOrDefault()?.ErrorMessage)</span></div>
+    <button class="button button--primary" type="submit">Confirm enrollment</button>
+</form><p class="auth-link">Next, save your recovery codes. Enrollment signs you out so you can verify your new authenticator.</p>

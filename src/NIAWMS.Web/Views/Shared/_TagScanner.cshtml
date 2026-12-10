@@ -1,0 +1,7 @@
+@model string
+<div class="tag-scanner" data-tag-scanner data-tag-target="@Model" data-resolve-url="@Url.Action("ScanTag", "Assets")">
+    <div class="tag-scanner-actions"><button type="button" class="button button--secondary" data-camera-start hidden>Scan QR with camera</button><button type="button" class="button button--secondary" data-camera-stop hidden>Stop camera</button></div>
+    <video data-camera-video playsinline muted hidden aria-label="Live QR camera preview"></video>
+    <p data-camera-status role="status" aria-live="polite" class="field-help"></p>
+    <p class="field-help">You can always type the printed tag or use a keyboard-style scanner. Camera scanning requires a supported browser and permission.</p>
+</div>

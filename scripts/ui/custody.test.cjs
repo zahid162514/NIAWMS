@@ -1,0 +1,47 @@
+const {checks, check}=require('../quality/assertions.cjs').createChecks();
+const fs=require('fs'),path=require('path'),assert=require('assert'),vm=require('vm');
+const root=path.resolve(__dirname,'../../src/NIAWMS.Web'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+
+const checkout=read('Views/Custody/Checkout.cshtml'),ret=read('Views/Custody/Return.cshtml'),controller=read('Controllers/CustodyController.cs'),assets=read('Controllers/AssetsController.cs'),details=read('Views/Custody/Details.cshtml'),retry=read('Views/Custody/Retry.cshtml'),scanner=read('Views/Shared/_TagScanner.cshtml');
+check('All five lookup contexts use shared scanner',['Assets/Find','Maintenance/Find','Custody/Find','Custody/Checkout','Custody/Return'].every(f=>read('Views/'+f+'.cshtml').includes('_TagScanner')));
+check('Camera controls are not form submitters',scanner.includes('type="button"')&&scanner.includes('data-camera-start hidden')&&scanner.includes('data-camera-stop hidden'));
+check('Camera status is accessible',scanner.includes('role="status"')&&scanner.includes('aria-live="polite"'));
+check('Resolver strictly compares configured asset URL',assets.includes('string.Equals(payload,links.ForAsset(id),StringComparison.Ordinal)')&&assets.includes('await catalog.AssetAsync(id)'));
+check('Resolver is nonmutating and no-store',assets.includes('[HttpGet("scan-tag")]')&&assets.includes('[ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]')&&assets.includes('return Json(new { tag=asset.Summary.Tag });'));
+check('Checkout requires matched asset and no blockers',checkout.includes('if(matched&&d.Blockers.Count==0&&!blocked)'));
+check('Return requires permission and matched asset',ret.includes('if(d.CanReturn&&matched&&!blocked)'));
+check('Stale transaction blocks both editors',checkout.includes('Context.Response.StatusCode==409')&&ret.includes('Context.Response.StatusCode==409'));
+check('Native tag GET remains separate from mutation',checkout.includes('method="get"')&&checkout.includes('method="post"')&&ret.includes('method="get"')&&ret.includes('method="post"'));
+check('Matched state removes scan form to protect draft',checkout.includes('@if(matched)')&&ret.includes('@if(matched)')&&ret.includes('Discard any unsaved changes and restart verification'));
+check('Only safe checkout conditions exposed',checkout.includes('new[]{AssetCondition.Good,AssetCondition.Fair}')&&checkout.includes('type="radio" name="ConditionOut"'));
+check('Physical receipt required',ret.includes('id="PhysicalReceived"')&&ret.includes('name="PhysicalReceived" value="true" checked="@input.PhysicalReceived" required'));
+check('Return form preserves original metadata',read('Views/Custody/_ReturnFields.cshtml').includes('name="CustodyVersion"')&&read('Views/Custody/_ReturnFields.cshtml').includes('name="OperationKey"')&&ret.includes('<partial name="_ReturnFields" model="input" />'));
+check('Service commands remain authoritative',controller.includes('equipment.CheckoutAsync(new(id,input.ScannedAssetId')&&controller.includes('equipment.ReturnAsync(new(id,input.ScannedAssetId'));
+check('Recoverable return errors map to fields',controller.includes('"MissingComponentsRequired"=>nameof(input.MissingComponents)')&&ret.includes('IdentityFieldError("PhysicalReceived"'));
+check('Confirmed receipt matches authorized record',controller.includes('receipt.StartsWith(id.ToString("D")+"|"')&&details.includes('The server confirmed the operation'));
+check('Existing fault and custody state separate',details.includes('Fault recorded — service remains held')&&details.includes('custody closed'));
+check('Retry retains exact operation metadata',retry.includes('name="OperationKey" value="@c.OperationKey"')&&retry.includes('<partial name="_ReturnFields" model="r" />')&&retry.includes('name="PhysicalReceived"'));
+const make=(value='')=>({value,events:{},addEventListener(k,fn){this.events[k]=fn},setCustomValidity(v){this.error=v}});
+const condition=make(),inspection=make(),missing=make(),label={},preview={classList:{toggle(k,v){this[k]=v}}};
+const form={querySelector:s=>({'[name="ConditionIn"]':condition,'[name="Inspection"]':inspection,'[name="MissingComponents"]':missing,'[data-missing-label]':label,'[data-inspection-preview]':preview})[s]};
+let pageShow;vm.runInNewContext(read('wwwroot/js/features/custody-inspection.js'),{document:{querySelectorAll:()=>[form]},window:{addEventListener(k,fn){pageShow=fn}}});
+check('Initial inspection stays neutral',!missing.required&&!inspection.error&&preview.textContent.includes('preview'));
+condition.value='MissingComponents';inspection.value='Passed';condition.events.change();check('Missing parts requires notes and failed inspection',missing.required&&!!inspection.error&&preview.classList['feedback--warning']);
+missing.value='Cable';inspection.value='Failed';inspection.events.change();check('Failed inspection preserves notes and warns of fault',!inspection.error&&missing.value==='Cable'&&preview.textContent.includes('fault recording'));
+condition.value='Good';inspection.value='Passed';pageShow();check('Missing notes independently block passing inspection',!missing.required&&!!inspection.error);
+missing.value='';missing.events.input();check('Healthy return does not promise clearance',!inspection.error&&preview.textContent.includes('does not clear'));
+condition.value='Damaged';condition.events.input();check('Damaged condition blocks passed inspection',!!inspection.error);
+async function scanTest(){
+ const events={},docEvents={},windowEvents={};let count=0,stops=0,focused=false,fetchUrl;
+ const input={value:'',dispatchEvent(){},focus(){focused=true}},start={hidden:true,addEventListener(k,fn){events[k]=fn},focus(){}},stop={hidden:true,addEventListener(k,fn){events.stop=fn}},video={pause(){},async play(){}},status={};
+ const box={dataset:{tagTarget:'tag',resolveUrl:'/assets/scan-tag'},querySelector:s=>({'[data-camera-start]':start,'[data-camera-stop]':stop,'[data-camera-video]':video,'[data-camera-status]':status})[s],closest:()=>({addEventListener(){}})};
+ const env={document:{querySelectorAll:()=>[box],getElementById:()=>input,addEventListener(k,fn){docEvents[k]=fn}},window:{isSecureContext:true,BarcodeDetector:true,addEventListener(k,fn){windowEvents[k]=fn}},navigator:{mediaDevices:{getUserMedia:async()=>({getTracks:()=>[{stop(){stops++}}]})}},BarcodeDetector:class{async detect(){return[{rawValue:'https://example.invalid/assets/id'}]}},location:{origin:'https://local.test'},URL,AbortController,Event:class{},setTimeout,clearTimeout,fetch:async(url)=>{count++;fetchUrl=url;return{ok:true,json:async()=>({tag:'CAM-001'})}}};
+ vm.runInNewContext(read('wwwroot/js/components/tag-scanner.js'),env);check('Supported camera is opt-in',!start.hidden&&count===0);
+ await events.click();await new Promise(r=>setImmediate(r));check('Decoded URL is sent only as data to same-origin resolver',count===1&&fetchUrl.origin==='https://local.test'&&fetchUrl.pathname==='/assets/scan-tag'&&fetchUrl.searchParams.get('payload')==='https://example.invalid/assets/id');
+ check('Verified tag fills input without auto-submit and stops camera',input.value==='CAM-001'&&focused&&stops===1&&video.hidden&&status.textContent.includes('Verify it'));
+ let resolveCamera;env.navigator.mediaDevices.getUserMedia=()=>new Promise(r=>{resolveCamera=r});const opening=events.click();windowEvents.pagehide();resolveCamera({getTracks:()=>[{stop(){stops++}}]});await opening;check('Camera permission resolved after navigation is cleaned up',stops===2&&count===1);
+ env.navigator.mediaDevices.getUserMedia=async()=>{throw new Error('Denied')};await events.click();check('Denied permission restores manual fallback',status.textContent.includes('permission denied')&&!start.disabled&&stop.hidden);
+ start.hidden=true;env.window.isSecureContext=false;vm.runInNewContext(read('wwwroot/js/components/tag-scanner.js'),env);check('Insecure context leaves camera control hidden',start.hidden);
+ console.log(JSON.stringify({passed:checks.length,scope:'Static and mocked interactions, not browser/device or .NET acceptance',checks},null,2));
+}
+scanTest().catch(e=>{console.error(e);process.exitCode=1});

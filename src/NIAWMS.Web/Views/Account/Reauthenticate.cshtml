@@ -1,0 +1,5 @@
+@{ ViewData["Title"]="Sign in again"; }
+<p class="auth-stage">Account security · Fresh verification</p><h1>Confirm your identity again</h1>
+<p class="auth-intro">This operation needs a fresh sign-in and authenticator challenge.</p>
+<div class="auth-instructions"><h2>What happens next</h2><p>Your current session will end. Sign in again with your password and complete the required authenticator verification before returning to your work.</p></div>
+<form method="post" asp-action="Reauthenticate" class="identity-form"><button class="button button--primary" type="submit">Continue to sign-in</button></form>

@@ -1,0 +1,14 @@
+@model EmployeeEditor
+@{var input=Model.Input;var prefix="employee-"+(input.Id?.ToString()??"new")+"-";}
+<form asp-controller="Admin" asp-action="SaveEmployee" method="post" class="identity-form">
+    <input name="Id" type="hidden" value="@input.Id" />
+    <div class="field-grid">
+        <div class="field"><label for="@(prefix)Code">Employee code</label><input id="@(prefix)Code" name="Code" value="@input.Code" maxlength="64" required aria-invalid="@(Model.Invalid?Html.Invalid("Code"):null)" aria-describedby="@(prefix)Code-error" />@Html.IdentityFieldError("Code",prefix,Model.Invalid)</div>
+        <div class="field"><label for="@(prefix)Name">Employee name</label><input id="@(prefix)Name" name="Name" value="@input.Name" maxlength="160" required aria-invalid="@(Model.Invalid?Html.Invalid("Name"):null)" aria-describedby="@(prefix)Name-error" />@Html.IdentityFieldError("Name",prefix,Model.Invalid)</div>
+        <div class="field"><label for="@(prefix)DepartmentId">Department</label><select id="@(prefix)DepartmentId" data-entity-select name="DepartmentId" required aria-invalid="@(Model.Invalid?Html.Invalid("DepartmentId"):null)" aria-describedby="@(prefix)DepartmentId-error"><option value="">Choose an active department</option>@foreach(var department in Model.Organization.Departments.Where(x=>x.IsActive || x.Id==input.DepartmentId)){<option value="@department.Id" selected="@(input.DepartmentId==department.Id)">@department.Code · @department.Name @(department.IsActive?"":"(inactive — choose an active department)")</option>}</select>@Html.IdentityFieldError("DepartmentId",prefix,Model.Invalid)</div>
+    </div>
+    <label class="check-label" for="@(prefix)IsActive"><input id="@(prefix)IsActive" name="IsActive" type="checkbox" value="true" checked="@input.IsActive" />Employee is active</label><input name="IsActive" type="hidden" value="false" />
+    <p class="field-help">Saving changes to a linked employee revokes their existing account sessions.</p>
+    <div class="form-actions"><button class="button button--primary" type="submit">@(input.Id is null?"Add employee":"Save employee")</button></div>
+</form>
+

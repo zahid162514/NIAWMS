@@ -1,0 +1,40 @@
+@model RequestDraftPage
+@{var input=Model.Input;ViewData["Title"]=input.Id is null?"New equipment request":"Edit request draft";var searchUrl=Url.Action("SearchDraft","Requests");}
+<nav class="breadcrumbs" aria-label="Record path"><a asp-action="Index">Equipment requests</a><span aria-hidden="true">/</span><span aria-current="page">Draft</span></nav>
+<div class="page-heading request-heading"><div><p class="eyebrow">Plan equipment use</p><h1>@ViewData["Title"]</h1><p>Choose equipment, enter the purpose and dates, then save and review before submitting.</p></div><span class="status">Draft</span></div>
+@{ ViewData["ValidationTargets"] = new string[] { "AssetId", "Purpose", "From", "Due" }; }<partial name="_AssetValidation" />
+<div class="request-editor-layout">
+<section class="panel request-editor">
+<form asp-action="Save" method="post" class="identity-form" data-request-editor data-unsaved="@(Context.Request.Method=="POST"?"true":"false")" data-picker-url="@Url.Action("AssetOptions","Requests")">
+<input type="hidden" name="Id" value="@input.Id" /><input type="hidden" name="Version" value="@input.Version" /><input type="hidden" name="OperationKey" value="@input.OperationKey" />
+<fieldset class="request-picker form-section" id="AssetId" tabindex="-1" aria-describedby="AssetId-error asset-selection-help" aria-invalid="@Html.Invalid("AssetId")">
+<legend>01 · Choose equipment</legend>
+<p class="field-help" id="asset-selection-help">Only eligible active, in-service equipment appears in search. Selection is not a reservation; eligibility is checked again at issue. Searching keeps your draft; only Save draft &amp; review saves it.</p>
+@Html.IdentityFieldError("AssetId","",true)
+<div data-selected-asset class="request-selected">
+@if(Model.SelectedAsset is not null){<label class="request-asset-option"><input type="radio" name="AssetId" value="@input.AssetId" checked required /><span><strong data-asset-label>@Model.SelectedAsset</strong><small>Carried from earlier results</small></span></label>}
+</div>
+<div class="request-search"><div class="field"><label for="term">Search asset tag, item, make or model</label><input id="term" name="term" type="search" value="@Model.Term" maxlength="100" autocomplete="off" data-asset-search /></div><button type="submit" class="button button--secondary" formaction="@searchUrl" formnovalidate name="page" value="1" data-asset-page="1">Search</button></div>
+<p class="field-help request-search-status" role="status" aria-atomic="true" tabindex="-1" data-asset-status>@(Model.SearchUnavailable?"Search could not complete. Your draft is retained; select Search to retry.":$"{Model.Assets.Total} matches · page {Model.Assets.Number} of {Model.Assets.Pages}")</p>
+<div class="request-results" data-asset-results aria-busy="false">
+@foreach(var asset in Model.Assets.Rows.Where(a=>a.Id!=input.AssetId)){
+<label class="request-asset-option"><input type="radio" name="AssetId" value="@asset.Id" required /><span><strong data-asset-label>@asset.Tag · @asset.Item</strong><small>@asset.Make @asset.Model</small></span></label>}
+@if(Model.SearchUnavailable){<p class="field-help">Equipment search is temporarily unavailable.</p>}
+else if(Model.Assets.Total==0){<p class="field-help">No eligible assets match. Try a different search.</p>}
+else if(!Model.Assets.Rows.Any(a=>a.Id!=input.AssetId)){<p class="field-help">No other assets on this page. Your current selection is above if available.</p>}
+</div>
+<div class="request-pager" role="group" aria-label="Asset result pages">
+<button class="button button--secondary" type="submit" formaction="@searchUrl" formnovalidate name="page" value="@(Model.Assets.Number-1)" data-asset-page="@(Model.Assets.Number-1)" data-asset-prev hidden="@(Model.Assets.Number<=1)">Previous</button>
+<button class="button button--secondary" type="submit" formaction="@searchUrl" formnovalidate name="page" value="@(Model.Assets.Number+1)" data-asset-page="@(Model.Assets.Number+1)" data-asset-next hidden="@(Model.Assets.Number>=Model.Assets.Pages)">Next</button>
+</div>
+</fieldset>
+<fieldset class="form-section request-details"><legend>02 · Purpose and schedule</legend>
+<div class="field"><label for="Purpose">Purpose</label><textarea id="Purpose" name="Purpose" rows="4" maxlength="500" required aria-invalid="@Html.Invalid("Purpose")" aria-describedby="Purpose-error">@input.Purpose</textarea>@Html.IdentityFieldError("Purpose","",true)</div>
+<p class="field-help" id="request-timezone">All dates use Asia/Dhaka (UTC+06:00). Expected return must be after the start and in the future when submitted.</p>
+<div class="field-grid"><div class="field"><label for="From">Required from (Dhaka)</label><input type="datetime-local" id="From" name="From" value="@input.From" required aria-describedby="request-timezone From-error" aria-invalid="@Html.Invalid("From")" />@Html.IdentityFieldError("From","",true)</div><div class="field"><label for="Due">Expected return (Dhaka)</label><input type="datetime-local" id="Due" name="Due" value="@input.Due" required aria-describedby="request-timezone Due-error" aria-invalid="@Html.Invalid("Due")" />@Html.IdentityFieldError("Due","",true)</div></div>
+<p class="field-help" role="status" data-request-duration hidden></p>
+</fieldset>
+<div class="form-actions"><button class="button button--primary" type="submit" data-request-save>Save draft &amp; review</button><a asp-action="Index" class="button button--secondary">Back to requests</a></div>
+</form></section>
+<aside class="panel request-guide"><p class="eyebrow">Request workflow</p><h2>Before you submit</h2><ol class="request-stages"><li><strong>Draft</strong><span>Choose equipment and dates.</span></li><li><strong>Review &amp; submit</strong><span>Confirm the saved details.</span></li><li><strong>Department approval</strong><span>A different manager reviews your request.</span></li><li><strong>Physical handover</strong><span>Warehouse verifies eligibility before issue.</span></li></ol><p class="field-help">Your employee and department come from your account. Submitted details are frozen; changes require cancellation and a new request.</p></aside>
+</div>

@@ -1,0 +1,31 @@
+@model DirectoryPagination
+<div class="directory-footer">
+    <div class="directory-range">
+        @if(Model.RowCount>0){<span>Showing <strong>@(Model.FirstRecord)–@(Model.LastRecord)</strong> of <strong>@Model.Total</strong></span>}
+        else if(Model.Total>0){<span>No records on this page · @Model.Total matching records</span>}
+        else{<span>0 matching records</span>}
+        @if(Model.Pages>Model.LastPage){<small>Page navigation is limited to @Model.LastPage pages. Narrow the filters to reach additional records.</small>}
+    </div>
+    <nav class="directory-pagination pagination no-print" aria-label="@Model.Label">
+        @if(Model.OutOfRange)
+        {
+            if(Model.LastPage>1){<a asp-action="@Model.Action" asp-all-route-data="@Model.RouteFor(Model.LastPage)">Last available page</a>}
+            <a asp-action="@Model.Action" asp-all-route-data="@Model.RouteFor(1)">First page</a>
+        }
+        else
+        {
+            if(Model.HasPrevious){<a asp-action="@Model.Action" asp-all-route-data="@Model.RouteFor(Model.Number-1)" rel="prev">Previous</a>}
+            else{<span class="directory-page-disabled">Previous</span>}
+            <span class="directory-page-position">Page @Model.Number of @Model.LastPage</span>
+            <span class="directory-page-numbers">
+                @foreach(var number in Model.NearbyPages)
+                {
+                    if(number==Model.Number){<span class="directory-page-current" aria-current="page" aria-label="Page @number">@number</span>}
+                    else{<a asp-action="@Model.Action" asp-all-route-data="@Model.RouteFor(number)" aria-label="Page @number">@number</a>}
+                }
+            </span>
+            if(Model.HasNext){<a asp-action="@Model.Action" asp-all-route-data="@Model.RouteFor(Model.Number+1)" rel="next">Next</a>}
+            else{<span class="directory-page-disabled">Next</span>}
+        }
+    </nav>
+</div>

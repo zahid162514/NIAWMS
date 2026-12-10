@@ -1,0 +1,1119 @@
+[
+  {
+    "source": "docs/features/identity.md",
+    "lines": [
+      1,
+      9
+    ],
+    "destination": "docs/features/identity.md",
+    "disposition": "source context retained in archive; requirement-bearing preamble retained below"
+  },
+  {
+    "source": "docs/features/identity.md",
+    "lines": [
+      10,
+      15
+    ],
+    "heading": "## Revised scheduling \u2014 B01 now, G01 at Day09",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/features/identity.md",
+    "lines": [
+      16,
+      21
+    ],
+    "heading": "## 1. Entry conditions and boundaries",
+    "destination": "docs/features/identity.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/identity.md",
+    "lines": [
+      22,
+      37
+    ],
+    "heading": "## 2. Design decisions",
+    "destination": "docs/features/identity.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/identity.md",
+    "lines": [
+      38,
+      70
+    ],
+    "heading": "## 3. System and security diagrams",
+    "destination": "docs/features/identity.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/identity.md",
+    "lines": [
+      71,
+      117
+    ],
+    "heading": "## 4. Data and application contracts",
+    "destination": "docs/features/identity.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/identity.md",
+    "lines": [
+      118,
+      125
+    ],
+    "heading": "## 5. Security implementation",
+    "destination": "docs/features/identity.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/identity.md",
+    "lines": [
+      126,
+      138
+    ],
+    "heading": "## 6. File and migration targets",
+    "destination": "docs/features/identity.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/identity.md",
+    "lines": [
+      139,
+      147
+    ],
+    "heading": "## 7. Ordered implementation tasks",
+    "destination": "docs/features/identity.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/identity.md",
+    "lines": [
+      148,
+      159
+    ],
+    "heading": "## 8. Acceptance and failure checks",
+    "destination": "docs/features/identity.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/identity.md",
+    "lines": [
+      160,
+      166
+    ],
+    "heading": "## 9. Handoff and Codex task",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/design-system/authentication.md",
+    "lines": [
+      1,
+      16
+    ],
+    "destination": "docs/features/identity.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/design-system/administration.md",
+    "lines": [
+      1,
+      12
+    ],
+    "destination": "docs/features/identity.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/features/catalog-assets.md",
+    "lines": [
+      1,
+      9
+    ],
+    "destination": "docs/features/catalog-assets.md",
+    "disposition": "source context retained in archive; requirement-bearing preamble retained below"
+  },
+  {
+    "source": "docs/features/catalog-assets.md",
+    "lines": [
+      10,
+      15
+    ],
+    "heading": "## Revised scheduling \u2014 B02 now, G02 at Day09",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/features/catalog-assets.md",
+    "lines": [
+      16,
+      19
+    ],
+    "heading": "## 1. Entry conditions and boundaries",
+    "destination": "docs/features/catalog-assets.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/catalog-assets.md",
+    "lines": [
+      20,
+      35
+    ],
+    "heading": "## 2. Design decisions",
+    "destination": "docs/features/catalog-assets.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/catalog-assets.md",
+    "lines": [
+      36,
+      76
+    ],
+    "heading": "## 3. Entity and lookup diagrams",
+    "destination": "docs/features/catalog-assets.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/catalog-assets.md",
+    "lines": [
+      77,
+      130
+    ],
+    "heading": "## 4. Schema, commands and views",
+    "destination": "docs/features/catalog-assets.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/catalog-assets.md",
+    "lines": [
+      131,
+      138
+    ],
+    "heading": "## 5. Security and validation design",
+    "destination": "docs/features/catalog-assets.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/catalog-assets.md",
+    "lines": [
+      139,
+      157
+    ],
+    "heading": "## 6. File targets and ordered work",
+    "destination": "docs/features/catalog-assets.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/catalog-assets.md",
+    "lines": [
+      158,
+      169
+    ],
+    "heading": "## 7. Acceptance checks",
+    "destination": "docs/features/catalog-assets.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/catalog-assets.md",
+    "lines": [
+      170,
+      176
+    ],
+    "heading": "## 8. Handoff and Codex task",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/design-system/assets.md",
+    "lines": [
+      1,
+      15
+    ],
+    "destination": "docs/features/catalog-assets.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/design-system/catalog-setup.md",
+    "lines": [
+      1,
+      18
+    ],
+    "destination": "docs/features/catalog-assets.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/features/inventory-ledger.md",
+    "lines": [
+      1,
+      9
+    ],
+    "destination": "docs/features/inventory-ledger.md",
+    "disposition": "source context retained in archive; requirement-bearing preamble retained below"
+  },
+  {
+    "source": "docs/features/inventory-ledger.md",
+    "lines": [
+      10,
+      15
+    ],
+    "heading": "## Revised scheduling \u2014 B03 now, G03 at Day09",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/features/inventory-ledger.md",
+    "lines": [
+      16,
+      19
+    ],
+    "heading": "## 1. Entry conditions and boundaries",
+    "destination": "docs/features/inventory-ledger.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/inventory-ledger.md",
+    "lines": [
+      20,
+      35
+    ],
+    "heading": "## 2. Decisions",
+    "destination": "docs/features/inventory-ledger.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/inventory-ledger.md",
+    "lines": [
+      36,
+      74
+    ],
+    "heading": "## 3. Transaction and data diagrams",
+    "destination": "docs/features/inventory-ledger.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/inventory-ledger.md",
+    "lines": [
+      75,
+      130
+    ],
+    "heading": "## 4. Schema and command contracts",
+    "destination": "docs/features/inventory-ledger.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/inventory-ledger.md",
+    "lines": [
+      131,
+      156
+    ],
+    "heading": "## 5. Posting and replay algorithm",
+    "destination": "docs/features/inventory-ledger.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/inventory-ledger.md",
+    "lines": [
+      157,
+      162
+    ],
+    "heading": "## 6. Security, UI and files",
+    "destination": "docs/features/inventory-ledger.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/inventory-ledger.md",
+    "lines": [
+      163,
+      178
+    ],
+    "heading": "## 7. Build order and acceptance",
+    "destination": "docs/features/inventory-ledger.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/inventory-ledger.md",
+    "lines": [
+      179,
+      187
+    ],
+    "heading": "## 8. Handoff and Codex task",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/design-system/stock-transactions.md",
+    "lines": [
+      1,
+      11
+    ],
+    "destination": "docs/features/inventory-ledger.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/features/stock-reconciliation.md",
+    "lines": [
+      1,
+      9
+    ],
+    "destination": "docs/features/stock-reconciliation.md",
+    "disposition": "source context retained in archive; requirement-bearing preamble retained below"
+  },
+  {
+    "source": "docs/features/stock-reconciliation.md",
+    "lines": [
+      10,
+      15
+    ],
+    "heading": "## Revised scheduling \u2014 B04 now, G04 at Day09",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/features/stock-reconciliation.md",
+    "lines": [
+      16,
+      19
+    ],
+    "heading": "## 1. Entry conditions and scope",
+    "destination": "docs/features/stock-reconciliation.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/stock-reconciliation.md",
+    "lines": [
+      20,
+      36
+    ],
+    "heading": "## 2. Decisions",
+    "destination": "docs/features/stock-reconciliation.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/stock-reconciliation.md",
+    "lines": [
+      37,
+      62
+    ],
+    "heading": "## 3. Workflow diagrams",
+    "destination": "docs/features/stock-reconciliation.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/stock-reconciliation.md",
+    "lines": [
+      63,
+      101
+    ],
+    "heading": "## 4. Schema and commands",
+    "destination": "docs/features/stock-reconciliation.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/stock-reconciliation.md",
+    "lines": [
+      102,
+      111
+    ],
+    "heading": "## 5. Physical counting and failure semantics",
+    "destination": "docs/features/stock-reconciliation.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/stock-reconciliation.md",
+    "lines": [
+      112,
+      119
+    ],
+    "heading": "## 6. Security, UI and file targets",
+    "destination": "docs/features/stock-reconciliation.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/stock-reconciliation.md",
+    "lines": [
+      120,
+      135
+    ],
+    "heading": "## 7. Ordered work and acceptance",
+    "destination": "docs/features/stock-reconciliation.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/stock-reconciliation.md",
+    "lines": [
+      136,
+      142
+    ],
+    "heading": "## 8. Handoff and Codex task",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/design-system/reconciliation.md",
+    "lines": [
+      1,
+      12
+    ],
+    "destination": "docs/features/stock-reconciliation.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/features/requests.md",
+    "lines": [
+      1,
+      9
+    ],
+    "destination": "docs/features/requests.md",
+    "disposition": "source context retained in archive; requirement-bearing preamble retained below"
+  },
+  {
+    "source": "docs/features/requests.md",
+    "lines": [
+      10,
+      15
+    ],
+    "heading": "## Revised scheduling \u2014 B05 now, G05 at Day09",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/features/requests.md",
+    "lines": [
+      16,
+      19
+    ],
+    "heading": "## 1. Entry conditions and scope",
+    "destination": "docs/features/requests.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/requests.md",
+    "lines": [
+      20,
+      37
+    ],
+    "heading": "## 2. Decisions",
+    "destination": "docs/features/requests.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/requests.md",
+    "lines": [
+      38,
+      66
+    ],
+    "heading": "## 3. State and authorization diagrams",
+    "destination": "docs/features/requests.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/requests.md",
+    "lines": [
+      67,
+      105
+    ],
+    "heading": "## 4. Data and API design",
+    "destination": "docs/features/requests.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/requests.md",
+    "lines": [
+      106,
+      113
+    ],
+    "heading": "## 5. Security and race design",
+    "destination": "docs/features/requests.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/requests.md",
+    "lines": [
+      114,
+      119
+    ],
+    "heading": "## 6. UI and file targets",
+    "destination": "docs/features/requests.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/requests.md",
+    "lines": [
+      120,
+      134
+    ],
+    "heading": "## 7. Ordered work and acceptance",
+    "destination": "docs/features/requests.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/requests.md",
+    "lines": [
+      135,
+      141
+    ],
+    "heading": "## 8. Handoff and Codex task",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/design-system/approvals.md",
+    "lines": [
+      1,
+      12
+    ],
+    "destination": "docs/features/requests.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/features/custody.md",
+    "lines": [
+      1,
+      9
+    ],
+    "destination": "docs/features/custody.md",
+    "disposition": "source context retained in archive; requirement-bearing preamble retained below"
+  },
+  {
+    "source": "docs/features/custody.md",
+    "lines": [
+      10,
+      15
+    ],
+    "heading": "## Revised scheduling \u2014 B06 now, G06 at Day09",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/features/custody.md",
+    "lines": [
+      16,
+      19
+    ],
+    "heading": "## 1. Entry conditions and integration boundary",
+    "destination": "docs/features/custody.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/custody.md",
+    "lines": [
+      20,
+      38
+    ],
+    "heading": "## 2. Decisions",
+    "destination": "docs/features/custody.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/custody.md",
+    "lines": [
+      39,
+      68
+    ],
+    "heading": "## 3. Checkout and return diagrams",
+    "destination": "docs/features/custody.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/custody.md",
+    "lines": [
+      69,
+      107
+    ],
+    "heading": "## 4. Schema, contracts and eligibility",
+    "destination": "docs/features/custody.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/custody.md",
+    "lines": [
+      108,
+      137
+    ],
+    "heading": "## 5. Atomic operation design",
+    "destination": "docs/features/custody.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/custody.md",
+    "lines": [
+      138,
+      145
+    ],
+    "heading": "## 6. Security and UI",
+    "destination": "docs/features/custody.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/custody.md",
+    "lines": [
+      146,
+      161
+    ],
+    "heading": "## 7. Ordered work and acceptance",
+    "destination": "docs/features/custody.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/custody.md",
+    "lines": [
+      162,
+      168
+    ],
+    "heading": "## 8. Handoff and Codex task",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/design-system/custody.md",
+    "lines": [
+      1,
+      16
+    ],
+    "destination": "docs/features/custody.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/features/maintenance.md",
+    "lines": [
+      1,
+      9
+    ],
+    "destination": "docs/features/maintenance.md",
+    "disposition": "source context retained in archive; requirement-bearing preamble retained below"
+  },
+  {
+    "source": "docs/features/maintenance.md",
+    "lines": [
+      10,
+      15
+    ],
+    "heading": "## Revised scheduling \u2014 B07 now, G07 at Day09",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/features/maintenance.md",
+    "lines": [
+      16,
+      21
+    ],
+    "heading": "## 1. Entry conditions and scope",
+    "destination": "docs/features/maintenance.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/maintenance.md",
+    "lines": [
+      22,
+      40
+    ],
+    "heading": "## 2. Decisions",
+    "destination": "docs/features/maintenance.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/maintenance.md",
+    "lines": [
+      41,
+      74
+    ],
+    "heading": "## 3. Service and ticket diagrams",
+    "destination": "docs/features/maintenance.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/maintenance.md",
+    "lines": [
+      75,
+      121
+    ],
+    "heading": "## 4. Data and operation contracts",
+    "destination": "docs/features/maintenance.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/maintenance.md",
+    "lines": [
+      122,
+      131
+    ],
+    "heading": "## 5. Security and exception handling",
+    "destination": "docs/features/maintenance.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/maintenance.md",
+    "lines": [
+      132,
+      142
+    ],
+    "heading": "## 6. Files, screens and build order",
+    "destination": "docs/features/maintenance.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/maintenance.md",
+    "lines": [
+      143,
+      154
+    ],
+    "heading": "## 7. Acceptance checks",
+    "destination": "docs/features/maintenance.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/maintenance.md",
+    "lines": [
+      155,
+      161
+    ],
+    "heading": "## 8. Handoff and Codex task",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/design-system/maintenance.md",
+    "lines": [
+      1,
+      17
+    ],
+    "destination": "docs/features/maintenance.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/features/reporting-import.md",
+    "lines": [
+      1,
+      11
+    ],
+    "destination": "docs/features/reporting-import.md",
+    "disposition": "source context retained in archive; requirement-bearing preamble retained below"
+  },
+  {
+    "source": "docs/features/reporting-import.md",
+    "lines": [
+      12,
+      17
+    ],
+    "heading": "## Revised scheduling \u2014 B08 now, G08 at Day09",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/features/reporting-import.md",
+    "lines": [
+      18,
+      21
+    ],
+    "heading": "## 1. Entry conditions and scope",
+    "destination": "docs/features/reporting-import.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/reporting-import.md",
+    "lines": [
+      22,
+      40
+    ],
+    "heading": "## 2. Decisions",
+    "destination": "docs/features/reporting-import.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/reporting-import.md",
+    "lines": [
+      41,
+      63
+    ],
+    "heading": "## 3. Query and import diagrams",
+    "destination": "docs/features/reporting-import.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/reporting-import.md",
+    "lines": [
+      64,
+      124
+    ],
+    "heading": "## 4. Report design and example query",
+    "destination": "docs/features/reporting-import.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/reporting-import.md",
+    "lines": [
+      125,
+      146
+    ],
+    "heading": "## 5. Import schema and algorithm",
+    "destination": "docs/features/reporting-import.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/reporting-import.md",
+    "lines": [
+      147,
+      152
+    ],
+    "heading": "## 6. Security, UI and targets",
+    "destination": "docs/features/reporting-import.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/reporting-import.md",
+    "lines": [
+      153,
+      167
+    ],
+    "heading": "## 7. Build order and acceptance",
+    "destination": "docs/features/reporting-import.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/reporting-import.md",
+    "lines": [
+      168,
+      174
+    ],
+    "heading": "## 8. Handoff and Codex task",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/design-system/reporting.md",
+    "lines": [
+      1,
+      13
+    ],
+    "destination": "docs/features/reporting-import.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/design-system/dashboards.md",
+    "lines": [
+      1,
+      20
+    ],
+    "destination": "docs/features/reporting-import.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/features/integration-hardening.md",
+    "lines": [
+      1,
+      8
+    ],
+    "destination": "docs/features/integration-hardening.md",
+    "disposition": "source context retained in archive; requirement-bearing preamble retained below"
+  },
+  {
+    "source": "docs/features/integration-hardening.md",
+    "lines": [
+      9,
+      12
+    ],
+    "heading": "## Revised integration schedule",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/features/integration-hardening.md",
+    "lines": [
+      13,
+      16
+    ],
+    "heading": "## 1. Entry conditions and boundaries",
+    "destination": "docs/features/integration-hardening.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/integration-hardening.md",
+    "lines": [
+      17,
+      26
+    ],
+    "heading": "## 2. Decisions",
+    "destination": "docs/features/integration-hardening.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/integration-hardening.md",
+    "lines": [
+      27,
+      54
+    ],
+    "heading": "## 3. Deployment and release flow diagrams",
+    "destination": "docs/features/integration-hardening.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/integration-hardening.md",
+    "lines": [
+      55,
+      62
+    ],
+    "heading": "## 4. Environment and release contract",
+    "destination": "docs/features/integration-hardening.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/integration-hardening.md",
+    "lines": [
+      63,
+      109
+    ],
+    "heading": "## 5. Build/check script design",
+    "destination": "docs/features/integration-hardening.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/integration-hardening.md",
+    "lines": [
+      110,
+      118
+    ],
+    "heading": "## 6. Security and integrity verification order",
+    "destination": "docs/features/integration-hardening.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/integration-hardening.md",
+    "lines": [
+      119,
+      128
+    ],
+    "heading": "## 7. Recovery and rollback implementation \u2014 execute on Day10",
+    "destination": "docs/features/integration-hardening.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/integration-hardening.md",
+    "lines": [
+      129,
+      140
+    ],
+    "heading": "## 8. Files, tasks and exit checks",
+    "destination": "docs/features/integration-hardening.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/integration-hardening.md",
+    "lines": [
+      141,
+      147
+    ],
+    "heading": "## 9. Handoff and Codex task",
+    "destination": null,
+    "disposition": "archive-only historical scheduling/handoff; review any unique obligations before final acceptance"
+  },
+  {
+    "source": "docs/features/recovery-uat.md",
+    "lines": [
+      1,
+      8
+    ],
+    "destination": "docs/features/recovery-uat.md",
+    "disposition": "source context retained in archive; requirement-bearing preamble retained below"
+  },
+  {
+    "source": "docs/features/recovery-uat.md",
+    "lines": [
+      9,
+      12
+    ],
+    "heading": "## 1. Entry conditions and scope",
+    "destination": "docs/features/recovery-uat.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/recovery-uat.md",
+    "lines": [
+      13,
+      22
+    ],
+    "heading": "## 2. Decisions",
+    "destination": "docs/features/recovery-uat.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/recovery-uat.md",
+    "lines": [
+      23,
+      53
+    ],
+    "heading": "## 3. Go-live and incident diagrams",
+    "destination": "docs/features/recovery-uat.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/recovery-uat.md",
+    "lines": [
+      54,
+      96
+    ],
+    "heading": "## 4. Release gate contract and example",
+    "destination": "docs/features/recovery-uat.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/recovery-uat.md",
+    "lines": [
+      97,
+      113
+    ],
+    "heading": "## 5. Role-separated user acceptance",
+    "destination": "docs/features/recovery-uat.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/recovery-uat.md",
+    "lines": [
+      114,
+      123
+    ],
+    "heading": "## 6. Deployment sequence",
+    "destination": "docs/features/recovery-uat.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/recovery-uat.md",
+    "lines": [
+      124,
+      131
+    ],
+    "heading": "## 7. Security and rollback boundaries",
+    "destination": "docs/features/recovery-uat.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/features/recovery-uat.md",
+    "lines": [
+      132,
+      145
+    ],
+    "heading": "## 8. Files, acceptance and handoff",
+    "destination": "docs/features/recovery-uat.md",
+    "disposition": "retained source design/acceptance section"
+  },
+  {
+    "source": "docs/design-system/final-acceptance.md",
+    "lines": [
+      1,
+      22
+    ],
+    "destination": "docs/features/recovery-uat.md",
+    "disposition": "complete UI body merged; original title in archive"
+  },
+  {
+    "source": "docs/design-system/foundations.md",
+    "lines": [
+      17,
+      39
+    ],
+    "destination": null,
+    "disposition": "historical implementation status table archived; binding UI checklist retained"
+  }
+]

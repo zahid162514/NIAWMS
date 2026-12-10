@@ -1,0 +1,5 @@
+@model AuditEventDetails
+<details class="audit-detail report-audit-detail">
+    <summary>Full details</summary>
+    <dl><dt>Event code</dt><dd><code>@Model.Code</code></dd><dt>Record ID</dt><dd><code>@Model.RecordId</code></dd><dt>Actor ID</dt><dd><code>@Model.ActorId</code></dd><dt>Reason</dt><dd>@(string.IsNullOrWhiteSpace(Model.Reason)?"No reason recorded.":Model.Reason)</dd></dl>
+</details>

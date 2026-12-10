@@ -1,0 +1,1036 @@
+{
+  "declarations": {
+    "src/NIAWMS.Infrastructure/Custody/CustodyStore.cs": {
+      "old": "NIAWMS.Infrastructure.EquipmentOperations",
+      "new": "NIAWMS.Infrastructure.Custody",
+      "types": [
+        "CustodyStore"
+      ]
+    },
+    "src/NIAWMS.Infrastructure/Custody/CustodyMapping.cs": {
+      "old": "NIAWMS.Infrastructure.EquipmentOperations",
+      "new": "NIAWMS.Infrastructure.Custody",
+      "types": [
+        "CustodyMapping"
+      ]
+    },
+    "src/NIAWMS.Infrastructure/Requests/RequestStore.cs": {
+      "old": "NIAWMS.Infrastructure.EquipmentOperations",
+      "new": "NIAWMS.Infrastructure.Requests",
+      "types": [
+        "RequestStore"
+      ]
+    },
+    "src/NIAWMS.Infrastructure/Requests/RequestMapping.cs": {
+      "old": "NIAWMS.Infrastructure.EquipmentOperations",
+      "new": "NIAWMS.Infrastructure.Requests",
+      "types": [
+        "RequestMapping"
+      ]
+    },
+    "src/NIAWMS.Infrastructure/Common/SystemClock.cs": {
+      "old": "NIAWMS.Infrastructure.Identity",
+      "new": "NIAWMS.Infrastructure.Common",
+      "types": [
+        "SystemClock"
+      ]
+    },
+    "src/NIAWMS.Infrastructure/Common/Auditing/AuditWriter.cs": {
+      "old": "NIAWMS.Infrastructure.Identity",
+      "new": "NIAWMS.Infrastructure.Common.Auditing",
+      "types": [
+        "AuditWriter"
+      ]
+    },
+    "src/NIAWMS.Infrastructure/Common/Transactions/UnitOfWork.cs": {
+      "old": "NIAWMS.Infrastructure.Identity",
+      "new": "NIAWMS.Infrastructure.Common.Transactions",
+      "types": [
+        "UnitOfWork"
+      ]
+    },
+    "src/NIAWMS.Web/Components/Recovery/TransactionRecovery.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Components.Recovery",
+      "types": [
+        "TransactionArea",
+        "TransactionRecovery"
+      ]
+    },
+    "src/NIAWMS.Web/Components/Pagination/DirectoryPagination.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Components.Pagination",
+      "types": [
+        "DirectoryPagination"
+      ]
+    },
+    "src/NIAWMS.Web/Components/Navigation/WorkspaceNavigation.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Components.Navigation",
+      "types": [
+        "WorkspaceDestination",
+        "WorkspaceNavigation"
+      ]
+    },
+    "src/NIAWMS.Web/Components/Layout/PageHead.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Components.Layout",
+      "types": [
+        "PageHead"
+      ]
+    },
+    "src/NIAWMS.Web/Components/Layout/PageHeadingText.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Components.Layout",
+      "types": [
+        "PageHeadingText"
+      ]
+    },
+    "src/NIAWMS.Web/Components/Feedback/EmptyMessage.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Components.Feedback",
+      "types": [
+        "EmptyMessage"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Custody/CustodyPages.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Custody",
+      "types": [
+        "CustodiesPage",
+        "ApprovedIssuesPage",
+        "CheckoutPage",
+        "ReturnPage",
+        "CustodyRetry",
+        "CustodyPresentation"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Maintenance/MaintenancePages.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Maintenance",
+      "types": [
+        "FaultsPage",
+        "MaintenanceAssetPage",
+        "FaultPage",
+        "MaintenanceEditor",
+        "MaintenanceRetry",
+        "MaintenancePresentation"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Identity/AuthenticatorQr.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Identity",
+      "types": [
+        "AuthenticatorQr"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Requests/RequestPages.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Requests",
+      "types": [
+        "RequestsPage",
+        "RequestDraftPage",
+        "RequestDetailPage",
+        "RequestEditor",
+        "RequestRetry",
+        "RequestProgressStep",
+        "RequestPresentation"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Assets/AssetPresentation.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Assets",
+      "types": [
+        "StatusText",
+        "AssetPresentation"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Dashboard/DashboardPage.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Dashboard",
+      "types": [
+        "DashboardPage",
+        "DashboardQueue",
+        "DashboardTask",
+        "DashboardWorkspace",
+        "DashboardPresentation"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Catalog/SetupPage.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Catalog",
+      "types": [
+        "SetupPage",
+        "MasterEditor"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Catalog/CatalogPresentation.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Catalog",
+      "types": [
+        "CatalogPresentation"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Administration/AdministrationPages.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Administration",
+      "types": [
+        "AccountsPage",
+        "OrganizationPage",
+        "DepartmentEditor",
+        "EmployeeEditor",
+        "AuditPage",
+        "AdminDirectoryQuery",
+        "AccountEditor",
+        "IdentityPresentation"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Reporting/ReportPresentation.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Reporting",
+      "types": [
+        "ReportFilterProblem",
+        "ReportColumns",
+        "AuditEventDetails",
+        "ReportPresentation"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Inventory/StockContext.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Inventory",
+      "types": [
+        "StockContext"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Inventory/StockReviewPages.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Inventory",
+      "types": [
+        "StockOperationPage",
+        "CountsPage",
+        "AdjustmentsPage",
+        "CountPage",
+        "AdjustmentPage",
+        "ReviewEditor",
+        "StockReviewPresentation",
+        "ReviewQuantitySummary",
+        "ReviewStep",
+        "ReviewLifecycle",
+        "ReviewLivePreview",
+        "ReviewQueueSummary",
+        "RejectedReviewAction"
+      ]
+    },
+    "src/NIAWMS.Web/Features/Inventory/StockPresentation.cs": {
+      "old": "NIAWMS.Web.Presentation",
+      "new": "NIAWMS.Web.Features.Inventory",
+      "types": [
+        "StockIndexPage",
+        "MovementIndexPage",
+        "StockFormPage",
+        "StockBalancePreview",
+        "StockPresentation"
+      ]
+    },
+    "src/NIAWMS.Application/Custody/ICustodyService.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Custody",
+      "new": "NIAWMS.Application.Custody",
+      "types": [
+        "ICustodyService"
+      ]
+    },
+    "src/NIAWMS.Application/Custody/CustodyPermissions.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Custody",
+      "new": "NIAWMS.Application.Custody",
+      "types": [
+        "CustodyPermissions"
+      ]
+    },
+    "src/NIAWMS.Application/Custody/CustodyService.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Custody",
+      "new": "NIAWMS.Application.Custody",
+      "types": [
+        "CustodyService"
+      ]
+    },
+    "src/NIAWMS.Application/Custody/CustodyReadModels.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Custody",
+      "new": "NIAWMS.Application.Custody",
+      "types": [
+        "CustodySearch",
+        "CustodyRow",
+        "AssetReferences",
+        "LocationChoice",
+        "CustodyLookup",
+        "IssuePreparation",
+        "CustodyDetails"
+      ]
+    },
+    "src/NIAWMS.Application/Custody/ICustodyStore.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Custody",
+      "new": "NIAWMS.Application.Custody",
+      "types": [
+        "ICustodyStore"
+      ]
+    },
+    "src/NIAWMS.Application/Custody/CustodyCommands.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Custody",
+      "new": "NIAWMS.Application.Custody",
+      "types": [
+        "CheckoutAssetCommand",
+        "ReturnAssetCommand"
+      ]
+    },
+    "src/NIAWMS.Application/Organization/OrganizationModels.cs": {
+      "old": "NIAWMS.Application.Identity",
+      "new": "NIAWMS.Application.Organization",
+      "types": [
+        "DepartmentSummary",
+        "EmployeeSummary",
+        "OrganizationSnapshot"
+      ]
+    },
+    "src/NIAWMS.Application/Organization/RequestPerson.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Requests",
+      "new": "NIAWMS.Application.Organization",
+      "types": [
+        "RequestPerson"
+      ]
+    },
+    "src/NIAWMS.Application/Requests/IRequestService.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Requests",
+      "new": "NIAWMS.Application.Requests",
+      "types": [
+        "IRequestService"
+      ]
+    },
+    "src/NIAWMS.Application/Requests/RequestPermissions.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Requests",
+      "new": "NIAWMS.Application.Requests",
+      "types": [
+        "RequestPermissions"
+      ]
+    },
+    "src/NIAWMS.Application/Requests/RequestReadModels.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Requests",
+      "new": "NIAWMS.Application.Requests",
+      "types": [
+        "RequestSearch",
+        "RequestRow",
+        "RequestAsset",
+        "RequestDetails"
+      ]
+    },
+    "src/NIAWMS.Application/Requests/RequestService.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Requests",
+      "new": "NIAWMS.Application.Requests",
+      "types": [
+        "RequestService"
+      ]
+    },
+    "src/NIAWMS.Application/Requests/RequestCommands.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Requests",
+      "new": "NIAWMS.Application.Requests",
+      "types": [
+        "SaveDraftCommand",
+        "RequestActionCommand"
+      ]
+    },
+    "src/NIAWMS.Application/Requests/RequestScope.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Requests",
+      "new": "NIAWMS.Application.Requests",
+      "types": [
+        "RequestScope"
+      ]
+    },
+    "src/NIAWMS.Application/Requests/IRequestStore.cs": {
+      "old": "NIAWMS.Application.EquipmentOperations.Requests",
+      "new": "NIAWMS.Application.Requests",
+      "types": [
+        "IRequestStore"
+      ]
+    },
+    "src/NIAWMS.Application/Common/Auditing/IAuditWriter.cs": {
+      "old": "NIAWMS.Application.Identity",
+      "new": "NIAWMS.Application.Common.Auditing",
+      "types": [
+        "IAuditWriter"
+      ]
+    },
+    "src/NIAWMS.Application/Common/Abstractions/IClock.cs": {
+      "old": "NIAWMS.Application.Identity",
+      "new": "NIAWMS.Application.Common.Abstractions",
+      "types": [
+        "IClock"
+      ]
+    },
+    "src/NIAWMS.Application/Common/Pagination/Page.cs": {
+      "old": "NIAWMS.Application.Catalog",
+      "new": "NIAWMS.Application.Common.Pagination",
+      "types": [
+        "Page"
+      ]
+    },
+    "src/NIAWMS.Application/Common/Transactions/IUnitOfWork.cs": {
+      "old": "NIAWMS.Application.Identity",
+      "new": "NIAWMS.Application.Common.Transactions",
+      "types": [
+        "IUnitOfWork"
+      ]
+    },
+    "src/NIAWMS.Application/Common/Transactions/OperationResult.cs": {
+      "old": "NIAWMS.Application.Inventory",
+      "new": "NIAWMS.Application.Common.Transactions",
+      "types": [
+        "OperationResult"
+      ]
+    },
+    "src/NIAWMS.Application/Common/Transactions/OperationContracts.cs": {
+      "old": "NIAWMS.Application.Inventory",
+      "new": "NIAWMS.Application.Common.Transactions",
+      "types": [
+        "PostedOperation",
+        "OperationRequest",
+        "IIdempotentExecutor"
+      ]
+    },
+    "src/NIAWMS.Application/Common/Authorization/ActorContext.cs": {
+      "old": "NIAWMS.Application.Identity",
+      "new": "NIAWMS.Application.Common.Authorization",
+      "types": [
+        "ActorContext"
+      ]
+    },
+    "src/NIAWMS.Application/Common/Authorization/ICurrentActor.cs": {
+      "old": "NIAWMS.Application.Identity",
+      "new": "NIAWMS.Application.Common.Authorization",
+      "types": [
+        "ICurrentActor"
+      ]
+    }
+  },
+  "symbols": {
+    "NIAWMS.Infrastructure.EquipmentOperations.CustodyStore": "NIAWMS.Infrastructure.Custody.CustodyStore",
+    "NIAWMS.Infrastructure.EquipmentOperations.CustodyMapping": "NIAWMS.Infrastructure.Custody.CustodyMapping",
+    "NIAWMS.Infrastructure.EquipmentOperations.RequestStore": "NIAWMS.Infrastructure.Requests.RequestStore",
+    "NIAWMS.Infrastructure.EquipmentOperations.RequestMapping": "NIAWMS.Infrastructure.Requests.RequestMapping",
+    "NIAWMS.Infrastructure.Identity.SystemClock": "NIAWMS.Infrastructure.Common.SystemClock",
+    "NIAWMS.Infrastructure.Identity.AuditWriter": "NIAWMS.Infrastructure.Common.Auditing.AuditWriter",
+    "NIAWMS.Infrastructure.Identity.UnitOfWork": "NIAWMS.Infrastructure.Common.Transactions.UnitOfWork",
+    "NIAWMS.Web.Presentation.TransactionArea": "NIAWMS.Web.Components.Recovery.TransactionArea",
+    "NIAWMS.Web.Presentation.TransactionRecovery": "NIAWMS.Web.Components.Recovery.TransactionRecovery",
+    "NIAWMS.Web.Presentation.DirectoryPagination": "NIAWMS.Web.Components.Pagination.DirectoryPagination",
+    "NIAWMS.Web.Presentation.WorkspaceDestination": "NIAWMS.Web.Components.Navigation.WorkspaceDestination",
+    "NIAWMS.Web.Presentation.WorkspaceNavigation": "NIAWMS.Web.Components.Navigation.WorkspaceNavigation",
+    "NIAWMS.Web.Presentation.PageHead": "NIAWMS.Web.Components.Layout.PageHead",
+    "NIAWMS.Web.Presentation.PageHeadingText": "NIAWMS.Web.Components.Layout.PageHeadingText",
+    "NIAWMS.Web.Presentation.EmptyMessage": "NIAWMS.Web.Components.Feedback.EmptyMessage",
+    "NIAWMS.Web.Presentation.CustodiesPage": "NIAWMS.Web.Features.Custody.CustodiesPage",
+    "NIAWMS.Web.Presentation.ApprovedIssuesPage": "NIAWMS.Web.Features.Custody.ApprovedIssuesPage",
+    "NIAWMS.Web.Presentation.CheckoutPage": "NIAWMS.Web.Features.Custody.CheckoutPage",
+    "NIAWMS.Web.Presentation.ReturnPage": "NIAWMS.Web.Features.Custody.ReturnPage",
+    "NIAWMS.Web.Presentation.CustodyRetry": "NIAWMS.Web.Features.Custody.CustodyRetry",
+    "NIAWMS.Web.Presentation.CustodyPresentation": "NIAWMS.Web.Features.Custody.CustodyPresentation",
+    "NIAWMS.Web.Presentation.FaultsPage": "NIAWMS.Web.Features.Maintenance.FaultsPage",
+    "NIAWMS.Web.Presentation.MaintenanceAssetPage": "NIAWMS.Web.Features.Maintenance.MaintenanceAssetPage",
+    "NIAWMS.Web.Presentation.FaultPage": "NIAWMS.Web.Features.Maintenance.FaultPage",
+    "NIAWMS.Web.Presentation.MaintenanceEditor": "NIAWMS.Web.Features.Maintenance.MaintenanceEditor",
+    "NIAWMS.Web.Presentation.MaintenanceRetry": "NIAWMS.Web.Features.Maintenance.MaintenanceRetry",
+    "NIAWMS.Web.Presentation.MaintenancePresentation": "NIAWMS.Web.Features.Maintenance.MaintenancePresentation",
+    "NIAWMS.Web.Presentation.AuthenticatorQr": "NIAWMS.Web.Features.Identity.AuthenticatorQr",
+    "NIAWMS.Web.Presentation.RequestsPage": "NIAWMS.Web.Features.Requests.RequestsPage",
+    "NIAWMS.Web.Presentation.RequestDraftPage": "NIAWMS.Web.Features.Requests.RequestDraftPage",
+    "NIAWMS.Web.Presentation.RequestDetailPage": "NIAWMS.Web.Features.Requests.RequestDetailPage",
+    "NIAWMS.Web.Presentation.RequestEditor": "NIAWMS.Web.Features.Requests.RequestEditor",
+    "NIAWMS.Web.Presentation.RequestRetry": "NIAWMS.Web.Features.Requests.RequestRetry",
+    "NIAWMS.Web.Presentation.RequestProgressStep": "NIAWMS.Web.Features.Requests.RequestProgressStep",
+    "NIAWMS.Web.Presentation.RequestPresentation": "NIAWMS.Web.Features.Requests.RequestPresentation",
+    "NIAWMS.Web.Presentation.StatusText": "NIAWMS.Web.Features.Assets.StatusText",
+    "NIAWMS.Web.Presentation.AssetPresentation": "NIAWMS.Web.Features.Assets.AssetPresentation",
+    "NIAWMS.Web.Presentation.DashboardPage": "NIAWMS.Web.Features.Dashboard.DashboardPage",
+    "NIAWMS.Web.Presentation.DashboardQueue": "NIAWMS.Web.Features.Dashboard.DashboardQueue",
+    "NIAWMS.Web.Presentation.DashboardTask": "NIAWMS.Web.Features.Dashboard.DashboardTask",
+    "NIAWMS.Web.Presentation.DashboardWorkspace": "NIAWMS.Web.Features.Dashboard.DashboardWorkspace",
+    "NIAWMS.Web.Presentation.DashboardPresentation": "NIAWMS.Web.Features.Dashboard.DashboardPresentation",
+    "NIAWMS.Web.Presentation.SetupPage": "NIAWMS.Web.Features.Catalog.SetupPage",
+    "NIAWMS.Web.Presentation.MasterEditor": "NIAWMS.Web.Features.Catalog.MasterEditor",
+    "NIAWMS.Web.Presentation.CatalogPresentation": "NIAWMS.Web.Features.Catalog.CatalogPresentation",
+    "NIAWMS.Web.Presentation.AccountsPage": "NIAWMS.Web.Features.Administration.AccountsPage",
+    "NIAWMS.Web.Presentation.OrganizationPage": "NIAWMS.Web.Features.Administration.OrganizationPage",
+    "NIAWMS.Web.Presentation.DepartmentEditor": "NIAWMS.Web.Features.Administration.DepartmentEditor",
+    "NIAWMS.Web.Presentation.EmployeeEditor": "NIAWMS.Web.Features.Administration.EmployeeEditor",
+    "NIAWMS.Web.Presentation.AuditPage": "NIAWMS.Web.Features.Administration.AuditPage",
+    "NIAWMS.Web.Presentation.AdminDirectoryQuery": "NIAWMS.Web.Features.Administration.AdminDirectoryQuery",
+    "NIAWMS.Web.Presentation.AccountEditor": "NIAWMS.Web.Features.Administration.AccountEditor",
+    "NIAWMS.Web.Presentation.IdentityPresentation": "NIAWMS.Web.Features.Administration.IdentityPresentation",
+    "NIAWMS.Web.Presentation.ReportFilterProblem": "NIAWMS.Web.Features.Reporting.ReportFilterProblem",
+    "NIAWMS.Web.Presentation.ReportColumns": "NIAWMS.Web.Features.Reporting.ReportColumns",
+    "NIAWMS.Web.Presentation.AuditEventDetails": "NIAWMS.Web.Features.Reporting.AuditEventDetails",
+    "NIAWMS.Web.Presentation.ReportPresentation": "NIAWMS.Web.Features.Reporting.ReportPresentation",
+    "NIAWMS.Web.Presentation.StockContext": "NIAWMS.Web.Features.Inventory.StockContext",
+    "NIAWMS.Web.Presentation.StockOperationPage": "NIAWMS.Web.Features.Inventory.StockOperationPage",
+    "NIAWMS.Web.Presentation.CountsPage": "NIAWMS.Web.Features.Inventory.CountsPage",
+    "NIAWMS.Web.Presentation.AdjustmentsPage": "NIAWMS.Web.Features.Inventory.AdjustmentsPage",
+    "NIAWMS.Web.Presentation.CountPage": "NIAWMS.Web.Features.Inventory.CountPage",
+    "NIAWMS.Web.Presentation.AdjustmentPage": "NIAWMS.Web.Features.Inventory.AdjustmentPage",
+    "NIAWMS.Web.Presentation.ReviewEditor": "NIAWMS.Web.Features.Inventory.ReviewEditor",
+    "NIAWMS.Web.Presentation.StockReviewPresentation": "NIAWMS.Web.Features.Inventory.StockReviewPresentation",
+    "NIAWMS.Web.Presentation.ReviewQuantitySummary": "NIAWMS.Web.Features.Inventory.ReviewQuantitySummary",
+    "NIAWMS.Web.Presentation.ReviewStep": "NIAWMS.Web.Features.Inventory.ReviewStep",
+    "NIAWMS.Web.Presentation.ReviewLifecycle": "NIAWMS.Web.Features.Inventory.ReviewLifecycle",
+    "NIAWMS.Web.Presentation.ReviewLivePreview": "NIAWMS.Web.Features.Inventory.ReviewLivePreview",
+    "NIAWMS.Web.Presentation.ReviewQueueSummary": "NIAWMS.Web.Features.Inventory.ReviewQueueSummary",
+    "NIAWMS.Web.Presentation.RejectedReviewAction": "NIAWMS.Web.Features.Inventory.RejectedReviewAction",
+    "NIAWMS.Web.Presentation.StockIndexPage": "NIAWMS.Web.Features.Inventory.StockIndexPage",
+    "NIAWMS.Web.Presentation.MovementIndexPage": "NIAWMS.Web.Features.Inventory.MovementIndexPage",
+    "NIAWMS.Web.Presentation.StockFormPage": "NIAWMS.Web.Features.Inventory.StockFormPage",
+    "NIAWMS.Web.Presentation.StockBalancePreview": "NIAWMS.Web.Features.Inventory.StockBalancePreview",
+    "NIAWMS.Web.Presentation.StockPresentation": "NIAWMS.Web.Features.Inventory.StockPresentation",
+    "NIAWMS.Application.EquipmentOperations.Custody.ICustodyService": "NIAWMS.Application.Custody.ICustodyService",
+    "NIAWMS.Application.EquipmentOperations.Custody.CustodyPermissions": "NIAWMS.Application.Custody.CustodyPermissions",
+    "NIAWMS.Application.EquipmentOperations.Custody.CustodyService": "NIAWMS.Application.Custody.CustodyService",
+    "NIAWMS.Application.EquipmentOperations.Custody.CustodySearch": "NIAWMS.Application.Custody.CustodySearch",
+    "NIAWMS.Application.EquipmentOperations.Custody.CustodyRow": "NIAWMS.Application.Custody.CustodyRow",
+    "NIAWMS.Application.EquipmentOperations.Custody.AssetReferences": "NIAWMS.Application.Custody.AssetReferences",
+    "NIAWMS.Application.EquipmentOperations.Custody.LocationChoice": "NIAWMS.Application.Custody.LocationChoice",
+    "NIAWMS.Application.EquipmentOperations.Custody.CustodyLookup": "NIAWMS.Application.Custody.CustodyLookup",
+    "NIAWMS.Application.EquipmentOperations.Custody.IssuePreparation": "NIAWMS.Application.Custody.IssuePreparation",
+    "NIAWMS.Application.EquipmentOperations.Custody.CustodyDetails": "NIAWMS.Application.Custody.CustodyDetails",
+    "NIAWMS.Application.EquipmentOperations.Custody.ICustodyStore": "NIAWMS.Application.Custody.ICustodyStore",
+    "NIAWMS.Application.EquipmentOperations.Custody.CheckoutAssetCommand": "NIAWMS.Application.Custody.CheckoutAssetCommand",
+    "NIAWMS.Application.EquipmentOperations.Custody.ReturnAssetCommand": "NIAWMS.Application.Custody.ReturnAssetCommand",
+    "NIAWMS.Application.Identity.DepartmentSummary": "NIAWMS.Application.Organization.DepartmentSummary",
+    "NIAWMS.Application.Identity.EmployeeSummary": "NIAWMS.Application.Organization.EmployeeSummary",
+    "NIAWMS.Application.Identity.OrganizationSnapshot": "NIAWMS.Application.Organization.OrganizationSnapshot",
+    "NIAWMS.Application.EquipmentOperations.Requests.RequestPerson": "NIAWMS.Application.Organization.RequestPerson",
+    "NIAWMS.Application.EquipmentOperations.Requests.IRequestService": "NIAWMS.Application.Requests.IRequestService",
+    "NIAWMS.Application.EquipmentOperations.Requests.RequestPermissions": "NIAWMS.Application.Requests.RequestPermissions",
+    "NIAWMS.Application.EquipmentOperations.Requests.RequestSearch": "NIAWMS.Application.Requests.RequestSearch",
+    "NIAWMS.Application.EquipmentOperations.Requests.RequestRow": "NIAWMS.Application.Requests.RequestRow",
+    "NIAWMS.Application.EquipmentOperations.Requests.RequestAsset": "NIAWMS.Application.Requests.RequestAsset",
+    "NIAWMS.Application.EquipmentOperations.Requests.RequestDetails": "NIAWMS.Application.Requests.RequestDetails",
+    "NIAWMS.Application.EquipmentOperations.Requests.RequestService": "NIAWMS.Application.Requests.RequestService",
+    "NIAWMS.Application.EquipmentOperations.Requests.SaveDraftCommand": "NIAWMS.Application.Requests.SaveDraftCommand",
+    "NIAWMS.Application.EquipmentOperations.Requests.RequestActionCommand": "NIAWMS.Application.Requests.RequestActionCommand",
+    "NIAWMS.Application.EquipmentOperations.Requests.RequestScope": "NIAWMS.Application.Requests.RequestScope",
+    "NIAWMS.Application.EquipmentOperations.Requests.IRequestStore": "NIAWMS.Application.Requests.IRequestStore",
+    "NIAWMS.Application.Identity.IAuditWriter": "NIAWMS.Application.Common.Auditing.IAuditWriter",
+    "NIAWMS.Application.Identity.IClock": "NIAWMS.Application.Common.Abstractions.IClock",
+    "NIAWMS.Application.Catalog.Page": "NIAWMS.Application.Common.Pagination.Page",
+    "NIAWMS.Application.Identity.IUnitOfWork": "NIAWMS.Application.Common.Transactions.IUnitOfWork",
+    "NIAWMS.Application.Inventory.OperationResult": "NIAWMS.Application.Common.Transactions.OperationResult",
+    "NIAWMS.Application.Inventory.PostedOperation": "NIAWMS.Application.Common.Transactions.PostedOperation",
+    "NIAWMS.Application.Inventory.OperationRequest": "NIAWMS.Application.Common.Transactions.OperationRequest",
+    "NIAWMS.Application.Inventory.IIdempotentExecutor": "NIAWMS.Application.Common.Transactions.IIdempotentExecutor",
+    "NIAWMS.Application.Identity.ActorContext": "NIAWMS.Application.Common.Authorization.ActorContext",
+    "NIAWMS.Application.Identity.ICurrentActor": "NIAWMS.Application.Common.Authorization.ICurrentActor"
+  },
+  "exceptions": {
+    "src/NIAWMS.Domain/Custody/AssetCustody.cs": {
+      "namespace": "NIAWMS.Domain.EquipmentOperations",
+      "expected": "NIAWMS.Domain.Custody",
+      "reason": "EF Core persisted entity identity; migration history retained"
+    },
+    "src/NIAWMS.Domain/Custody/Checkout.cs": {
+      "namespace": "NIAWMS.Domain.EquipmentOperations",
+      "expected": "NIAWMS.Domain.Custody",
+      "reason": "EF Core persisted entity identity; migration history retained"
+    },
+    "src/NIAWMS.Domain/Custody/ReturnRecord.cs": {
+      "namespace": "NIAWMS.Domain.EquipmentOperations",
+      "expected": "NIAWMS.Domain.Custody",
+      "reason": "EF Core persisted entity identity; migration history retained"
+    },
+    "src/NIAWMS.Domain/Requests/ApprovalDecision.cs": {
+      "namespace": "NIAWMS.Domain.EquipmentOperations",
+      "expected": "NIAWMS.Domain.Requests",
+      "reason": "EF Core persisted entity identity; migration history retained"
+    },
+    "src/NIAWMS.Domain/Requests/EquipmentRequest.cs": {
+      "namespace": "NIAWMS.Domain.EquipmentOperations",
+      "expected": "NIAWMS.Domain.Requests",
+      "reason": "EF Core persisted entity identity; migration history retained"
+    }
+  },
+  "modified_source": [
+    "src/NIAWMS.Application/Catalog/CatalogSearch.cs",
+    "src/NIAWMS.Application/Catalog/CatalogService.cs",
+    "src/NIAWMS.Application/Catalog/ICatalogService.cs",
+    "src/NIAWMS.Application/Catalog/ICatalogStore.cs",
+    "src/NIAWMS.Application/Common/Abstractions/IClock.cs",
+    "src/NIAWMS.Application/Common/Auditing/IAuditWriter.cs",
+    "src/NIAWMS.Application/Common/Authorization/ActorContext.cs",
+    "src/NIAWMS.Application/Common/Authorization/ICurrentActor.cs",
+    "src/NIAWMS.Application/Common/Pagination/Page.cs",
+    "src/NIAWMS.Application/Common/Transactions/IUnitOfWork.cs",
+    "src/NIAWMS.Application/Common/Transactions/OperationContracts.cs",
+    "src/NIAWMS.Application/Common/Transactions/OperationResult.cs",
+    "src/NIAWMS.Application/Custody/CustodyCommands.cs",
+    "src/NIAWMS.Application/Custody/CustodyPermissions.cs",
+    "src/NIAWMS.Application/Custody/CustodyReadModels.cs",
+    "src/NIAWMS.Application/Custody/CustodyService.cs",
+    "src/NIAWMS.Application/Custody/ICustodyService.cs",
+    "src/NIAWMS.Application/Custody/ICustodyStore.cs",
+    "src/NIAWMS.Application/Identity/AccountPolicy.cs",
+    "src/NIAWMS.Application/Identity/IAdministrationService.cs",
+    "src/NIAWMS.Application/Import/PilotImporter.cs",
+    "src/NIAWMS.Application/Inventory/IStockPostingService.cs",
+    "src/NIAWMS.Application/Inventory/IStockReviewService.cs",
+    "src/NIAWMS.Application/Inventory/IStockReviewStore.cs",
+    "src/NIAWMS.Application/Inventory/IStockService.cs",
+    "src/NIAWMS.Application/Inventory/IStockStore.cs",
+    "src/NIAWMS.Application/Inventory/StockPermissions.cs",
+    "src/NIAWMS.Application/Inventory/StockReadModels.cs",
+    "src/NIAWMS.Application/Inventory/StockReviewModels.cs",
+    "src/NIAWMS.Application/Inventory/StockReviewPolicy.cs",
+    "src/NIAWMS.Application/Inventory/StockReviewPosting.cs",
+    "src/NIAWMS.Application/Inventory/StockReviewService.cs",
+    "src/NIAWMS.Application/Inventory/StockService.cs",
+    "src/NIAWMS.Application/Maintenance/IMaintenanceService.cs",
+    "src/NIAWMS.Application/Maintenance/IMaintenanceStore.cs",
+    "src/NIAWMS.Application/Maintenance/MaintenanceReadModels.cs",
+    "src/NIAWMS.Application/Maintenance/MaintenanceService.cs",
+    "src/NIAWMS.Application/Maintenance/ReturnFaultOperations.cs",
+    "src/NIAWMS.Application/Organization/IPeopleDirectory.cs",
+    "src/NIAWMS.Application/Organization/OrganizationModels.cs",
+    "src/NIAWMS.Application/Organization/RequestPerson.cs",
+    "src/NIAWMS.Application/Reporting/IReportStore.cs",
+    "src/NIAWMS.Application/Reporting/IReportingQueries.cs",
+    "src/NIAWMS.Application/Reporting/ReportPermissions.cs",
+    "src/NIAWMS.Application/Reporting/ReportQueryModels.cs",
+    "src/NIAWMS.Application/Reporting/ReportReadModels.cs",
+    "src/NIAWMS.Application/Reporting/ReportingQueries.cs",
+    "src/NIAWMS.Application/Requests/IRequestService.cs",
+    "src/NIAWMS.Application/Requests/IRequestStore.cs",
+    "src/NIAWMS.Application/Requests/RequestCommands.cs",
+    "src/NIAWMS.Application/Requests/RequestPermissions.cs",
+    "src/NIAWMS.Application/Requests/RequestReadModels.cs",
+    "src/NIAWMS.Application/Requests/RequestScope.cs",
+    "src/NIAWMS.Application/Requests/RequestService.cs",
+    "src/NIAWMS.Infrastructure/Catalog/SqlCatalogStore.cs",
+    "src/NIAWMS.Infrastructure/Common/Auditing/AuditWriter.cs",
+    "src/NIAWMS.Infrastructure/Common/SystemClock.cs",
+    "src/NIAWMS.Infrastructure/Common/Transactions/UnitOfWork.cs",
+    "src/NIAWMS.Infrastructure/Custody/CustodyMapping.cs",
+    "src/NIAWMS.Infrastructure/Custody/CustodyStore.cs",
+    "src/NIAWMS.Infrastructure/DependencyInjection.cs",
+    "src/NIAWMS.Infrastructure/Identity/AccountService.cs",
+    "src/NIAWMS.Infrastructure/Identity/AdministrationService.cs",
+    "src/NIAWMS.Infrastructure/Identity/CurrentActor.cs",
+    "src/NIAWMS.Infrastructure/Identity/PrincipalFactory.cs",
+    "src/NIAWMS.Infrastructure/Identity/SessionValidator.cs",
+    "src/NIAWMS.Infrastructure/Import/OperatorSession.cs",
+    "src/NIAWMS.Infrastructure/Inventory/IdempotentExecutor.cs",
+    "src/NIAWMS.Infrastructure/Inventory/SqlStockStore.cs",
+    "src/NIAWMS.Infrastructure/Inventory/StockReviewStore.cs",
+    "src/NIAWMS.Infrastructure/Maintenance/MaintenanceStore.cs",
+    "src/NIAWMS.Infrastructure/Persistence/NiawmsDbContext.cs",
+    "src/NIAWMS.Infrastructure/Reporting/SqlReportStore.cs",
+    "src/NIAWMS.Infrastructure/Requests/RequestMapping.cs",
+    "src/NIAWMS.Infrastructure/Requests/RequestStore.cs",
+    "src/NIAWMS.Web/Components/Feedback/EmptyMessage.cs",
+    "src/NIAWMS.Web/Components/Layout/PageHead.cs",
+    "src/NIAWMS.Web/Components/Layout/PageHeadingText.cs",
+    "src/NIAWMS.Web/Components/Navigation/WorkspaceNavigation.cs",
+    "src/NIAWMS.Web/Components/Pagination/DirectoryPagination.cs",
+    "src/NIAWMS.Web/Components/Recovery/TransactionRecovery.cs",
+    "src/NIAWMS.Web/Controllers/AccountController.cs",
+    "src/NIAWMS.Web/Controllers/AdminController.cs",
+    "src/NIAWMS.Web/Controllers/AssetsController.cs",
+    "src/NIAWMS.Web/Controllers/CatalogController.cs",
+    "src/NIAWMS.Web/Controllers/CustodyController.cs",
+    "src/NIAWMS.Web/Controllers/LocationsController.cs",
+    "src/NIAWMS.Web/Controllers/MaintenanceController.cs",
+    "src/NIAWMS.Web/Controllers/ReportsController.cs",
+    "src/NIAWMS.Web/Controllers/RequestsController.cs",
+    "src/NIAWMS.Web/Controllers/StockController.cs",
+    "src/NIAWMS.Web/Controllers/StockReviewController.cs",
+    "src/NIAWMS.Web/Features/Administration/AdministrationPages.cs",
+    "src/NIAWMS.Web/Features/Assets/AssetPresentation.cs",
+    "src/NIAWMS.Web/Features/Catalog/CatalogPresentation.cs",
+    "src/NIAWMS.Web/Features/Catalog/SetupPage.cs",
+    "src/NIAWMS.Web/Features/Custody/CustodyPages.cs",
+    "src/NIAWMS.Web/Features/Dashboard/DashboardPage.cs",
+    "src/NIAWMS.Web/Features/Identity/AuthenticatorQr.cs",
+    "src/NIAWMS.Web/Features/Inventory/StockContext.cs",
+    "src/NIAWMS.Web/Features/Inventory/StockPresentation.cs",
+    "src/NIAWMS.Web/Features/Inventory/StockReviewPages.cs",
+    "src/NIAWMS.Web/Features/Maintenance/MaintenancePages.cs",
+    "src/NIAWMS.Web/Features/Reporting/ReportPresentation.cs",
+    "src/NIAWMS.Web/Features/Requests/RequestPages.cs",
+    "src/NIAWMS.Web/Operations/OperatorCommands.cs",
+    "src/NIAWMS.Web/Views/_ViewImports.cshtml",
+    "tests/NIAWMS.Application.Tests/AccountPolicyTests.cs",
+    "tests/NIAWMS.Application.Tests/CatalogServiceTests.cs",
+    "tests/NIAWMS.Application.Tests/CustodyServiceTests.cs",
+    "tests/NIAWMS.Application.Tests/MaintenanceServiceTests.cs",
+    "tests/NIAWMS.Application.Tests/PeopleDirectoryTests.cs",
+    "tests/NIAWMS.Application.Tests/ReportingTests.cs",
+    "tests/NIAWMS.Application.Tests/RequestEligibilityTests.cs",
+    "tests/NIAWMS.Application.Tests/RequestServiceTests.cs",
+    "tests/NIAWMS.Application.Tests/StockReviewServiceTests.cs",
+    "tests/NIAWMS.Integration.Tests/CatalogSqlTests.cs",
+    "tests/NIAWMS.Integration.Tests/CustodySqlTests.cs",
+    "tests/NIAWMS.Integration.Tests/IdentitySqlTests.cs",
+    "tests/NIAWMS.Integration.Tests/MaintenanceSqlTests.cs",
+    "tests/NIAWMS.Integration.Tests/ReportingImportSqlTests.cs",
+    "tests/NIAWMS.Integration.Tests/RequestSqlTests.cs",
+    "tests/NIAWMS.Integration.Tests/StockReviewSqlTests.cs",
+    "tests/NIAWMS.Integration.Tests/StockSqlTests.cs",
+    "tests/NIAWMS.TestSupport/SyntheticCustody.cs",
+    "tests/NIAWMS.TestSupport/SyntheticMaintenance.cs",
+    "tests/NIAWMS.TestSupport/SyntheticReports.cs",
+    "tests/NIAWMS.TestSupport/SyntheticRequests.cs",
+    "tests/NIAWMS.TestSupport/SyntheticStock.cs",
+    "tests/NIAWMS.TestSupport/SyntheticStockReviews.cs",
+    "tests/NIAWMS.TestSupport/SyntheticWorkspace.cs",
+    "tests/NIAWMS.Web.Tests/CustodyWorkflowTests.cs",
+    "tests/NIAWMS.Web.Tests/DashboardPresentationTests.cs",
+    "tests/NIAWMS.Web.Tests/DirectoryPaginationTests.cs",
+    "tests/NIAWMS.Web.Tests/IdentityPresentationTests.cs",
+    "tests/NIAWMS.Web.Tests/MaintenanceWorkflowTests.cs",
+    "tests/NIAWMS.Web.Tests/OperatorAuthenticationTests.cs",
+    "tests/NIAWMS.Web.Tests/PeopleDirectoryRegistrationTests.cs",
+    "tests/NIAWMS.Web.Tests/ReportWorkflowTests.cs",
+    "tests/NIAWMS.Web.Tests/RequestWorkflowTests.cs",
+    "tests/NIAWMS.Web.Tests/StockReviewWorkflowTests.cs",
+    "tests/NIAWMS.Web.Tests/StockWorkflowTests.cs",
+    "tests/NIAWMS.Web.Tests/TransactionRecoveryTests.cs",
+    "tests/NIAWMS.Web.Tests/WorkspaceNavigationTests.cs",
+    "tools/NIAWMS.PreviewHost/PresentationSamplesController.cs",
+    "tools/NIAWMS.PreviewHost/Program.cs"
+  ],
+  "source_zip_sha256": "fc2d63c33f9577ded67169b03e06d37db91f3fb424ea6a244bb207bd08635eff",
+  "checks": {
+    "namespace_assertions": 526,
+    "normalized_source_equivalence": 146,
+    "migration_bytes_preserved": true,
+    "relative_markdown_links_checked": 145,
+    "broken_relative_markdown_links": 0,
+    "compiled": false
+  },
+  "changes": {
+    "modified": [
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "README.md",
+      "docs/IMPLEMENTATION_STATUS.md",
+      "docs/README.md",
+      "docs/release/revision7-acceptance.md",
+      "docs/release/revision7-people-directory-plan.md",
+      "docs/release/revision7-roadmap.md",
+      "scripts/quality/verify.py",
+      "src/NIAWMS.Application/Catalog/CatalogSearch.cs",
+      "src/NIAWMS.Application/Catalog/CatalogService.cs",
+      "src/NIAWMS.Application/Catalog/ICatalogService.cs",
+      "src/NIAWMS.Application/Catalog/ICatalogStore.cs",
+      "src/NIAWMS.Application/Common/Abstractions/IClock.cs",
+      "src/NIAWMS.Application/Common/Auditing/IAuditWriter.cs",
+      "src/NIAWMS.Application/Common/Authorization/ActorContext.cs",
+      "src/NIAWMS.Application/Common/Authorization/ICurrentActor.cs",
+      "src/NIAWMS.Application/Common/Pagination/Page.cs",
+      "src/NIAWMS.Application/Common/Transactions/IUnitOfWork.cs",
+      "src/NIAWMS.Application/Common/Transactions/OperationContracts.cs",
+      "src/NIAWMS.Application/Common/Transactions/OperationResult.cs",
+      "src/NIAWMS.Application/Custody/CustodyCommands.cs",
+      "src/NIAWMS.Application/Custody/CustodyPermissions.cs",
+      "src/NIAWMS.Application/Custody/CustodyReadModels.cs",
+      "src/NIAWMS.Application/Custody/CustodyService.cs",
+      "src/NIAWMS.Application/Custody/ICustodyService.cs",
+      "src/NIAWMS.Application/Custody/ICustodyStore.cs",
+      "src/NIAWMS.Application/Identity/AccountPolicy.cs",
+      "src/NIAWMS.Application/Identity/IAdministrationService.cs",
+      "src/NIAWMS.Application/Import/PilotImporter.cs",
+      "src/NIAWMS.Application/Inventory/IStockPostingService.cs",
+      "src/NIAWMS.Application/Inventory/IStockReviewService.cs",
+      "src/NIAWMS.Application/Inventory/IStockReviewStore.cs",
+      "src/NIAWMS.Application/Inventory/IStockService.cs",
+      "src/NIAWMS.Application/Inventory/IStockStore.cs",
+      "src/NIAWMS.Application/Inventory/StockPermissions.cs",
+      "src/NIAWMS.Application/Inventory/StockReadModels.cs",
+      "src/NIAWMS.Application/Inventory/StockReviewModels.cs",
+      "src/NIAWMS.Application/Inventory/StockReviewPolicy.cs",
+      "src/NIAWMS.Application/Inventory/StockReviewPosting.cs",
+      "src/NIAWMS.Application/Inventory/StockReviewService.cs",
+      "src/NIAWMS.Application/Inventory/StockService.cs",
+      "src/NIAWMS.Application/Maintenance/IMaintenanceService.cs",
+      "src/NIAWMS.Application/Maintenance/IMaintenanceStore.cs",
+      "src/NIAWMS.Application/Maintenance/MaintenanceReadModels.cs",
+      "src/NIAWMS.Application/Maintenance/MaintenanceService.cs",
+      "src/NIAWMS.Application/Maintenance/ReturnFaultOperations.cs",
+      "src/NIAWMS.Application/Organization/IPeopleDirectory.cs",
+      "src/NIAWMS.Application/Organization/OrganizationModels.cs",
+      "src/NIAWMS.Application/Organization/RequestPerson.cs",
+      "src/NIAWMS.Application/Reporting/IReportStore.cs",
+      "src/NIAWMS.Application/Reporting/IReportingQueries.cs",
+      "src/NIAWMS.Application/Reporting/ReportPermissions.cs",
+      "src/NIAWMS.Application/Reporting/ReportQueryModels.cs",
+      "src/NIAWMS.Application/Reporting/ReportReadModels.cs",
+      "src/NIAWMS.Application/Reporting/ReportingQueries.cs",
+      "src/NIAWMS.Application/Requests/IRequestService.cs",
+      "src/NIAWMS.Application/Requests/IRequestStore.cs",
+      "src/NIAWMS.Application/Requests/RequestCommands.cs",
+      "src/NIAWMS.Application/Requests/RequestPermissions.cs",
+      "src/NIAWMS.Application/Requests/RequestReadModels.cs",
+      "src/NIAWMS.Application/Requests/RequestScope.cs",
+      "src/NIAWMS.Application/Requests/RequestService.cs",
+      "src/NIAWMS.Infrastructure/Catalog/SqlCatalogStore.cs",
+      "src/NIAWMS.Infrastructure/Common/Auditing/AuditWriter.cs",
+      "src/NIAWMS.Infrastructure/Common/SystemClock.cs",
+      "src/NIAWMS.Infrastructure/Common/Transactions/UnitOfWork.cs",
+      "src/NIAWMS.Infrastructure/Custody/CustodyMapping.cs",
+      "src/NIAWMS.Infrastructure/Custody/CustodyStore.cs",
+      "src/NIAWMS.Infrastructure/DependencyInjection.cs",
+      "src/NIAWMS.Infrastructure/Identity/AccountService.cs",
+      "src/NIAWMS.Infrastructure/Identity/AdministrationService.cs",
+      "src/NIAWMS.Infrastructure/Identity/CurrentActor.cs",
+      "src/NIAWMS.Infrastructure/Identity/PrincipalFactory.cs",
+      "src/NIAWMS.Infrastructure/Identity/SessionValidator.cs",
+      "src/NIAWMS.Infrastructure/Import/OperatorSession.cs",
+      "src/NIAWMS.Infrastructure/Inventory/IdempotentExecutor.cs",
+      "src/NIAWMS.Infrastructure/Inventory/SqlStockStore.cs",
+      "src/NIAWMS.Infrastructure/Inventory/StockReviewStore.cs",
+      "src/NIAWMS.Infrastructure/Maintenance/MaintenanceStore.cs",
+      "src/NIAWMS.Infrastructure/Persistence/NiawmsDbContext.cs",
+      "src/NIAWMS.Infrastructure/Reporting/SqlReportStore.cs",
+      "src/NIAWMS.Infrastructure/Requests/RequestMapping.cs",
+      "src/NIAWMS.Infrastructure/Requests/RequestStore.cs",
+      "src/NIAWMS.Web/Components/Feedback/EmptyMessage.cs",
+      "src/NIAWMS.Web/Components/Layout/PageHead.cs",
+      "src/NIAWMS.Web/Components/Layout/PageHeadingText.cs",
+      "src/NIAWMS.Web/Components/Navigation/WorkspaceNavigation.cs",
+      "src/NIAWMS.Web/Components/Pagination/DirectoryPagination.cs",
+      "src/NIAWMS.Web/Components/Recovery/TransactionRecovery.cs",
+      "src/NIAWMS.Web/Controllers/AccountController.cs",
+      "src/NIAWMS.Web/Controllers/AdminController.cs",
+      "src/NIAWMS.Web/Controllers/AssetsController.cs",
+      "src/NIAWMS.Web/Controllers/CatalogController.cs",
+      "src/NIAWMS.Web/Controllers/CustodyController.cs",
+      "src/NIAWMS.Web/Controllers/LocationsController.cs",
+      "src/NIAWMS.Web/Controllers/MaintenanceController.cs",
+      "src/NIAWMS.Web/Controllers/ReportsController.cs",
+      "src/NIAWMS.Web/Controllers/RequestsController.cs",
+      "src/NIAWMS.Web/Controllers/StockController.cs",
+      "src/NIAWMS.Web/Controllers/StockReviewController.cs",
+      "src/NIAWMS.Web/Features/Administration/AdministrationPages.cs",
+      "src/NIAWMS.Web/Features/Assets/AssetPresentation.cs",
+      "src/NIAWMS.Web/Features/Catalog/CatalogPresentation.cs",
+      "src/NIAWMS.Web/Features/Catalog/SetupPage.cs",
+      "src/NIAWMS.Web/Features/Custody/CustodyPages.cs",
+      "src/NIAWMS.Web/Features/Dashboard/DashboardPage.cs",
+      "src/NIAWMS.Web/Features/Identity/AuthenticatorQr.cs",
+      "src/NIAWMS.Web/Features/Inventory/StockContext.cs",
+      "src/NIAWMS.Web/Features/Inventory/StockPresentation.cs",
+      "src/NIAWMS.Web/Features/Inventory/StockReviewPages.cs",
+      "src/NIAWMS.Web/Features/Maintenance/MaintenancePages.cs",
+      "src/NIAWMS.Web/Features/Reporting/ReportPresentation.cs",
+      "src/NIAWMS.Web/Features/Requests/RequestPages.cs",
+      "src/NIAWMS.Web/Operations/OperatorCommands.cs",
+      "src/NIAWMS.Web/Views/_ViewImports.cshtml",
+      "tests/NIAWMS.Application.Tests/AccountPolicyTests.cs",
+      "tests/NIAWMS.Application.Tests/CatalogServiceTests.cs",
+      "tests/NIAWMS.Application.Tests/CustodyServiceTests.cs",
+      "tests/NIAWMS.Application.Tests/MaintenanceServiceTests.cs",
+      "tests/NIAWMS.Application.Tests/PeopleDirectoryTests.cs",
+      "tests/NIAWMS.Application.Tests/ReportingTests.cs",
+      "tests/NIAWMS.Application.Tests/RequestEligibilityTests.cs",
+      "tests/NIAWMS.Application.Tests/RequestServiceTests.cs",
+      "tests/NIAWMS.Application.Tests/StockReviewServiceTests.cs",
+      "tests/NIAWMS.Integration.Tests/CatalogSqlTests.cs",
+      "tests/NIAWMS.Integration.Tests/CustodySqlTests.cs",
+      "tests/NIAWMS.Integration.Tests/IdentitySqlTests.cs",
+      "tests/NIAWMS.Integration.Tests/MaintenanceSqlTests.cs",
+      "tests/NIAWMS.Integration.Tests/ReportingImportSqlTests.cs",
+      "tests/NIAWMS.Integration.Tests/RequestSqlTests.cs",
+      "tests/NIAWMS.Integration.Tests/StockReviewSqlTests.cs",
+      "tests/NIAWMS.Integration.Tests/StockSqlTests.cs",
+      "tests/NIAWMS.TestSupport/SyntheticCustody.cs",
+      "tests/NIAWMS.TestSupport/SyntheticMaintenance.cs",
+      "tests/NIAWMS.TestSupport/SyntheticReports.cs",
+      "tests/NIAWMS.TestSupport/SyntheticRequests.cs",
+      "tests/NIAWMS.TestSupport/SyntheticStock.cs",
+      "tests/NIAWMS.TestSupport/SyntheticStockReviews.cs",
+      "tests/NIAWMS.TestSupport/SyntheticWorkspace.cs",
+      "tests/NIAWMS.Web.Tests/CustodyWorkflowTests.cs",
+      "tests/NIAWMS.Web.Tests/DashboardPresentationTests.cs",
+      "tests/NIAWMS.Web.Tests/DirectoryPaginationTests.cs",
+      "tests/NIAWMS.Web.Tests/IdentityPresentationTests.cs",
+      "tests/NIAWMS.Web.Tests/MaintenanceWorkflowTests.cs",
+      "tests/NIAWMS.Web.Tests/OperatorAuthenticationTests.cs",
+      "tests/NIAWMS.Web.Tests/PeopleDirectoryRegistrationTests.cs",
+      "tests/NIAWMS.Web.Tests/ReportWorkflowTests.cs",
+      "tests/NIAWMS.Web.Tests/RequestWorkflowTests.cs",
+      "tests/NIAWMS.Web.Tests/StockReviewWorkflowTests.cs",
+      "tests/NIAWMS.Web.Tests/StockWorkflowTests.cs",
+      "tests/NIAWMS.Web.Tests/TransactionRecoveryTests.cs",
+      "tests/NIAWMS.Web.Tests/WorkspaceNavigationTests.cs",
+      "tools/NIAWMS.PreviewHost/PresentationSamplesController.cs",
+      "tools/NIAWMS.PreviewHost/Program.cs"
+    ],
+    "removed": [],
+    "added": [
+      "docs/architecture/namespace-ownership.md",
+      "docs/release/checkpoint07-namespace-manifest.json",
+      "docs/release/checkpoint07-verification.json",
+      "scripts/quality/check-namespace-alignment.py",
+      "tests/NIAWMS.Web.Tests/NamespaceModelCompatibilityTests.cs"
+    ],
+    "previous_file_hashes": {
+      "AGENTS.md": "619032726459e1cccd4620240dab80ce9e7e7549886edc4ab76a036192722b75",
+      "CHANGELOG.md": "18c795dcc8063e4e8f721021515c091f41514300653ea7c3947fc899785cef74",
+      "README.md": "8ff7262a4e4176c83ed05fd3bc43ad62190fbc25e847a8786aab3242b1b87cb5",
+      "docs/IMPLEMENTATION_STATUS.md": "e521c2af48c64fc39130cc62790466e232d3833c1e269381e6e654ea4a5b455d",
+      "docs/README.md": "c013f7b284534e7ba1b9e89bf85809bedc6004e940c6ebd98ee030270ec2a423",
+      "docs/release/revision7-acceptance.md": "7c3a5484dc72b490e4ad0f90d9307f406d0f7c3cbd68158959d8d2f313224ad8",
+      "docs/release/revision7-people-directory-plan.md": "18b246e931ae26729e104e9d2b2a9ca677bba2a2e08a75353874d368cd7cf83e",
+      "docs/release/revision7-roadmap.md": "5c042f4fe9938c2c03243182a5f26d6cc5fc703d95957a5f84876d5b1aa426f8",
+      "scripts/quality/verify.py": "1f5578bae6db8794b7942424125b122bbd5ae57992490a224d7526a59b727118",
+      "src/NIAWMS.Application/Catalog/CatalogSearch.cs": "7fb2dbd6537a5682359f503ac4e1443375a64f0fcb32607cab8fc0e462169c6f",
+      "src/NIAWMS.Application/Catalog/CatalogService.cs": "d6fca243b36b16f3cc1738eca74226cebe7aef1aa43cb96914a02da03e56777a",
+      "src/NIAWMS.Application/Catalog/ICatalogService.cs": "468caad0f08164ccd32f1bab316c3926936b52ef905aff52dd245af73c17eb3a",
+      "src/NIAWMS.Application/Catalog/ICatalogStore.cs": "1714e9f664538cd2b8b6e5abee02ba764efd5c3dc08407a9d920cc63bda471a6",
+      "src/NIAWMS.Application/Common/Abstractions/IClock.cs": "5b72a114591f3f109ee423a896a2a3f27d4b20a46572da1401fe65ca3c173ee1",
+      "src/NIAWMS.Application/Common/Auditing/IAuditWriter.cs": "823b707d9edc38135578e345b4184811d19a4981eb23d58465ecff8b775bc07a",
+      "src/NIAWMS.Application/Common/Authorization/ActorContext.cs": "f6a5f427d70b85f765b9550251f2058cc92d5a7416e8e71c8313e583971e67bb",
+      "src/NIAWMS.Application/Common/Authorization/ICurrentActor.cs": "51e493068c748dc27973e668c4b6a9fe11e23c3620bcdb9ed7b0135d3bb8b44e",
+      "src/NIAWMS.Application/Common/Pagination/Page.cs": "0515ea6ce480d42e08c0e03daf453bbfc1257e570bee6fdab49ad303e841e734",
+      "src/NIAWMS.Application/Common/Transactions/IUnitOfWork.cs": "66e14ca212700f94a5f1a7bcec1082d6a75e52eb70acc9c8bc620814cde34115",
+      "src/NIAWMS.Application/Common/Transactions/OperationContracts.cs": "c6385ac647920666454bdf1354d32b0ca60d676b884f831d0a977dafb3b4d210",
+      "src/NIAWMS.Application/Common/Transactions/OperationResult.cs": "4252a4850bce6ce1e14d44c2a1f8fa31478458385cffeb423b4a97c65f585e46",
+      "src/NIAWMS.Application/Custody/CustodyCommands.cs": "b6449a02d9084ae7fa0459c26759353aad7c8a24b8cffdb98cc4c57e07f0a2c1",
+      "src/NIAWMS.Application/Custody/CustodyPermissions.cs": "5a63cf3bd4e2fe4a2204b5b5e8e82e657d531288411fdf6783148011d2ac1a97",
+      "src/NIAWMS.Application/Custody/CustodyReadModels.cs": "9712d48979850fab34b7112c33b7a1086911e5ee27bcd82dd35ee64b75873e42",
+      "src/NIAWMS.Application/Custody/CustodyService.cs": "24ce2ff4b53d174147ea9d440d83e6a4148607cd477cc853f8a17ccf0122451c",
+      "src/NIAWMS.Application/Custody/ICustodyService.cs": "ab2b6bb1350142ea77203b818680b3f1ad2f8d554979cf17971e48c37e7672de",
+      "src/NIAWMS.Application/Custody/ICustodyStore.cs": "0de0e3c55836bc9deece751f0aff20cf59fdc53b416af2c73cbd107d411e936e",
+      "src/NIAWMS.Application/Identity/AccountPolicy.cs": "68b137aa1112aff7fac1bbe51b662f1ac737780ea5619dbd326e103229b09385",
+      "src/NIAWMS.Application/Identity/IAdministrationService.cs": "0da957d07aacbcc0d6139f7cb6465b82b67d259333e653bd3c21177c2e88acc0",
+      "src/NIAWMS.Application/Import/PilotImporter.cs": "6589c2e5d47ed00870607018969b245c3390baa1273039cd662b667cd6f08fbd",
+      "src/NIAWMS.Application/Inventory/IStockPostingService.cs": "c5bd2a1e813af8e417cd85fe8d96ad642420ad6c25d02a47973bc5a420327f4d",
+      "src/NIAWMS.Application/Inventory/IStockReviewService.cs": "cbed31bad7a31d70a500f5daee6c37c69f8ad71fadb15c69a254d39cca79458c",
+      "src/NIAWMS.Application/Inventory/IStockReviewStore.cs": "7a6a1fdbadc5b81a3580b3e15e31e09949e3b10640af578776e8f977403221b8",
+      "src/NIAWMS.Application/Inventory/IStockService.cs": "d017a8ecdd0e4e88382415d4df9915fd9dd4543ef3661a631dd1906e29f7edd8",
+      "src/NIAWMS.Application/Inventory/IStockStore.cs": "7e15c695717809a128f9f65341aaa58cd6c30407bd42b40cc95017abc2ec99d2",
+      "src/NIAWMS.Application/Inventory/StockPermissions.cs": "dcd540d9fbe385f58be0b46b3a5fc6d9e74dc4c99c4ca1ab360145ace5ed8fd4",
+      "src/NIAWMS.Application/Inventory/StockReadModels.cs": "4ef7a2286dadf647b5c3330e3285d692bfa4472fde3fb926fc4f85db634da77e",
+      "src/NIAWMS.Application/Inventory/StockReviewModels.cs": "dd136002a2691a565cd9bacb35fb540d5838813bf6f534c0affa603fb9ac82c9",
+      "src/NIAWMS.Application/Inventory/StockReviewPolicy.cs": "1f174d8b4ca53276c0c2ade1d0c77402491dd88e7768bf7fc71af4a0416f217c",
+      "src/NIAWMS.Application/Inventory/StockReviewPosting.cs": "79e8ba1066d2c949ae69bdb6508432c517b8f6065118c5928cf699db5e81fcb8",
+      "src/NIAWMS.Application/Inventory/StockReviewService.cs": "5a9351f578314cb7a87d7a05b429cb211b053c2f06b6146089f9a4149384f49c",
+      "src/NIAWMS.Application/Inventory/StockService.cs": "d164b49730d427e0180374d9ccefe4baf66c6c1d890b5f7c79a5019f51fad755",
+      "src/NIAWMS.Application/Maintenance/IMaintenanceService.cs": "88ff19b5ed3cf0d3880cd4082643adfc4718db0120682745c73df0bafff8c12e",
+      "src/NIAWMS.Application/Maintenance/IMaintenanceStore.cs": "c799b18ddbc5ae70680b06b9a33a578561a5e8c4abc8092632624dad8bd694ae",
+      "src/NIAWMS.Application/Maintenance/MaintenanceReadModels.cs": "9c1c898e7d5794cc50c2b5000a2ba811fa40514a04d3e5b3e33aad32d2d16f2b",
+      "src/NIAWMS.Application/Maintenance/MaintenanceService.cs": "ab6453e209b3807737ea01f0e92f9074d41d25359e7e519fcf5c2e1d0f465881",
+      "src/NIAWMS.Application/Maintenance/ReturnFaultOperations.cs": "1a65dd6f650fe22da2dea0756dd6dee2f087b964bd25ee14c2b1f86e19a39fce",
+      "src/NIAWMS.Application/Organization/IPeopleDirectory.cs": "010c2d5e273eb24ec5bbf3bcd5a946723e42dc1af47214a16118369ff75b04fe",
+      "src/NIAWMS.Application/Organization/OrganizationModels.cs": "92d601b40e604d5cb2b0ab5a6973f265d89b2357e70efbef8f124956812164f4",
+      "src/NIAWMS.Application/Organization/RequestPerson.cs": "2ee3b50ba0c15b3ee019dc52e6bac4af05cbff199d004f6db5048f1b38986f08",
+      "src/NIAWMS.Application/Reporting/IReportStore.cs": "734fd990493dcf99690746ffd02fa2055d6a6579bdefea23b126e88e0c016146",
+      "src/NIAWMS.Application/Reporting/IReportingQueries.cs": "5e1ece566dfcbcd99f552b2c0c85bf0e3233a7a3ff0f783a6222e70b4cc10a31",
+      "src/NIAWMS.Application/Reporting/ReportPermissions.cs": "2a03f100fef2150a661a17362273317a6c7384d45d335c21313ded38ec4b7eb2",
+      "src/NIAWMS.Application/Reporting/ReportQueryModels.cs": "115d982ff22fd1969018396bf0671f507a59ed84c7e6997f669fa30015a59bf5",
+      "src/NIAWMS.Application/Reporting/ReportReadModels.cs": "26c60f03725e2191a89d497630508bbf46f9d9798a009b5a936be97e29d32cc4",
+      "src/NIAWMS.Application/Reporting/ReportingQueries.cs": "a74d2f07206c9ce00c6e0bf309d761d7f9e78ad8d80486573e44aa306addf912",
+      "src/NIAWMS.Application/Requests/IRequestService.cs": "b8281daabc598cdbcead7dc2e206ce497587408b39eed29f8ab544bbe0aac62f",
+      "src/NIAWMS.Application/Requests/IRequestStore.cs": "5081a864147187c6ef6daf3950d2dca143201dc3eb7c7f18f7f8c3e12d722939",
+      "src/NIAWMS.Application/Requests/RequestCommands.cs": "6eb748be15dcc7d32094a619e9feecf7b51d3df1820eae01bad1cd511e201fd2",
+      "src/NIAWMS.Application/Requests/RequestPermissions.cs": "ce032ac2ed162f548b7ec3ecd3a2f666135e7b427355ae864c04c2b93b34acb7",
+      "src/NIAWMS.Application/Requests/RequestReadModels.cs": "24e384aefa2b9731eb442d70fdd7a43173781a7b3bba3042ed68ef05bfbcb42a",
+      "src/NIAWMS.Application/Requests/RequestScope.cs": "9e94b7f0ef46d5455e246a1be4e3417778423d5317d9ea1f77cf5e3ea95075d1",
+      "src/NIAWMS.Application/Requests/RequestService.cs": "a494e738d7d27266130a5e2701bc0d1b94d2bcffe2b829b8154861b06e8cd1fb",
+      "src/NIAWMS.Infrastructure/Catalog/SqlCatalogStore.cs": "73bd087f574e0fb4a88c14a8e2d963a09cdaa3cacfbe994083189fea361af44a",
+      "src/NIAWMS.Infrastructure/Common/Auditing/AuditWriter.cs": "92c9d556de11ce4ba7e8d763d84bcd1db3594e49a67f636f8e14ec91fc6ab69e",
+      "src/NIAWMS.Infrastructure/Common/SystemClock.cs": "9dded244c783aaef004507cc25f01d62719c30fffef705e55519b64b68b59e84",
+      "src/NIAWMS.Infrastructure/Common/Transactions/UnitOfWork.cs": "2dbfaff0241b8a6270608bc1dba55008bda71d3c48e8070e471e22bd4d0c0680",
+      "src/NIAWMS.Infrastructure/Custody/CustodyMapping.cs": "bfede2f21322173470a864ecf4d837ff7d9f9035702e60d7ce2f0a83fc8a856c",
+      "src/NIAWMS.Infrastructure/Custody/CustodyStore.cs": "396665308fe5dff965b7a954138a3213035e643b805a5fda5959256bbe9603d9",
+      "src/NIAWMS.Infrastructure/DependencyInjection.cs": "729e158479304497d7a8b2ecaa7281d3ba9e1f8468ef300ebdc32bd28fbe6b18",
+      "src/NIAWMS.Infrastructure/Identity/AccountService.cs": "1db052e5257a585f67c6db9d82e0d75a7c25b79994d584daafa95470a17ce166",
+      "src/NIAWMS.Infrastructure/Identity/AdministrationService.cs": "063d1980e1ab06f8a9a0914aa4c1c594753559d8993618c92f32d01a6623f159",
+      "src/NIAWMS.Infrastructure/Identity/CurrentActor.cs": "edb56d847cd090f0a025b96eef555879c64adf7d5f3a2f4c30cac44964d44ce7",
+      "src/NIAWMS.Infrastructure/Identity/PrincipalFactory.cs": "bedb9e6277e174d5ca1c9f38b4faa25fe66b869b75217437a5d74cb95357fc61",
+      "src/NIAWMS.Infrastructure/Identity/SessionValidator.cs": "f82ecbfc221446a3d5341cce2d1605a2e3170844d398ede38e44ef6d468b2b33",
+      "src/NIAWMS.Infrastructure/Import/OperatorSession.cs": "cc9eced76410f1040641880e07424b8036ef75ac542111a2df01451ed9c7428d",
+      "src/NIAWMS.Infrastructure/Inventory/IdempotentExecutor.cs": "393756caf373b073ad66b5f8e7bb5c787d6f1435bbfe00013cecbe2708e52831",
+      "src/NIAWMS.Infrastructure/Inventory/SqlStockStore.cs": "eeee0e790fd9b38808ab1acaf2d28403b82e60cf4691ebf730aac1471ffae97c",
+      "src/NIAWMS.Infrastructure/Inventory/StockReviewStore.cs": "9f374e87def834dc0a917a655e60cc3c9fe20d8ed9c84d01606e5cc92a5063a5",
+      "src/NIAWMS.Infrastructure/Maintenance/MaintenanceStore.cs": "e134538a8329717d484baf219afd6410c4758a61d42e998a891e777412628c90",
+      "src/NIAWMS.Infrastructure/Persistence/NiawmsDbContext.cs": "b15e44358e0003fd0889c5e0d3515451d8a6ebd20e033ab2e9e98342cbea7370",
+      "src/NIAWMS.Infrastructure/Reporting/SqlReportStore.cs": "8d8877f489d394ab1676eaff27e3b48f9af9f0d0a4ce711cb5f983dd81a66251",
+      "src/NIAWMS.Infrastructure/Requests/RequestMapping.cs": "0dfd7ab64c5553729b21901bca3bab3aef9f44c29b118613c60f2fd83f803729",
+      "src/NIAWMS.Infrastructure/Requests/RequestStore.cs": "83d135a3657bc1d80031e8510b0cd2c22348cf01c0dd19c2850e7e200d5592b3",
+      "src/NIAWMS.Web/Components/Feedback/EmptyMessage.cs": "7cb3b0037e6aa9d12eada990fe0857e9347740da7fb7b511794e1e202c90aba5",
+      "src/NIAWMS.Web/Components/Layout/PageHead.cs": "32acc6cb822bebf7a54b415b7e5319f7341c68a6d35d41c5f6e7c82b062ee264",
+      "src/NIAWMS.Web/Components/Layout/PageHeadingText.cs": "e062930d468fc728178264acdce9d306c07c791b578446a39597f4f8d8a56d17",
+      "src/NIAWMS.Web/Components/Navigation/WorkspaceNavigation.cs": "5246e9d585fcf2c97b710f65948edb8279ad7be92e2ce0c2251359355259ff65",
+      "src/NIAWMS.Web/Components/Pagination/DirectoryPagination.cs": "64c5823dd8bce01ed4994a5862cc41bd716add10297d522bef235ccbd7067bcf",
+      "src/NIAWMS.Web/Components/Recovery/TransactionRecovery.cs": "3cdd8931d96b0b09a7e77bbbc88d40c39cc534552ae4dbf4c89183f5f33905c7",
+      "src/NIAWMS.Web/Controllers/AccountController.cs": "556744eb02c7d47843589d3d7fdf59969ea24f9622b34c2f7e93f9f3e6c44b22",
+      "src/NIAWMS.Web/Controllers/AdminController.cs": "0cf0c0ca6d7d1fe601aedd5fef471933655387b4b99dd60db2f910aa4f725540",
+      "src/NIAWMS.Web/Controllers/AssetsController.cs": "3fc9294f2b259bb287cee2243c1960f24f6c49bf15ba9f02582cb2775532bbdd",
+      "src/NIAWMS.Web/Controllers/CatalogController.cs": "9cc5de06523ed4cb57b7bb6b42a7bc872905da9353fc25fa87873fe95c8730e4",
+      "src/NIAWMS.Web/Controllers/CustodyController.cs": "244570a4d017b7b5d2dde12c1d59b98367570979531818e4206f11c7a1633ffb",
+      "src/NIAWMS.Web/Controllers/LocationsController.cs": "fa9eae8a84541db0bb625d8edacaef42cd8a1f98c3a7dfa8dd70e9f74264a03d",
+      "src/NIAWMS.Web/Controllers/MaintenanceController.cs": "79e1f2138fcc22cc318d6616fcd5c4b41bd20ed3e4714998918da9a185746fb7",
+      "src/NIAWMS.Web/Controllers/ReportsController.cs": "0a86f927985fe5669315be2e4295b536cc45a30f721ae1110ac5ad072fe5c537",
+      "src/NIAWMS.Web/Controllers/RequestsController.cs": "7487cafc2d48b2da8b4591431fe3cd17374303788d1a3c6368df23965fb1da71",
+      "src/NIAWMS.Web/Controllers/StockController.cs": "1a4837c567eba2549b763829d6e02fc620fb3e3ccea49188700ff287740e162f",
+      "src/NIAWMS.Web/Controllers/StockReviewController.cs": "76083251bbf68d7f1f786104b84507cec2086b0456b1c08f1d44dba9191760ab",
+      "src/NIAWMS.Web/Features/Administration/AdministrationPages.cs": "fa2d7f291e7b025910dd3478588e3b4e644e9ef6660e0c4b341a94eaf3e7c23b",
+      "src/NIAWMS.Web/Features/Assets/AssetPresentation.cs": "8cf212d3aaacaeaf4a10a9cb071bb3cc1cc2a90840141ec611ed602336f3c064",
+      "src/NIAWMS.Web/Features/Catalog/CatalogPresentation.cs": "42935c59c6d362b5dc5dfd63106c5215f99c10723d9923ba7bfc3076b3ab264a",
+      "src/NIAWMS.Web/Features/Catalog/SetupPage.cs": "5896d1d7bf1206114f48e84a0684c141ad07a6be9de480509f96d54013913b61",
+      "src/NIAWMS.Web/Features/Custody/CustodyPages.cs": "5622a07831ec2ae1d7a395b5f095639a3f849296768468aaaf905d682bbe7419",
+      "src/NIAWMS.Web/Features/Dashboard/DashboardPage.cs": "da95648d8bf1805e26a8c46396568a3fe9e129b8885b9e36a8e75803b48811fa",
+      "src/NIAWMS.Web/Features/Identity/AuthenticatorQr.cs": "432e10a95544d323d3d02a74b4470114eec1a3be987bae69ddf7111d3c8aa644",
+      "src/NIAWMS.Web/Features/Inventory/StockContext.cs": "b4910ab9d74befb1058bc3c2249969bf7b1e45fe78c2b545c695a890f69867e8",
+      "src/NIAWMS.Web/Features/Inventory/StockPresentation.cs": "38a3aeac5933859817301549b4e8005ad8eb7b2853c1de1b31fb9c2a35067768",
+      "src/NIAWMS.Web/Features/Inventory/StockReviewPages.cs": "f764a63fafb3af492316f97162c12c00e53bca04559b5738f27e4942b6b9f33a",
+      "src/NIAWMS.Web/Features/Maintenance/MaintenancePages.cs": "06912ec1e4eda0d621d93260b44fa1d7ae35524d24662861e7a70da951777c89",
+      "src/NIAWMS.Web/Features/Reporting/ReportPresentation.cs": "72de846ff10ac9924c0ead15ff6f95f101beaecbc85cc0db0680b91e91d6a9bc",
+      "src/NIAWMS.Web/Features/Requests/RequestPages.cs": "c0364c346877bdccdea26da51d791a9484f847c505fce991a2c2f71671268471",
+      "src/NIAWMS.Web/Operations/OperatorCommands.cs": "cf736419446f8c70f7b2cfb6ca7cef734a1f1b04fde8c5dfc4183668fabad004",
+      "src/NIAWMS.Web/Views/_ViewImports.cshtml": "d6cc43e7d7ffe051d47ec4e184c92d2261a73fd47db0ec916118a2f22dbcea86",
+      "tests/NIAWMS.Application.Tests/AccountPolicyTests.cs": "d1cdd21c7c0fa062b2bacd6c44863a10d75cc0f37226562b189c87eb54c918ee",
+      "tests/NIAWMS.Application.Tests/CatalogServiceTests.cs": "449f40915ac85a35693fee41a2ce2a9b95af0d874ad2ac67d91fdc29d69a884b",
+      "tests/NIAWMS.Application.Tests/CustodyServiceTests.cs": "536453e725aacc469cc30e798143cf303163a86498b8cf4d79203c8afa34a21e",
+      "tests/NIAWMS.Application.Tests/MaintenanceServiceTests.cs": "5c46bcc4df2900dd3f8a3e6998c9d24a74b0779dde65de6e026b3830798150d0",
+      "tests/NIAWMS.Application.Tests/PeopleDirectoryTests.cs": "24c6792aa8bcaf59e3258e1fb48d48f286f0e276a2ba3b37eccf88762868d867",
+      "tests/NIAWMS.Application.Tests/ReportingTests.cs": "a43907b8f09bfaae62ab54671f7ea4a37c9df65868cb78c76f47f537e82cfc25",
+      "tests/NIAWMS.Application.Tests/RequestEligibilityTests.cs": "5bf5f6e488709d6944a802f542719cc6a2cec10cd7687b21a07340256a8cbbad",
+      "tests/NIAWMS.Application.Tests/RequestServiceTests.cs": "de55eda900028977522dd2d9b4139a6fcfbb660146246b590daed7ff705610de",
+      "tests/NIAWMS.Application.Tests/StockReviewServiceTests.cs": "09dbafe126da550604ce9a858caeb62f7ac08280a39e19a5b7ba6273db967c0a",
+      "tests/NIAWMS.Integration.Tests/CatalogSqlTests.cs": "0b0782bc5e3e82341512ffec19f5d4ce8ab91844cd0a3cf462784772dd202a74",
+      "tests/NIAWMS.Integration.Tests/CustodySqlTests.cs": "aaf661e5146f7cb0e718c159b552039813f0f9f97194fe565d956c5052959871",
+      "tests/NIAWMS.Integration.Tests/IdentitySqlTests.cs": "5ec3078169868e4d1146c0c10c045f9091abf11525963d27707d6fe418dfd34d",
+      "tests/NIAWMS.Integration.Tests/MaintenanceSqlTests.cs": "89167dababe60d031685ed2ac3ad771614b821b8d300f8d1b815f22796d84d70",
+      "tests/NIAWMS.Integration.Tests/ReportingImportSqlTests.cs": "de27d4bf3d1ba5e4fa013c881eb3f81e224c897320f6c4d619396f6e12de6b38",
+      "tests/NIAWMS.Integration.Tests/RequestSqlTests.cs": "75f76dc74c1754d5e54688500b7490780fc0e909e220806e9747a3b461c65ee3",
+      "tests/NIAWMS.Integration.Tests/StockReviewSqlTests.cs": "59a56acc1408ac420389c3233b6f5ff488192977fd15219184010a128e6e8c94",
+      "tests/NIAWMS.Integration.Tests/StockSqlTests.cs": "c974b4167df8006d9844f9ee50161471e1c0ed126580355b8577b94150d45514",
+      "tests/NIAWMS.TestSupport/SyntheticCustody.cs": "6b05fea999cb0c3ba5e626c0c9af54877c75262b311da950d053f3f01a8ac44a",
+      "tests/NIAWMS.TestSupport/SyntheticMaintenance.cs": "23112d1fd7973bff5c14f0cc9592718bc63a2eecd381c55789434824ca5a47cc",
+      "tests/NIAWMS.TestSupport/SyntheticReports.cs": "9ef2bc7033705c2e053c2106a5bfdba85d4f28ee5fd10b0210fa7cb742a53191",
+      "tests/NIAWMS.TestSupport/SyntheticRequests.cs": "3bed7948b5682123f206cd77f291beb24d6a9ef69dfa5b773a0e5385b90ba0de",
+      "tests/NIAWMS.TestSupport/SyntheticStock.cs": "ba96b2636a7e925907ac4c0305afab5143c91232ccd86ac4459fed1953c2c1f9",
+      "tests/NIAWMS.TestSupport/SyntheticStockReviews.cs": "65546d03fe1004c3aafa2a356f774204c6d51be5aae314d5bb1a77507325e70d",
+      "tests/NIAWMS.TestSupport/SyntheticWorkspace.cs": "dd3221cd11ec98265a59fc7d71b8febdc693d903eb37ed989bc378310c3651c7",
+      "tests/NIAWMS.Web.Tests/CustodyWorkflowTests.cs": "910151714b3782998cc82b4614977ca4c45de9ad3a82b2619b9e051785e2889f",
+      "tests/NIAWMS.Web.Tests/DashboardPresentationTests.cs": "f9a2ea52ae3d604348d7527366f44d0422954a1cb7ebc1bf3ab03dce644ede89",
+      "tests/NIAWMS.Web.Tests/DirectoryPaginationTests.cs": "2f2077de9628b1b9ce776698d5e0863ada49509f5a6daf5a8e83037fc7989ade",
+      "tests/NIAWMS.Web.Tests/IdentityPresentationTests.cs": "3e492037b82d15717469e07e58a24117fb487895b641c366cdf6adc8fcbf7a07",
+      "tests/NIAWMS.Web.Tests/MaintenanceWorkflowTests.cs": "f70aa6f664937f76c7166d68d647e908b523bbe4836ab2a6c63bc43329cd22be",
+      "tests/NIAWMS.Web.Tests/OperatorAuthenticationTests.cs": "79335ce1c49c672b118ac7c7ee84ef89e27e527d773afe5ad86ce3cea25146f0",
+      "tests/NIAWMS.Web.Tests/PeopleDirectoryRegistrationTests.cs": "d75d03c608d9ea635c2f5bd5e807e2da3f2e0074be91c2a0f2370c5e4e4f0a41",
+      "tests/NIAWMS.Web.Tests/ReportWorkflowTests.cs": "44b1d20b8b5f4bc0aa37beda73ed61256c4e2e05cae5dec36c84f551990901bf",
+      "tests/NIAWMS.Web.Tests/RequestWorkflowTests.cs": "0d6b47ff20d1ee5ce68436029859718cf7b13fa3e6b3edf6acf47b9f72406ee5",
+      "tests/NIAWMS.Web.Tests/StockReviewWorkflowTests.cs": "4898847fee9db59e6ead65486db79571796745cd960e89e481875b5579884d65",
+      "tests/NIAWMS.Web.Tests/StockWorkflowTests.cs": "717650c6f779322d3b8d85cee9c1e695f23ca9f2743f8a1a5ccb09af4bbd5f9a",
+      "tests/NIAWMS.Web.Tests/TransactionRecoveryTests.cs": "14906afa152481424100ef78bed789339b7322bf8acf054c7af0e82d6c6241fe",
+      "tests/NIAWMS.Web.Tests/WorkspaceNavigationTests.cs": "d4eb8851ffb43530b017a5fef8e6885f97ff429c805e7939aa55d71c50fb741f",
+      "tools/NIAWMS.PreviewHost/PresentationSamplesController.cs": "8ed83afd829fea71d6d3e87904094133628eb883bab39e31b2ab097947c30e0b",
+      "tools/NIAWMS.PreviewHost/Program.cs": "a508ad9483ed646b1ef883e42c6297a81383bd9fbb70bf935443450ffcb6f751"
+    }
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "recorded_at_utc": "2026-12-10T11:32:03.566236+00:00",
+  "recorded_date_local": "2026-12-10",
+  "timezone": "Asia/Dhaka",
+  "status": "UI_UPGRADED_LOCAL_APP_RUNNING",
+  "release_accepted": false,
+  "scope": "Owner-requested UI form/table audit and presentation upgrades on the seeded synthetic localhost application.",
+  "implementation_inventory_sha256": "a1793810e4d34bcd4250a1be3bb47b9db336d7c95823ef6519ab69c06ee1c4d9",
+  "inventory_hash_contract": "SHA-256 of UTF-8 sorted Path + space + lowercase content SHA-256 + LF per entry.",
+  "implementation_inventory_files": 472,
+  "implementation_inventory_evidence": "artifacts/quality/ui-form-table-candidate-files.json",
+  "preceding_seed_inventory_sha256": "9aeca0ad9b6fc9ceb68053708dc3bc09645e048345ac8dc6fbafa55318782f34",
+  "affected_files": [
+    {
+      "path": "src/NIAWMS.Web/Views/Admin/Accounts.cshtml",
+      "before_sha256": "0c69920c27474dd67ce324c91e5925a3ce5132bfb6c67d563bc418a1c035aeee",
+      "after_sha256": "d6c0ac7915175324a7c568133d1a3cf6a920a09799eb806ab416fdf541512a1a"
+    },
+    {
+      "path": "src/NIAWMS.Web/Views/Assets/Index.cshtml",
+      "before_sha256": "ba414024df5951cc37bf690d9216a03205a5ab96675ef7aad07fa0bf511366e7",
+      "after_sha256": "02e8bbcfd459f5837e3695e66fb7e7a85a6685a8b4072b9ec08d07c07f990c0f"
+    },
+    {
+      "path": "src/NIAWMS.Web/Views/Catalog/Index.cshtml",
+      "before_sha256": "27b19f108957ee202bcb828f3c8fa8a9a51d5a5f31057b3089142f5d27c42a1a",
+      "after_sha256": "8ce0f6a2f27b230dff3c9fd2c767c6929256026ce7957bbaf6bd273ebe293d90"
+    },
+    {
+      "path": "src/NIAWMS.Web/Views/Requests/Index.cshtml",
+      "before_sha256": "ceb614dc789f5c1c2426c3554a4cfcfbd67986f2e48028d2ab414bcb47d09f7b",
+      "after_sha256": "4ad9092af6afebbf1202a30870dbbc4253318aa35c6aa9a4952509b99af3b5dd"
+    },
+    {
+      "path": "src/NIAWMS.Web/Views/Stock/Index.cshtml",
+      "before_sha256": "607dad804f3752b9520d1897524d4bb07d0e044ff77e519425d5564c7d44abb2",
+      "after_sha256": "2124905e385186b08436021941349625af96e9ac24f2a05af705b5377424f97b"
+    },
+    {
+      "path": "src/NIAWMS.Web/Views/Stock/Post.cshtml",
+      "before_sha256": "8e647a358b970cb11a3a3b1a3e816c6b5fef6ec36d2c232eb9d1d55ce2d42222",
+      "after_sha256": "0e38683c0e40b8f89c9724c0e4d6af6f344673ccfdc45677b0e80bca9c87667c"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/components/directory.css",
+      "before_sha256": "4a5394f26eb92ea655464fa2e269b110c679b6f23d8b797b3369a3908fa92f90",
+      "after_sha256": "f34767cb7593fa6672847f3e06a150c33b838937a27c4de177c657d3f653e5e5"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/components/entity-picker.css",
+      "before_sha256": "57ed66287a0698ef400c7d0bd7b78759fdfd8524aad0defbe4e6bf99db0a8210",
+      "after_sha256": "b6c097b89a68ab0d013aecfe66c52f463f4e73e444c1ef73c1aed964bc6e28b9"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/core/foundation.css",
+      "before_sha256": "bf5588d48f68b1c4e907098b50f630c0ce87b0a10b9aa0a8f27365e2977a2ac3",
+      "after_sha256": "3859156a3729e7bde39bcea249b5305fe72839eb22c85e99b59241bf553287dc"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/features/administration.css",
+      "before_sha256": "4f8bc134635aaf2d964b8fb76c86e452abc358924cf30ba6df94ebe03ab07c40",
+      "after_sha256": "1c58158b1be1ec8537615d8639add17a842ab234d51b68f20eb3b9829f035d65"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/features/assets.css",
+      "before_sha256": "8f4360977da0a6bc74ef18ae1e5c57aa91145c9a1d6c1b425af4f279ce0ef7db",
+      "after_sha256": "482f1c05bb2837139162ccba71c400a2a848fb18086263021dc22d03aa17e94f"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/features/stock-transactions.css",
+      "before_sha256": "08999f6db6858f5526c79637692aa896ab499329712278bfe69d29445e5fbcd2",
+      "after_sha256": "a61dea87055ae96b38f581136f8d9f94efe10b43992b2dd349f9a5d16da0057b"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/features/stock.css",
+      "before_sha256": "5387cf25f0274443abe590fa813a6fcf114e73355add1cd05ec8dad02996dbeb",
+      "after_sha256": "6cb47232a538a90170e41e516d895063f039b447ea9069686f971aeb138d4b25"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/layouts/mobile.css",
+      "before_sha256": "59ab85096e822998e28318a066a09769bbbef27db9538ec81c06fb659ab5b13d",
+      "after_sha256": "3b3869ff9de0d6c58755959b56161a165d5c934e1baa5b57888a44f34c555829"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/layouts/pages.css",
+      "before_sha256": "471c68bfe0b91a110b797ea9c3cfeb83925cec3d2c371d83d1d9540efd50e5f2",
+      "after_sha256": "a47db035fb048de44d1a30d48b0da6ca14a277b0be60ff2ae2c2d5edb89310aa"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/js/components/entity-picker.js",
+      "before_sha256": "8cf326586d8b84c81bd5c237af782adfe005b08dd772e990aea8086c62bbb684",
+      "after_sha256": "56e155110007817e4539258fd366a821db9ab7c4e723b94b5317e2aa254107ac"
+    }
+  ],
+  "affected_file_counts": {
+    "css": 9,
+    "razor": 6,
+    "javascript": 1
+  },
+  "unchanged_backend_controllers_tests_and_tooling": true,
+  "new_ef_migrations": 0,
+  "unchanged_migration_source_files": 17,
+  "sdk": "10.0.405",
+  "runtime_and_ef": "10.0.16",
+  "locked_release_build": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0,
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build/validate.ps1 -WithoutSql"
+  },
+  "offline_tests": {
+    "passed": 585,
+    "failed": 0,
+    "skipped": 0,
+    "reports": [
+      {
+        "report": "artifacts/test-results/e17970234b0b404fb00262744ad52548/Application.trx",
+        "sha256": "1460afb5c98fcf9ac1990cccfd387410cab313047eba1693a06ced9704235c38",
+        "total": 172,
+        "passed": 172,
+        "failed": 0,
+        "not_executed": 0
+      },
+      {
+        "report": "artifacts/test-results/e17970234b0b404fb00262744ad52548/Domain.trx",
+        "sha256": "6b438c17413a7b39ef3b3058a03cbdc14e997e49f3736eebb877f6876520052c",
+        "total": 83,
+        "passed": 83,
+        "failed": 0,
+        "not_executed": 0
+      },
+      {
+        "report": "artifacts/test-results/e17970234b0b404fb00262744ad52548/Web.trx",
+        "sha256": "ac398a991d7ea52787f3093af3ff76a497fc27b1f62b7bae3b9ae1cafc6ccb09",
+        "total": 330,
+        "passed": 330,
+        "failed": 0,
+        "not_executed": 0
+      }
+    ]
+  },
+  "sql_integration": {
+    "run_for_this_ui_candidate": false,
+    "preceding_seed_candidate_passed": 8,
+    "preceding_run": "artifacts/test-results/ef0d0d5b9d7348f08a6e2ad08a931811/",
+    "note": "Current real-app SQL posting/reconciliation is separate from the isolated SQL suites and from pilot acceptance."
+  },
+  "source_and_standalone_browser": {
+    "command": "python scripts/quality/verify.py --browser --output artifacts/quality/ui-form-table-browser-final.json",
+    "passed_suites": 27,
+    "reported_assertions": 1284,
+    "failed_suites": 0,
+    "compiled_preview_requested": false
+  },
+  "rendered_ui_audit": {
+    "baseline_cases": 82,
+    "final_cases": 94,
+    "viewport_widths": [
+      1440,
+      768,
+      390,
+      320
+    ],
+    "passed_checks": 464,
+    "failed_checks": 0,
+    "command": "python artifacts/quality/ui-form-table-audit.py after-final",
+    "roles": [
+      "Warehouse manager",
+      "System administrator",
+      "Employee",
+      "Department manager"
+    ]
+  },
+  "six_role_live_workflow": {
+    "passed": 123,
+    "failed": 0,
+    "command": "python scripts/quality/check-development-app.py",
+    "intentional_stock_receipt_units": 3,
+    "aggregate_count_delta": {
+      "stockMovements": 1,
+      "auditEvents": 1,
+      "operationReceipts": 1
+    },
+    "operation_replay_and_csrf_passed": true
+  },
+  "database": "Niawms_Development",
+  "database_verified_at_utc": "2026-12-10T11:26:30.7742725+00:00",
+  "counts": {
+    "accounts": 17,
+    "departments": 6,
+    "employees": 48,
+    "categories": 8,
+    "warehouses": 1,
+    "bins": 16,
+    "catalogItems": 32,
+    "assets": 240,
+    "stockBalances": 64,
+    "stockMovements": 226,
+    "requests": 84,
+    "custodies": 24,
+    "openCustodies": 12,
+    "returns": 12,
+    "faults": 18,
+    "counts": 16,
+    "adjustments": 16,
+    "auditEvents": 1001,
+    "operationReceipts": 550
+  },
+  "reconciliation": {
+    "AsOfUtc": "2026-12-10T11:26:30.1772933+00:00",
+    "BalanceMismatches": 0,
+    "DuplicateOpenCustody": 0,
+    "CheckoutMismatches": 0,
+    "TransferMismatches": 0,
+    "IsClean": true
+  },
+  "app_process": {
+    "ProcessId": 10324,
+    "StartedUtc": "2026-12-10T11:06:48.7051287Z",
+    "Application": "C:\\Users\\user\\Downloads\\NIAWMS_Revision7_Checkpoint07\\NIAWMS\\src\\NIAWMS.Web\\bin\\Release\\net10.0\\NIAWMS.Web.dll",
+    "Origin": "https://localhost:7243",
+    "Scope": "Synthetic localhost development; owner-authorized temporary operator identity"
+  },
+  "strict_https_and_bindings": {
+    "VerifiedUtc": "2026-12-10T11:31:30.4674208Z",
+    "ProcessId": 10324,
+    "ProcessName": "dotnet",
+    "Checks": [
+      {
+        "Path": "/Account/Login",
+        "Status": 200,
+        "StrictHttps": true
+      },
+      {
+        "Path": "/health/live",
+        "Status": 200,
+        "StrictHttps": true
+      }
+    ],
+    "Listeners": [
+      {
+        "LocalAddress": "::1",
+        "LocalPort": 7243,
+        "OwningProcess": 10324
+      },
+      {
+        "LocalAddress": "::1",
+        "LocalPort": 5243,
+        "OwningProcess": 10324
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 7243,
+        "OwningProcess": 10324
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 5243,
+        "OwningProcess": 10324
+      }
+    ],
+    "LocalhostOnly": true
+  },
+  "owner_authorized_identity_scope": "Temporary current Windows SQL operator identity for synthetic localhost development only.",
+  "limitations": [
+    "Manual screen-reader and physical device/keyboard evaluation remain open.",
+    "Physical print/QR and complete WCAG acceptance remain open.",
+    "Restricted pilot identity, SQL servicing, recovery, load, approved real data and named UAT gates remain open.",
+    "No deployment artifact or historical compiled-baseline equivalence accepted."
+  ],
+  "raw_evidence": [
+    {
+      "path": "artifacts/quality/ui-form-table-runtime.log",
+      "sha256": "e879327cf0bac68e9e8d2674c55f08b690b0645850f79e990d8efacb93908c0a"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table-browser-final.json",
+      "sha256": "4710969b645d0ab0005766ab39c8f472bfdc43356acc6e44ef0d961c6cd58b49"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table-browser-final.log",
+      "sha256": "14968b8fd25421c72eb7f52393eaae0c0886e5ca5153f32628a9601f36bbbfa5"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table/before/audit.json",
+      "sha256": "39cabbed4a85d4f84827942c958f4ad994c34640cda126ba461fe77da5e4ebfa"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table/after-final/audit.json",
+      "sha256": "52520b470700eb2da740359b85269672889b6a909b9595adebd75cc118061af9"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table/after-final/interaction-checks.json",
+      "sha256": "3517d2f2baf5f93cc6c215aa76296f050b791d17f9a8f66d1b9fdc9ce9910b29"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table-final-audit.log",
+      "sha256": "ca789e7efea61da6afa77d78d7311277164b5a29667b37a387232438fca28a14"
+    },
+    {
+      "path": "artifacts/quality/ui-table-diagnostics-final.log",
+      "sha256": "78044dbebe5d91b7a279698337be53daa356d702934a8e99f113868afe75a20e"
+    },
+    {
+      "path": "artifacts/quality/development-app-smoke.json",
+      "sha256": "d454c7e3cd9d53c52d4ae7acdd3bcedcc1e80a783150bbf0565b973b1b61d6af"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table-live-smoke.log",
+      "sha256": "38da0114a3acedc4633cea313213780a22820ac260779e239c7316ace480d6a1"
+    },
+    {
+      "path": "artifacts/quality/development-data.json",
+      "sha256": "28c0c2b8c11d6ef8ba8dc2dea9be87fc80592ab46cc4e2e66d079d60178f22fb"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table-data-verify.log",
+      "sha256": "5c583b8758cb19d4fb470fe9d505fd5c96ebacae369831bd400e18c5f54b30a9"
+    },
+    {
+      "path": "artifacts/quality/ui-source-before.json",
+      "sha256": "f9c5cbeed94fcbc41afd8aaf6f51d85057df38631cf0aa053cebc8ed43595214"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table-candidate-files.json",
+      "sha256": "8e117bb57b172cf76d72f02f613c42675b267426db27453832a789912b97251a"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table-live-host.json",
+      "sha256": "092d6029186a339a6f6a9977e6a01c530ecd84e74a4b3f5f6143524dd554e12d"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+name: NIAWMS candidate verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline-dotnet:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Locked restore, Release build and offline tests
+        shell: pwsh
+        run: ./scripts/build/validate.ps1 -WithoutSql
+      - name: Retain test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-dotnet-results
+          path: artifacts/test-results/
+          if-no-files-found: warn
+  static-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Install pinned browser tooling
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+      - name: Static and standalone browser verification
+        run: python scripts/quality/verify.py --browser
+      - name: Retain quality evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-browser-results
+          path: artifacts/quality/results.json
+          if-no-files-found: warn

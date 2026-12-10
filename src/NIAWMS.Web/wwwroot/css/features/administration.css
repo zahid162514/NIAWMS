@@ -1,0 +1,27 @@
+/* U14: directory and focused administration editors. */
+.admin-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-6)}
+.admin-overview .panel{display:grid;gap:var(--space-2);padding:var(--space-4);min-width:0;overflow-wrap:anywhere}
+.admin-overview span{color:var(--muted);font-size:var(--type-meta)}
+.admin-overview strong{font-size:var(--type-metric);line-height:1.2;font-weight:var(--weight-title);font-variant-numeric:tabular-nums}
+.admin-directory{min-width:0;padding:var(--space-4)}
+.admin-filter{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto auto;align-items:end;gap:var(--space-3);margin:var(--space-4) 0}
+.admin-directory td small{display:block;color:var(--muted);overflow-wrap:anywhere}
+.admin-editor{max-width:860px;display:grid;gap:var(--space-4)}
+.admin-editor>h2,.admin-editor>h3,.admin-editor>p{margin:0}
+.admin-editor>.button{justify-self:start}
+.admin-editor .identity-form{padding:var(--space-4) 0;border-block:1px solid var(--line)}
+.admin-editor .account-create-form {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.account-create-form>:is(.field--wide,.role-options,.field-error,.form-actions,.form-pending) {grid-column:1/-1}
+.role-options .check-label {padding:var(--space-3);border:1px solid transparent;border-radius:var(--radius-field);background:var(--field-surface);cursor:pointer}
+.role-options .check-label:has(input:checked) {border-color:var(--primary);background:var(--surface-soft)}
+.role-options .check-label:focus-within {outline:2px solid var(--focus);outline-offset:2px}
+.admin-editor-nav{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-4)}
+.admin-editor-nav a{display:inline-flex;align-items:center;min-height:var(--control-height);padding:var(--space-2) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-control);text-decoration:none;color:var(--ink)}
+.admin-editor-nav a[aria-current=page]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.admin-editor-nav a:hover{text-decoration:underline}
+.admin-editor .field-error:empty{display:none}
+.admin-editor .status-group{justify-content:flex-start}
+@media(max-width:900px){.admin-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.admin-overview{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}.admin-filter{grid-template-columns:minmax(0,1fr)}.admin-editor .button{width:100%}.admin-editor-nav a{flex:1 1 auto;justify-content:center}}
+@media(max-width:767px){.admin-editor .account-create-form {grid-template-columns:minmax(0,1fr)}}
+@media print{.admin-editor,.admin-editor-nav,.admin-filter{display:none!important}}

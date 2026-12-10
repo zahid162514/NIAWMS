@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "niawms.application": {
+        "type": "Project",
+        "dependencies": {
+          "NIAWMS.Domain": "[1.0.0, )"
+        }
+      },
+      "niawms.domain": {
+        "type": "Project"
+      }
+    }
+  }
+}

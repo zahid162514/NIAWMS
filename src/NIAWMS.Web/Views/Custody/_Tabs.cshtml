@@ -1,0 +1,13 @@
+@{
+    var action=ViewContext.RouteData.Values["action"]?.ToString();
+    var section=WorkspaceNavigation.Section("Custody",action);
+    string? Active(string key) => section==key ? "is-active" : null;
+    string? Current(string a) => action==a && Context.Request.Method=="GET" ? "page" : null;
+}
+<nav class="admin-tabs stock-tabs" aria-label="Equipment custody">
+    <a asp-action="Index" class="@(Active("custody"))" aria-current="@(Current("Index"))">Custody list</a>
+    <a asp-action="Find" class="@(Active("return"))" aria-current="@(Current("Find"))">Find by tag</a>
+    @if(User.IsInRole("WarehouseManager")||User.IsInRole("WarehouseOperator")){
+        <a asp-action="Approved" class="@(Active("issue"))" aria-current="@(Current("Approved"))">Approved for review</a>
+    }
+</nav>

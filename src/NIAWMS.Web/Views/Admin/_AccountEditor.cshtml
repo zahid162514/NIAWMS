@@ -1,0 +1,49 @@
+@model AccountEditor
+@{
+    var account=Model.Account;
+    var access=Model.Draft as AccessInput ?? new AccessInput { UserId=account.Id,IsActive=account.IsActive,Roles=account.Roles };
+    var reason=Model.Draft as ReasonInput;
+    var accessInvalid=Model.Invalid && Model.Mode=="access";
+    var resetInvalid=Model.Invalid && Model.Mode=="password";
+    var mfaInvalid=Model.Invalid && Model.Mode=="mfa";
+    var accessPrefix="ChangeAccess-"+account.Id+"-";
+    var resetPrefix="IssueReset-"+account.Id+"-";
+    var mfaPrefix="ResetMfa-"+account.Id+"-";
+}
+<section class="panel admin-card admin-editor" aria-labelledby="account-editor-title">
+    <p class="eyebrow">Selected account</p><h2 id="account-editor-title">@account.UserName</h2>
+    <div class="status-group"><span class="status @(account.IsActive?"status--success":"status--danger")">@(account.IsActive?"Active":"Disabled")</span><span class="status @(account.MfaEnabled?"status--success":"status--warning")">@(account.MfaEnabled?"MFA enabled":"MFA not enrolled")</span></div>
+    <p class="admin-help">Current roles: @string.Join(" · ",account.Roles.Select(IdentityPresentation.Role))</p>
+    <nav class="admin-editor-nav" aria-label="Account actions">
+        <a asp-action="Accounts" asp-route-selected="@account.Id" asp-route-mode="access" aria-current="@(Model.Mode=="access"?"page":null)">Roles &amp; access</a>
+        <a asp-action="Accounts" asp-route-selected="@account.Id" asp-route-mode="password" aria-current="@(Model.Mode=="password"?"page":null)">Password reset</a>
+        <a asp-action="Accounts" asp-route-selected="@account.Id" asp-route-mode="mfa" aria-current="@(Model.Mode=="mfa"?"page":null)">MFA reset</a>
+    </nav>
+    @if(Model.Mode=="access"){
+        <h3>Review roles and account status</h3><p class="feedback feedback--warning">Saving access revokes existing sessions. Keep at least one active system administrator.</p>
+            <form asp-action="ChangeAccess" method="post" class="identity-form">
+                <input name="UserId" type="hidden" value="@account.Id" />
+                <label class="check-label" for="@(accessPrefix)IsActive"><input id="@(accessPrefix)IsActive" name="IsActive" type="checkbox" value="true" checked="@access.IsActive" />Account is active</label><input name="IsActive" type="hidden" value="false" />
+                <fieldset class="role-options" id="@(accessPrefix)Roles" tabindex="-1" aria-describedby="@(accessPrefix)Roles-error"><legend>Assigned roles</legend>@foreach(var role in Roles.All){<label class="check-label" for="@accessPrefix@role"><input id="@accessPrefix@role" type="checkbox" name="Roles" value="@role" checked="@access.Roles.Contains(role)" />@IdentityPresentation.Role(role)</label>}</fieldset>@Html.IdentityFieldError("Roles",accessPrefix,accessInvalid)
+                <div class="field"><label for="@(accessPrefix)Reason">Reason for the access change</label><input id="@(accessPrefix)Reason" name="Reason" value="@access.Reason" maxlength="500" required aria-invalid="@(accessInvalid?Html.Invalid("Reason"):null)" aria-describedby="@(accessPrefix)help @(accessPrefix)Reason-error" />@Html.IdentityFieldError("Reason",accessPrefix,accessInvalid)<p class="field-help" id="@(accessPrefix)help">Changes revoke existing sessions. At least one active system administrator must remain.</p></div>
+                <button class="button button--primary" type="submit">Save access &amp; revoke sessions</button>
+            </form>
+    }else if(Model.Mode=="password"){
+        <h3>Issue a password reset token</h3><p class="feedback feedback--warning">This revokes existing sessions. Verify the account holder before handing over the token.</p>
+            <form asp-action="IssueReset" method="post" class="identity-form">
+                <input name="UserId" type="hidden" value="@account.Id" />
+                <div class="field"><label for="@(resetPrefix)Reason">Password reset reason</label><input id="@(resetPrefix)Reason" name="Reason" maxlength="500" required value="@(resetInvalid?reason?.Reason:null)" aria-invalid="@(resetInvalid?Html.Invalid("Reason"):null)" aria-describedby="@(resetPrefix)Reason-error" />@Html.IdentityFieldError("Reason",resetPrefix,resetInvalid)<p class="field-help">Issues a single-use, 30-minute token. Transfer it only through the verified private channel.</p></div>
+                <button class="button button--secondary" type="submit">Issue password reset token</button>
+            </form>
+    }else if(Model.Mode=="mfa"){
+        <h3>Reset multi-factor authentication</h3><p class="feedback feedback--warning">This revokes sessions and requires fresh enrollment. Independent identity verification is mandatory.</p>
+            <form asp-action="ResetMfa" method="post" class="identity-form">
+                <input name="UserId" type="hidden" value="@account.Id" />
+                <div class="field"><label for="@(mfaPrefix)Reason">MFA reset reason</label><input id="@(mfaPrefix)Reason" name="Reason" maxlength="500" required value="@(mfaInvalid?reason?.Reason:null)" aria-invalid="@(mfaInvalid?Html.Invalid("Reason"):null)" aria-describedby="@(mfaPrefix)Reason-error" />@Html.IdentityFieldError("Reason",mfaPrefix,mfaInvalid)</div>
+                <label class="check-label" for="@(mfaPrefix)identityVerified"><input id="@(mfaPrefix)identityVerified" name="identityVerified" type="checkbox" value="true" required aria-invalid="@(mfaInvalid?Html.Invalid("identityVerified"):null)" aria-describedby="@(mfaPrefix)identityVerified-error" />I completed the approved independent identity verification process.</label>@Html.IdentityFieldError("identityVerified",mfaPrefix,mfaInvalid)
+                <p class="field-help">You cannot reset your own MFA here. This action revokes sessions and requires enrollment again.</p>
+                <button class="button button--danger" type="submit">Reset MFA &amp; revoke sessions</button>
+            </form>
+    }
+    <a class="button button--secondary" asp-action="Accounts">Back to accounts</a>
+</section>

@@ -1,0 +1,12 @@
+@model DepartmentEditor
+@{var input=Model.Input;var prefix="dept-"+(input.Id?.ToString()??"new")+"-";}
+<form asp-controller="Admin" asp-action="SaveDepartment" method="post" class="identity-form">
+    <input name="Id" type="hidden" value="@input.Id" />
+    <div class="field-grid">
+        <div class="field"><label for="@(prefix)Code">Department code</label><input id="@(prefix)Code" name="Code" value="@input.Code" maxlength="64" required aria-invalid="@(Model.Invalid?Html.Invalid("Code"):null)" aria-describedby="@(prefix)Code-error" />@Html.IdentityFieldError("Code",prefix,Model.Invalid)</div>
+        <div class="field"><label for="@(prefix)Name">Department name</label><input id="@(prefix)Name" name="Name" value="@input.Name" maxlength="160" required aria-invalid="@(Model.Invalid?Html.Invalid("Name"):null)" aria-describedby="@(prefix)Name-error" />@Html.IdentityFieldError("Name",prefix,Model.Invalid)</div>
+    </div>
+    <label class="check-label" for="@(prefix)IsActive"><input id="@(prefix)IsActive" name="IsActive" type="checkbox" value="true" checked="@input.IsActive" />Department is active</label><input name="IsActive" type="hidden" value="false" />
+    <div class="form-actions"><button class="button button--primary" type="submit">@(input.Id is null?"Add department":"Save department")</button></div>
+</form>
+

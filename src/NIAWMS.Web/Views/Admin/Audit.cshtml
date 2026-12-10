@@ -1,0 +1,19 @@
+@model AuditPage
+@{ViewData["Title"]="Security audit";var operational=NIAWMS.Application.Reporting.ReportPermissions.ForRoles(Roles.All.Where(User.IsInRole)).Contains(NIAWMS.Application.Reporting.ReportPermissions.Audit);}
+<noscript><p class="field-help no-print">Use your browser’s Print command to print this page.</p></noscript>
+<div class="page-heading"><partial name="_PageHeadingText" model='@(new PageHeadingText("Administration", "Security audit", "Successful account and organization changes. This history is read only; times are shown in Dhaka."))' /></div>
+<div class="no-print"><partial name="_AdminTabs" /></div>
+<div class="panel report-audit-context"><div><h2>Account &amp; organization events</h2><p>Newest events first. This directory shows successful changes, not failed sign-in attempts. Total event count is not available.</p>
+@if(!operational){<a class="text-link no-print" asp-controller="Reports" asp-action="Table" asp-route-kind="Audit" asp-route-sort="newest">Filter audit history by date and search →</a>}
+else{<p class="field-help">The general audit report uses operational scope for accounts with operational audit permission; this directory remains security-specific.</p>}</div><button type="button" class="button button--secondary no-print" data-print hidden>Print current page</button></div>
+<p class="report-print-note">Page @Model.Page · @Model.Entries.Count loaded events. Print current page only; expanded details may contain private record information.</p>
+<section class="panel">
+@if(Model.Entries.Count==0){<div class="empty-state"><h2>No events on this page</h2><p>@(Model.Page>1?"Return to an earlier page to check for events.":"Account and organization events appear here after successful changes.")</p>@if(Model.Page>1){<a asp-action="Audit" asp-route-page="1" class="text-link">Return to first page</a>}</div>}
+else{
+    <partial name="_DirectoryScrollHint" /><div class="directory-scroll" role="region" aria-label="Security audit records" tabindex="0"><table class="directory-table audit-table"><caption class="sr-only">Account and organization audit, page @Model.Page, ordered by time descending</caption><thead><tr><th scope="col">Time (Dhaka)</th><th scope="col">Action</th><th scope="col">Record &amp; actor</th><th scope="col">Details</th></tr></thead><tbody>
+    @foreach(var entry in Model.Entries){<tr><td data-label="Time (Dhaka)"><time datetime="@entry.AtUtc.ToString("O")">@RequestPresentation.Local(entry.AtUtc)</time></td><td data-label="Event">@IdentityPresentation.Event(entry.Action)<small>@entry.EntityType</small></td><td data-label="Record &amp; actor"><code>@ReportPresentation.ShortId(entry.EntityId)</code><small>Actor <code>@ReportPresentation.ShortId(entry.ActorId)</code></small></td><td data-label="Details"><partial name="_AuditEventDetails" model="@(new AuditEventDetails(entry.Action,entry.EntityId,entry.ActorId,entry.Reason))" /></td></tr>}
+    </tbody></table></div>
+}
+<nav class="pagination directory-pagination no-print" aria-label="Audit pages">@if(Model.Page>1){<a asp-action="Audit" asp-route-page="@(Model.Page-1)">← Previous</a>}<span>Page @Model.Page</span>@if(Model.Entries.Count==25 && Model.Page<10000){<a asp-action="Audit" asp-route-page="@(Model.Page+1)">Next →</a>}</nav>
+</section>
+

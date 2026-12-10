@@ -1,0 +1,23 @@
+@model StockBalancePreview
+@{var transfer=Model.Mode=="transfer";var unit=Model.Target.Item.Unit;}
+<section class="stock-preview" data-stock-preview data-mode="@Model.Mode" data-balance="@StockPayload.Number(Model.Target.Balance)" data-unit="@unit" data-item-id="@Model.Target.Item.Id" data-preview-url="@Url.Action("BalancePreview","Stock")" aria-labelledby="stock-preview-heading">
+    <h2 id="stock-preview-heading">Estimated stock change</h2>
+    <p class="field-help">Based on stock when this page was loaded. The server checks the latest balances and eligibility before posting.</p>
+    <h3>@(transfer?"Source location":"Selected location") · @Model.Target.Location.Code</h3>
+    <dl class="stock-preview-values">
+        <div><dt>Before</dt><dd>@StockPresentation.Quantity(Model.Target.Balance) @unit</dd></div>
+        <div><dt>Change</dt><dd data-source-change>—</dd></div>
+        <div><dt>Estimated after</dt><dd data-source-after>—</dd></div>
+    </dl>
+    @if(transfer){
+        <h3>Destination location</h3>
+        <dl class="stock-preview-values">
+            <div><dt>Before</dt><dd data-destination-before>—</dd></div>
+            <div><dt>Change</dt><dd data-destination-change>—</dd></div>
+            <div><dt>Estimated after</dt><dd data-destination-after>—</dd></div>
+        </dl>
+        <p class="field-help" data-destination-status role="status">Select a destination to see its current balance.</p>
+        <button type="button" class="button button--secondary" data-destination-refresh hidden>Refresh destination balance</button>
+    }
+    <p class="stock-preview-message" data-stock-message role="status" aria-atomic="true">Enter a quantity to estimate the change. Without JavaScript, the server validates the transaction on submission.</p>
+</section>

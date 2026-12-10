@@ -1,0 +1,40 @@
+@using NIAWMS.Application.Reporting
+@model DashboardPage
+@{ViewData["Title"]="Dashboard";var summary=Model.Summary;}
+<div class="ops-dashboard">
+    <header class="ops-heading">
+        <div><p class="eyebrow">@Model.Workspace.Label</p><h1>Dashboard</h1><p>@Model.Workspace.Description</p></div>
+        <div class="ops-snapshot"><span>Summary as of <time datetime="@summary.AsOfUtc.ToString("O")">@RequestPresentation.Local(summary.AsOfUtc) Dhaka</time></span><a class="button button--secondary" asp-action="Index"><partial name="_Icon" model='@("history")' />Refresh</a></div>
+    </header>
+    <section aria-labelledby="ops-actions-title" class="ops-section no-print">
+        <div class="ops-section-heading"><h2 id="ops-actions-title">Quick actions</h2><p>Tasks available to your role</p></div>
+        <div class="ops-actions">
+        @foreach(var task in Model.Workspace.Tasks){
+            <a class="ops-action" asp-controller="@task.Controller" asp-action="@task.Action">
+                <span class="ops-action-icon"><partial name="_Icon" model="task.Icon" /></span><span><strong>@task.Label</strong><small>@task.Description</small></span><span class="ops-arrow" aria-hidden="true">›</span>
+            </a>
+        }
+        </div>
+    </section>
+    <section aria-labelledby="ops-metrics-title" class="ops-section">
+        <div class="ops-section-heading"><h2 id="ops-metrics-title">Equipment at a glance</h2><p>Counts are scoped to your access</p></div>
+        <div class="ops-metrics">
+        @foreach(var card in summary.Cards.OrderBy(DashboardPresentation.Priority)){<partial name="_DashboardMetric" model="card" />}
+        </div>
+    </section>
+    <section aria-labelledby="ops-queues-title" class="ops-section">
+        <div class="ops-section-heading"><h2 id="ops-queues-title">Work queues</h2><p>Up to five matching records per queue. Records may change after the summary is read.</p></div>
+        <div class="ops-queues">
+        @foreach(var queue in Model.Queues){<partial name="_DashboardQueue" model="queue" />}
+        </div>
+        <p class="ops-note">Approval does not reserve equipment. Eligibility is checked at handover. Custody and service state remain independent; counts can overlap.</p>
+    </section>
+    @if(Model.Stock is {} stock){<partial name="_DashboardStock" model="Model" />}
+    <section class="panel ops-links" aria-labelledby="ops-history-title"><h2 id="ops-history-title">History &amp; checks</h2><div class="report-links">
+        <a class="text-link" asp-controller="Assets" asp-action="Index">Asset register →</a>
+        <a class="text-link" asp-action="Table" asp-route-kind="Assets" asp-route-view="Service">Service attention →</a>
+        @if(summary.StockPairs.HasValue){<a class="text-link" asp-action="Table" asp-route-kind="Balances" asp-route-view="Zero">Zero stock balances →</a><a class="text-link" asp-controller="Stock" asp-action="Movements">Movement history →</a>}
+        @if(summary.CanAudit){<a class="text-link" asp-action="Table" asp-route-kind="Audit" asp-route-sort="newest">Operational audit →</a>}
+        @if(summary.CanReconcile){<a class="text-link" asp-action="Reconciliation">Consistency checkpoint →</a>}
+    </div></section>
+</div>

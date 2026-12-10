@@ -1,0 +1,21 @@
+@using NIAWMS.Application.Reporting
+@model ReportSearch
+@{
+    var roles=Roles.All.Where(User.IsInRole).ToArray();
+    var catalog=CatalogPermissions.ForRoles(roles).Contains(CatalogPermissions.Read);
+    var stock=StockPermissions.ForRoles(roles).Contains(StockPermissions.Read);
+    var operational=ReportPermissions.ForRoles(roles).Contains(ReportPermissions.Audit);
+    var kinds=new List<ReportKind>();
+    if(catalog){kinds.AddRange(new[]{ReportKind.Assets,ReportKind.Assignments,ReportKind.Requests});}
+    if(stock){kinds.AddRange(new[]{ReportKind.Balances,ReportKind.Movements});}
+    if(operational || roles.Contains(Roles.Administrator)){kinds.Add(ReportKind.Audit);}
+}
+@if(kinds.Count>0){
+<nav class="report-navigation no-print" aria-label="Report categories">
+    @foreach(var kind in kinds){
+        <a class="@(Model.Kind==kind?"is-active":null)" aria-current="@(Model.Kind==kind && Model.View==ReportView.All?"page":null)" asp-controller="Reports" asp-action="Table" asp-route-kind="@kind" asp-route-view="All" asp-route-sort="@(kind is ReportKind.Audit or ReportKind.Movements?"newest":"name")">@ReportPresentation.Title(kind)</a>
+    }
+    @if(Model.Kind==ReportKind.AssetHistory){<span class="is-active" aria-current="page">Asset history</span>}
+    @if(operational){<a asp-controller="Reports" asp-action="Reconciliation">Consistency checkpoint</a>}
+</nav>
+}

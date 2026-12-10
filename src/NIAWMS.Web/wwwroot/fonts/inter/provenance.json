@@ -1,0 +1,11 @@
+{
+  "family": "Inter Variable",
+  "version": "4.1",
+  "style": "upright variable",
+  "source": "https://raw.githubusercontent.com/rsms/inter/v4.1/docs/font-files/InterVariable.woff2",
+  "release": "https://github.com/rsms/inter/releases/tag/v4.1",
+  "license": "OFL-1.1; see LICENSE.txt",
+  "file": "InterVariable.v4.1.woff2",
+  "bytes": 352240,
+  "sha256": "693B77D4F32EE9B8BFC995589B5FAD5E99ADF2832738661F5402F9978429A8E3"
+}

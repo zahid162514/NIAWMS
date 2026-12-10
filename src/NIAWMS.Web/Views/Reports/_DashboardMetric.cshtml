@@ -1,0 +1,8 @@
+@using NIAWMS.Application.Reporting
+@model ReportCard
+@{var destination=DashboardPresentation.Destination(Model);var tone=DashboardPresentation.Tone(Model);}
+<a class="ops-metric ops-metric--@tone" asp-controller="@destination.Controller" asp-action="@destination.Action" asp-all-route-data="destination.Route">
+    <span class="ops-metric-label">@Model.Label <span aria-hidden="true">↗</span></span>
+    <span class="ops-metric-value">@Model.Count.ToString("N0",System.Globalization.CultureInfo.InvariantCulture) <small>@ReportPresentation.Unit(Model.Unit,Model.Count)</small></span>
+    <span class="ops-metric-hint">@DashboardPresentation.Hint(Model)</span>
+</a>

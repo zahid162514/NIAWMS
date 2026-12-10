@@ -1,0 +1,15 @@
+@model MovementIndexPage
+@{ViewData["Title"]="Stock movements";var search=Model.Search;}
+<div class="page-heading"><partial name="_PageHeadingText" model='@(new PageHeadingText("Posted history", "Stock movements", "Receipts and issues are immutable. Signed quantities use each item\u0027s fixed unit."))' /><a class="button button--secondary" asp-action="Index">View balances</a></div>
+<partial name="_StockTabs" />
+@if(search.ItemId is not null || search.LocationId is not null){<div class="feedback"><p>Showing the selected @(search.ItemId is not null?"item":"") @(search.LocationId is not null?"location":"") history.</p><a class="text-link" asp-action="Movements">Show all movements</a></div>}
+<section class="panel register-panel"><div class="result-meta"><p><strong>@Model.Data.Total</strong> matching ledger lines</p><p>Posting times shown in Asia/Dhaka</p></div>
+@if(Model.Data.Rows.Count==0){<div class="empty-state"><partial name="_EmptyMessage" model='@(new EmptyMessage(Model.Data.Total>0?"No records on this page":"No posted movements found",Model.Data.Total>0?"Choose another page to see matching ledger lines.":"Successful stock postings appear here. Changing a filter never posts stock.",Model.Data.Total>0||search.ItemId is not null||search.LocationId is not null?"filtered":"first-use"))' /></div>}
+else{<partial name="_DirectoryScrollHint" /><div class="directory-scroll" role="region" aria-label="Stock movement history" tabindex="0"><table class="directory-table stock-table stock-movement-table"><caption class="sr-only">Posted stock movement history, most recent first</caption><thead><tr><th scope="col">Movement</th><th scope="col">Item / location</th><th scope="col">Signed quantity</th><th scope="col">Posted (Dhaka)</th></tr></thead><tbody>@foreach(var row in Model.Data.Rows){<tr><td><a asp-action="Movement" asp-route-id="@row.Id" class="stock-reference">@row.Reference</a><small>@row.Type</small></td><td>@row.Item<small>@row.Location</small></td><td><span class="stock-quantity">@StockPresentation.Delta(row.Delta)</span> @row.UnitCode</td><td><time datetime="@row.PostedAtUtc.ToString("O")">@row.PostedAtUtc.ToOffset(TimeSpan.FromHours(6)).ToString("yyyy-MM-dd HH:mm")</time></td></tr>}</tbody></table></div>}
+@{var pager=DirectoryPagination.Create(Model.Data,"Movements","Movement pages",("itemId",search.ItemId),("locationId",search.LocationId));}
+<partial name="_DirectoryPagination" model="pager" /></section>
+
+
+
+
+

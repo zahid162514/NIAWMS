@@ -1,0 +1,103 @@
+﻿{
+    "recorded_date":  "2026-12-10",
+    "status":  "LOCAL_VERIFICATION_PASSED_NOT_READY_FOR_PILOT",
+    "release_accepted":  false,
+    "baseline_05_06_comparison":  "WAIVED_BY_OWNER_ARCHIVES_UNAVAILABLE_NOT_VERIFIED",
+    "original_checkpoint07_zip_sha256":  "dfe6d5b5a9aacd77c2fabb8302ad4ee6d525c3f942a229a48122090ab76625b4",
+    "implementation_inventory_sha256":  "4025facabf048b5eb553a2960465ee4f3a36711bdb154c2379ce06a6674813f0",
+    "implementation_inventory_files":  459,
+    "implementation_inventory_evidence":  "artifacts/quality/candidate-files.json",
+    "sdk":  "10.0.405",
+    "runtime":  "10.0.16",
+    "ef_packages_and_tool":  "10.0.16",
+    "sql":  {
+                "server":  ".\\SQLEXPRESS",
+                "product_version":  "16.0.1000.6",
+                "edition":  "SQL Server 2022 Express",
+                "authentication":  "Windows",
+                "operator_is_sysadmin":  true,
+                "runtime_identity_provisioned":  false,
+                "servicing_required_before_pilot":  true,
+                "successful_test_base":  "Niawms_Test_7e4572f0e6a44c49be2b9465c2103b95",
+                "fresh_test_databases_in_successful_run":  8,
+                "existing_databases_reset_or_dropped":  0
+            },
+    "tests":  [
+                  {
+                      "project":  "Domain",
+                      "total":  83,
+                      "passed":  83,
+                      "failed":  0,
+                      "skipped":  0,
+                      "evidence":  "artifacts/test-results/778975083d9245118e116f1e8b628389/Domain.trx"
+                  },
+                  {
+                      "project":  "Application",
+                      "total":  172,
+                      "passed":  172,
+                      "failed":  0,
+                      "skipped":  0,
+                      "evidence":  "artifacts/test-results/778975083d9245118e116f1e8b628389/Application.trx"
+                  },
+                  {
+                      "project":  "Web",
+                      "total":  330,
+                      "passed":  330,
+                      "failed":  0,
+                      "skipped":  0,
+                      "evidence":  "artifacts/test-results/778975083d9245118e116f1e8b628389/Web.trx"
+                  },
+                  {
+                      "project":  "Integration",
+                      "total":  8,
+                      "passed":  8,
+                      "failed":  0,
+                      "skipped":  0,
+                      "evidence":  "artifacts/test-results/778975083d9245118e116f1e8b628389/Integration.trx"
+                  }
+              ],
+    "source_browser_preview":  {
+                                   "requested_checks_passed":  true,
+                                   "suites":  28,
+                                   "assertions":  1383,
+                                   "evidence":  "artifacts/quality/local-browser-preview-results.json"
+                               },
+    "dependencies":  {
+                         "projects":  10,
+                         "vulnerable_packages_reported":  0,
+                         "evidence":  "artifacts/quality/dependency-vulnerabilities.json"
+                     },
+    "migration":  {
+                      "added":  0,
+                      "source_files_unchanged":  17,
+                      "last_id":  "20261115192629_ImportProvenanceAndReportIndexes",
+                      "script":  "artifacts/migrations.sql",
+                      "script_sha256":  "a01cc7df10e139cf8e5549dee98fb46aef287279761c76bc2bd735ecfe087549"
+                  },
+    "development_database":  {
+                                 "name":  "Niawms_Development",
+                                 "migrations":  8,
+                                 "tables_including_ef_history":  31,
+                                 "runtime_role_created":  true,
+                                 "application_users":  0,
+                                 "seeded_stock":  false,
+                                 "evidence":  "artifacts/quality/development-database-state.log"
+                             },
+    "initializer_checks":  [
+                               "fresh_target_success",
+                               "existing_target_refused",
+                               "mismatched_hash_refused_before_database_creation"
+                           ],
+    "pilot_host":  "This PC, selected by owner",
+    "remaining":  [
+                      "restricted Windows runtime identity and actual host grant acceptance",
+                      "SQL security servicing and trusted HTTPS/network/key configuration",
+                      "private administrator bootstrap and real Identity/session/security UI flows",
+                      "workflow owner, named role holders and approved pilot source data",
+                      "support/recovery ownership, off-PC backups, retention and accepted RPO/RTO",
+                      "scheduled backup, isolated restore and compatible-artifact rollback rehearsal",
+                      "physical devices/printing/manual accessibility and representative workload",
+                      "published deployment artifact, external CI and named UAT/remaining G/L gates"
+                  ],
+    "report":  "checkpoint07-local-integration.md"
+}

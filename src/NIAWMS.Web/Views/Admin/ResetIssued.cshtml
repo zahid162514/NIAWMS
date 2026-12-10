@@ -1,0 +1,5 @@
+@model string
+@{ViewData["Title"]="Password reset issued";}
+<div class="page-heading"><partial name="_PageHeadingText" model='@(new PageHeadingText("Private credential handoff", "Password reset issued", "This single-use token expires after 30 minutes. Transfer it only through the verified private channel."))' /></div>
+<div class="panel admin-editor"><h2>Secure handoff</h2><p>Existing sessions have been revoked. Give the account holder the token and their username so they can use the reset password screen.</p><div class="secret-panel"><details><summary>Reveal private reset token</summary><label for="reset-token">Single-use reset token</label><textarea id="reset-token" readonly rows="5" autocomplete="off" spellcheck="false">@Model</textarea></details></div><p class="feedback feedback--warning">Keep this page and token out of screenshots, logs and shared messages.</p><a class="button button--secondary" asp-action="Accounts">Return to accounts</a></div>
+

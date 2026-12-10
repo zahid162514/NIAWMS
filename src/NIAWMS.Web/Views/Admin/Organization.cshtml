@@ -1,0 +1,62 @@
+@model OrganizationPage
+@{
+    ViewData["Title"]="Organization";
+    var query=Model.Query ?? new AdminDirectoryQuery();
+    var employees=Model.Employee is not null || (Model.Department is null && query.Section=="employees");
+    var sectionName=employees?"employees":"departments";
+    var invalid=Model.Department is not null || Model.Employee is not null;
+    var mode=invalid?"edit":query.Mode;
+    var editing=mode is "edit" or "create";
+    var department=query.Selected is {} id ? Model.Organization.Departments.FirstOrDefault(x=>x.Id==id) : null;
+    var employee=query.Selected is {} employeeId ? Model.Organization.Employees.FirstOrDefault(x=>x.Id==employeeId) : null;
+    var departmentInput=Model.Department ?? (mode=="create"?new DepartmentInput():department is null?null:new DepartmentInput{Id=department.Id,Code=department.Code,Name=department.Name,IsActive=department.IsActive});
+    var employeeInput=Model.Employee ?? (mode=="create"?new EmployeeInput():employee is null?null:new EmployeeInput{Id=employee.Id,Code=employee.Code,Name=employee.Name,DepartmentId=employee.DepartmentId,IsActive=employee.IsActive});
+    ViewData["ValidationPrefix"]=Model.Department is {} d ? "dept-"+(d.Id?.ToString()??"new")+"-" : "employee-"+(Model.Employee?.Id?.ToString()??"new")+"-";
+    var departmentResults=query.Slice(Model.Organization.Departments.Where(x=>query.Matches(x.IsActive,x.Code,x.Name)));
+    var employeeResults=query.Slice(Model.Organization.Employees.Where(x=>query.Matches(x.IsActive,x.Code,x.Name,Model.Organization.Departments.FirstOrDefault(d=>d.Id==x.DepartmentId)?.Name)));
+}
+<div class="page-heading"><partial name="_PageHeadingText" model='@(new PageHeadingText("Administration", "Your organization", "Manage departments and employee records. Account links are assigned during account creation."))' />@if(!editing){<a class="button button--primary" asp-action="Organization" asp-route-section="@sectionName" asp-route-mode="create">@(employees?"Add employee":"Add department")</a>}</div>
+<partial name="_AdminTabs" /><partial name="_AdminFeedback" />@{ ViewData["ValidationTargets"] = invalid ? (employees ? new string[] { "Code", "Name", "DepartmentId", "IsActive" } : new string[] { "Code", "Name", "IsActive" }) : Array.Empty<string>(); }<partial name="_AssetValidation" />
+<nav class="admin-editor-nav" aria-label="Organization sections"><a asp-action="Organization" asp-route-section="departments" aria-current="@(!employees?"page":null)">Departments (@Model.Organization.Departments.Count)</a><a asp-action="Organization" asp-route-section="employees" aria-current="@(employees?"page":null)">Employees (@Model.Organization.Employees.Count)</a></nav>
+@if(editing){
+    <section class="panel admin-card admin-editor">
+    @if(employees && employeeInput is not null){
+        <h2>@(employeeInput.Id is null?"Add an employee":"Edit employee")</h2>
+        var saved=Model.Organization.Employees.FirstOrDefault(x=>x.Id==employeeInput.Id);
+        <p class="feedback feedback--warning">Changes to linked employees revoke their account sessions. Account links cannot be changed here.</p>
+        <p class="admin-help">@(saved?.UserId is not null?"Linked account":"No linked account. Create an account separately when access is needed.")</p>
+        <partial name="_EmployeeEditor" model="@(new EmployeeEditor(employeeInput,Model.Organization,invalid))" />
+    }else if(!employees && departmentInput is not null){
+        <h2>@(departmentInput.Id is null?"Add a department":"Edit department")</h2>
+        <p class="feedback feedback--warning">Move or deactivate active employees before deactivating their department.</p>
+        <partial name="_DepartmentEditor" model="@(new DepartmentEditor(departmentInput,invalid))" />
+    }else{<h2>Record not in the loaded directory</h2><p>Reload the directory before editing.</p>}
+    <a asp-action="Organization" asp-route-section="@sectionName" class="button button--secondary">Back to @sectionName</a>
+    </section>
+}else{
+    <section class="admin-overview" aria-label="Loaded organization totals">
+        <div class="panel"><span>Loaded departments</span><strong>@Model.Organization.Departments.Count</strong></div><div class="panel"><span>Loaded employees</span><strong>@Model.Organization.Employees.Count</strong></div><div class="panel"><span>Active employees without account</span><strong>@Model.Organization.Employees.Count(x=>x.IsActive && x.UserId is null)</strong></div>
+    </section>
+    <section class="panel admin-directory">
+        <h2>@(employees?"Employee directory":"Department directory")</h2><p class="admin-help">Search and pagination cover up to 100 loaded records per directory, not the entire database.</p>
+        <form asp-action="Organization" method="get" class="admin-filter directory-toolbar">
+            <input type="hidden" name="section" value="@sectionName" />
+            <div class="field"><label for="org-search">@(employees?"Code, name or department":"Code or name")</label><input id="org-search" name="search" value="@query.Search" maxlength="160" type="search" /></div>
+            <div class="field"><label for="org-state">Record state</label><select id="org-state" name="state"><option value="all" selected="@(query.State=="all")">All states</option><option value="active" selected="@(query.State=="active")">Active</option><option value="inactive" selected="@(query.State=="inactive")">Inactive</option></select></div>
+            <button class="button button--primary" type="submit">Search</button><a class="button button--tertiary" asp-action="Organization" asp-route-section="@sectionName">Clear filters</a>
+        </form>
+        @if(employees){
+            if(employeeResults.Rows.Count==0){<div class="empty-state"><h3>@(employeeResults.Total>0?"No records on this page":"No matching employees")</h3><a asp-action="Organization" asp-route-section="employees">Reset directory</a></div>}
+            else{<partial name="_DirectoryScrollHint" /><div class="directory-scroll" role="region" aria-label="Employee directory" tabindex="0"><table class="directory-table"><caption class="sr-only">Loaded employees</caption><thead><tr><th scope="col">Employee</th><th scope="col">Department</th><th scope="col">State</th><th scope="col">Account link</th><th scope="col">Action</th></tr></thead><tbody>
+            @foreach(var row in employeeResults.Rows){<tr><td><strong>@row.Name</strong><small>@row.Code</small></td><td>@(Model.Organization.Departments.FirstOrDefault(x=>x.Id==row.DepartmentId)?.Name??"Department not loaded")</td><td><span class="status @(row.IsActive?"status--success":"status--danger")">@(row.IsActive?"Active":"Inactive")</span></td><td>@(row.UserId is null?"Not linked":"Linked")</td><td><a class="button button--secondary" asp-action="Organization" asp-route-section="employees" asp-route-mode="edit" asp-route-selected="@row.Id" aria-label="Edit @row.Name">Edit</a></td></tr>}
+            </tbody></table></div>}
+            <partial name="_DirectoryPagination" model='@(DirectoryPagination.Create(employeeResults,"Organization","Employee pages",("section",sectionName),("search",query.Search),("state",query.State)))' />
+        }else{
+            if(departmentResults.Rows.Count==0){<div class="empty-state"><h3>@(departmentResults.Total>0?"No records on this page":"No matching departments")</h3><a asp-action="Organization">Reset directory</a></div>}
+            else{<partial name="_DirectoryScrollHint" /><div class="directory-scroll" role="region" aria-label="Department directory" tabindex="0"><table class="directory-table"><caption class="sr-only">Loaded departments</caption><thead><tr><th scope="col">Department</th><th scope="col">State</th><th scope="col">Action</th></tr></thead><tbody>
+            @foreach(var row in departmentResults.Rows){<tr><td><strong>@row.Name</strong><small>@row.Code</small></td><td><span class="status @(row.IsActive?"status--success":"status--danger")">@(row.IsActive?"Active":"Inactive")</span></td><td><a class="button button--secondary" asp-action="Organization" asp-route-section="departments" asp-route-mode="edit" asp-route-selected="@row.Id" aria-label="Edit @row.Name">Edit</a></td></tr>}
+            </tbody></table></div>}
+            <partial name="_DirectoryPagination" model='@(DirectoryPagination.Create(departmentResults,"Organization","Department pages",("section",sectionName),("search",query.Search),("state",query.State)))' />
+        }
+    </section>
+}

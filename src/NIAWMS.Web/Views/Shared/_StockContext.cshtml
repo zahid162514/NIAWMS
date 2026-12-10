@@ -1,0 +1,11 @@
+@model StockContext
+<div class="stock-context">
+@if (Model.IsStatus)
+{
+    <span class="status">@Model.Label</span>
+}
+else
+{
+    <p class="eyebrow">@Model.Label</p>
+}
+<h2>@Model.Target.Item.Name</h2><p>@Model.Target.Item.Code · @Model.Target.Location.Code — @Model.Target.Location.Name</p><p><strong>@StockPresentation.Quantity(Model.Target.Balance) @Model.Target.Item.Unit</strong> currently on hand</p></div>

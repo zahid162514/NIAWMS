@@ -1,0 +1,34 @@
+const {checks, check}=require('../quality/assertions.cjs').createChecks();
+const {layoutSource}=require('../quality/layout-source.cjs');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..'),web=path.join(root,'src/NIAWMS.Web'),read=p=>fs.readFileSync(path.join(web,p),'utf8');
+
+const layout=layoutSource(path.resolve(__dirname,'../../src/NIAWMS.Web'),'_AuthLayout'),mfa=read('Views/Account/Mfa.cshtml'),controller=read('Controllers/AccountController.cs'),setup=read('Views/Account/SetupMfa.cshtml'),codes=read('Views/Account/RecoveryCodes.cshtml'),qr=read('Features/Identity/AuthenticatorQr.cs'),js=read('wwwroot/js/features/auth.js');
+check('Auth layout loads local scoped CSS and JS',layout.includes('~/css/layouts/auth.css')&&layout.includes('~/js/features/auth.js')&&!layout.includes('https://'));
+check('Read-only preview fieldset preserved',layout.includes('fieldset disabled class="sample-fields"'));
+check('MFA credentials isolated in two POST forms',(mfa.match(/<form method="post" asp-action="Mfa"/g)||[]).length===2&&mfa.indexOf('</form>')<mfa.indexOf('name="RecoveryCode"'));
+check('Unique return URL IDs and server-side local redirect',mfa.includes('id="AuthenticatorReturnUrl"')&&mfa.includes('id="RecoveryReturnUrl"')&&controller.includes('input.ReturnUrl=SafeUrl(input.ReturnUrl)'));
+check('Optional code binding allows recovery-only submissions',controller.includes('public string? Code')&&controller.includes('VerifyMfaAsync(input.Code ?? "",input.RecoveryCode)'));
+check('Failed recovery preserves mode without preserving secret',controller.includes('ViewData["RecoveryMode"]')&&controller.includes('x.RecoveryCode=null')&&mfa.includes('open="@recoveryMode"'));
+check('QR local SVG geometry and manual fallback',qr.includes('QRCodeGenerator.GenerateQrCode')&&qr.includes('ModuleMatrix')&&setup.includes('<svg class="auth-qr"')&&setup.includes('Reveal private setup key')&&!setup.includes('data:image')&&!setup.includes('Html.Raw'));
+check('MFA setup still POST only',controller.includes('[HttpPost] public async Task<IActionResult> BeginMfa()')&&controller.includes('[HttpGet] public IActionResult SetupMfa() => View("BeginMfa")'));
+check('Recovery acknowledgment uses native constraint validation without submitting code or acknowledgment value',codes.includes('method="get" asp-action="Login"')&&codes.includes('id="SavedCodes" type="checkbox" required')&&!codes.includes('name="SavedCodes"'));
+check('Auth response remains no-store',controller.includes('[ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]'));
+check('Passwords keep original autocomplete and constraints',['Login','ChangePassword','ResetPassword'].every(n=>read(`Views/Account/${n}.cshtml`).includes('_PasswordToggle'))&&read('Views/Account/ChangePassword.cshtml').includes('minlength="14"'));
+check('No browser credential storage or external request',!/(localStorage|sessionStorage|fetch\(|XMLHttpRequest)/.test(js));
+function target(extra={}){return {handlers:{},attrs:{},hidden:false,textContent:'',addEventListener(k,v){(this.handlers[k]??=[]).push(v)},fire(k){for(const f of this.handlers[k]||[])f()},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]},...extra}}
+const form=target(),field=target({type:'password',value:'synthetic-password',disabled:false,matches:()=>false,labels:[{textContent:'Current password'}],form}),button=target({dataset:{passwordToggle:'CurrentPassword'},hidden:true});
+const code=target({value:'123456'}),recoveryCode=target({value:'synthetic-code'}),summary=target(),authenticator=target({querySelector:()=>code}),recovery=target({open:false,querySelector:s=>s==='summary'?summary:recoveryCode});
+const errorLink=target({attrs:{href:'#RecoveryCode'}}),window=target();
+const document={getElementById:()=>field,querySelector:s=>s==='[data-recovery-method]'?recovery:authenticator,querySelectorAll:s=>s==='[data-password-toggle]'?[button]:[errorLink]};
+vm.runInNewContext(js,{document,window});
+check('Toggle initialized hidden password with field-specific accessible name',field.type==='password'&&!button.hidden&&button.attrs['aria-label']==='Show current password');
+button.fire('click');check('Reveal preserves field value and updates action name',field.type==='text'&&field.value==='synthetic-password'&&button.attrs['aria-label']==='Hide current password');
+button.fire('click');check('Hide remasks without clearing password',field.type==='password'&&field.value==='synthetic-password');
+button.fire('click');form.fire('submit');check('Submission remasks password',field.type==='password');
+button.fire('click');window.fire('pageshow');check('Browser restoration remasks password',field.type==='password');
+check('Default MFA mode authenticator visible',!authenticator.hidden&&summary.textContent==='Use a recovery code instead');
+recovery.open=true;recovery.fire('toggle');check('Switch to recovery clears inactive OTP and hides authenticator',authenticator.hidden&&code.value===''&&summary.textContent==='Use authenticator code instead');
+recovery.open=false;recovery.fire('toggle');check('Switch back clears recovery code',!authenticator.hidden&&recoveryCode.value==='');
+errorLink.fire('click');check('Validation link switches to its relevant method',recovery.open&&authenticator.hidden);
+console.log(JSON.stringify({passed:checks.length,scope:'Source assertions and mocked DOM behavior; not compiled MVC/browser acceptance.',checks},null,2));

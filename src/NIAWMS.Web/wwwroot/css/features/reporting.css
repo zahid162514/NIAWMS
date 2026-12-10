@@ -1,0 +1,46 @@
+/* U15 — read-only reporting; native tables and disclosures remain intact. */
+.report-navigation {display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-4)}
+.report-navigation a,.report-navigation span {display:inline-flex;align-items:center;min-height:var(--control-height);padding:var(--space-2) var(--space-3);border:1px solid var(--line);border-radius:var(--radius-control);background:var(--surface);color:var(--primary);font-size:var(--type-label);text-decoration:none}
+.report-navigation a:hover {border-color:var(--control-border);text-decoration:underline}
+.report-navigation .is-active {border-color:var(--primary);background:var(--primary);color:var(--on-primary);font-weight:var(--weight-semibold)}
+.report-context,.report-audit-context {display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
+.report-context {padding:var(--space-5) var(--panel-padding);border-bottom:1px solid var(--line)}
+.report-context h2,.report-audit-context h2 {margin:0 0 var(--space-1)}
+.report-context p,.report-audit-context p {margin:0 0 var(--space-2);color:var(--muted);font-size:var(--type-label)}
+.report-context > div,.report-audit-context > div {flex:1 1 240px;min-width:0}
+.report-workspace .report-date-help {grid-column:1/-1;margin:0}
+.report-applied {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3);padding:var(--space-3) var(--panel-padding);background:var(--surface-soft);border-block:1px solid var(--line)}
+.report-applied > div {min-width:0;display:grid;gap:var(--space-1);align-content:start;overflow-wrap:anywhere}
+.report-applied span {color:var(--muted);font-size:var(--type-meta)}
+.report-applied strong {font-size:var(--type-label);font-weight:var(--weight-semibold);font-variant-numeric:tabular-nums}
+.report-print-note {margin:0;padding:var(--space-3) var(--panel-padding);color:var(--muted);font-size:var(--type-meta);overflow-wrap:anywhere}
+.report-workspace .report-table td {vertical-align:top}
+.report-workspace .report-table td:first-child {width:auto}
+.report-workspace .report-table time {font-variant-numeric:tabular-nums}
+.report-event-code {display:block;color:var(--muted);overflow-wrap:anywhere}
+.report-audit-detail summary {white-space:normal;color:var(--primary);font-weight:var(--weight-medium);cursor:pointer}
+.report-audit-detail[open] summary {border-bottom:1px solid var(--line)}
+.report-audit-detail dl {min-width:0;max-width:32ch;overflow-wrap:anywhere}
+.report-audit-detail dd code {white-space:normal;overflow-wrap:anywhere}
+.report-recovery {max-width:760px;overflow-wrap:anywhere}
+.report-checkpoint-status {padding:var(--space-3);border:1px solid var(--line);border-radius:var(--radius-control);font-weight:var(--weight-semibold)}
+.report-checkpoint-status--clean {background:var(--success-bg);color:var(--success);border-color:var(--success-border)}
+.report-checkpoint-status--attention {background:var(--warning-bg);color:var(--warning);border-color:var(--warning-border)}
+@media(max-width:767px){
+  .report-applied {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .report-navigation a,.report-navigation span {flex:1 1 130px;justify-content:center;text-align:center}
+  .report-audit-context button {width:100%}
+}
+@media print{
+  .report-workspace {overflow:visible!important}
+  .report-applied {background:transparent;border-color:currentColor}
+  .report-context,.report-print-note,.report-applied {padding:8px 0}
+  .report-audit-detail:not([open]) dl {display:none!important}
+  .report-audit-detail[open] dl {display:block;max-width:none}
+  .report-audit-detail summary {min-height:0;padding:0;white-space:normal}
+  .report-checkpoint-status {background:transparent;color:inherit;border-color:currentColor}
+  .report-workspace .directory-table th,.report-workspace .directory-table td {padding:4px}
+  .report-workspace .directory-table {min-width:0;table-layout:fixed}
+  .report-workspace .directory-table thead {display:table-header-group}
+  .report-recovery {max-width:none}
+}

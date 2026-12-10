@@ -1,0 +1,38 @@
+@using NIAWMS.Application.Reporting
+@model ReportPage
+@{var s=Model.Query.Search;ViewData["Title"]=ReportPresentation.Title(s.Kind);var overviewController=Roles.All.Where(r=>r!=Roles.Administrator).Any(User.IsInRole)?"Reports":"Home";var audit=s.Kind is ReportKind.Audit or ReportKind.AssetHistory;var dated=s.Kind is ReportKind.Movements or ReportKind.Audit or ReportKind.AssetHistory;var quantity=s.Kind is ReportKind.Balances or ReportKind.Movements;var columns=ReportPresentation.Columns(s.Kind);}
+<noscript><p class="field-help no-print">Use your browser’s Print command to print this page.</p></noscript>
+<div class="page-heading"><div><p class="eyebrow">Scoped report · @ReportPresentation.Label(s.View.ToString())</p><h1>@ReportPresentation.Title(s.Kind)</h1><p>@columns.Description</p></div><div class="header-actions no-print"><button type="button" class="button button--secondary" data-print hidden>Print current page</button><a class="button button--secondary" asp-controller="@overviewController" asp-action="Index">@(overviewController=="Reports"?"Dashboard":"Workspace")</a></div></div>
+<partial name="_ReportNavigation" model="s" />
+<section class="panel report-surface report-workspace">
+<div class="report-context"><div><h2>Report results</h2><p>Query requested @RequestPresentation.Local(Model.Query.AsOfUtc) Dhaka. Records may change between page requests.</p></div><span class="status">Read only</span></div>
+<form method="get" class="stock-filters report-filters directory-toolbar no-print"><input type="hidden" name="kind" value="@s.Kind" /><input type="hidden" name="view" value="@s.View" /><input type="hidden" name="assetId" value="@s.AssetId" />
+<label>Search visible records<input name="term" maxlength="100" value="@s.Term" type="search" placeholder="@columns.SearchHint" /></label>
+<label>Sort by<select name="sort">@foreach(var sort in new[]{"name","newest","oldest"}){<option value="@sort" selected="@(s.Sort==sort)">@ReportPresentation.SortLabel(s.Kind,sort)</option>}</select></label>
+<label>Rows per page<select name="pageSize">@foreach(var size in new[]{10,25,50,100,s.PageSize}.Distinct().OrderBy(x=>x)){<option value="@size" selected="@(s.PageSize==size)">@size</option>}</select></label>
+@if(dated){<div class="directory-dates"><label>From (inclusive)<input type="date" min="2000-01-01" max="2100-12-31" name="from" value="@s.From?.ToString("yyyy-MM-dd")" /></label><label>To (exclusive)<input type="date" min="2000-01-01" max="2100-12-31" name="to" value="@s.To?.ToString("yyyy-MM-dd")" /></label></div><p class="report-date-help field-help">Dates use Dhaka time. End date is excluded; maximum range 366 days.</p>}
+<button class="button button--secondary" type="submit">Apply filters</button><a class="text-link" asp-action="Table" asp-route-kind="@s.Kind" asp-route-view="@s.View" asp-route-assetId="@s.AssetId">Reset filters</a></form>
+@if(dated){<p class="report-window">Dhaka date range: @s.From?.ToString("dd MMM yyyy") (inclusive) to @s.To?.ToString("dd MMM yyyy") (exclusive).</p>}
+<div class="report-applied"><div><span>Scope</span><strong>@ReportPresentation.Label(s.View.ToString())</strong></div><div><span>Search</span><strong>@(string.IsNullOrWhiteSpace(s.Term)?"No search filter":s.Term)</strong></div><div><span>Order</span><strong>@ReportPresentation.SortLabel(s.Kind,s.Sort)</strong></div><div><span>Matching rows</span><strong>@Model.Data.Total</strong></div></div>
+@if(s.Kind==ReportKind.AssetHistory){<p class="report-print-note">Selected asset ID: <code>@s.AssetId</code></p>}
+<p class="report-print-note">Print current page only (page @s.Page); not a full export. @if(audit){<span>Audit details are printed only when expanded. Handle printed records securely.</span>}</p>
+@if(Model.Data.Rows.Count==0){<div class="empty-state"><partial name="_EmptyMessage" model='@(new EmptyMessage(Model.Data.Total>0?"No records on this page":"No matching records",Model.Data.Total>0?"Choose the first or last available page below.":"No rows match the current report scope and filters. Try a different search or reset filters.","filtered"))' /><a class="text-link" asp-action="Table" asp-route-kind="@s.Kind" asp-route-view="@s.View" asp-route-assetId="@s.AssetId">Reset filters</a></div>}else{
+<partial name="_DirectoryScrollHint" /><div class="directory-scroll" role="region" aria-label="Report results" tabindex="0"><table class="directory-table review-table report-table @(audit?"report-table--audit":null)"><caption class="sr-only">@s.Kind within your authorized scope</caption><thead><tr>
+<th scope="col" aria-sort="@(s.Sort=="name"?"ascending":null)">@columns.Record</th><th scope="col">@columns.Detail</th><th scope="col">@columns.State</th>
+@if(quantity){<th scope="col" class="quantity">@(s.Kind==ReportKind.Movements?"Change":"Balance")</th>}
+@if(audit){<th scope="col">Actor</th>}
+<th scope="col" aria-sort="@(s.Sort=="newest"?"descending":s.Sort=="oldest"?"ascending":null)">@columns.Time</th>
+@if(audit){<th scope="col">Details</th>}
+</tr></thead><tbody>
+@foreach(var row in Model.Data.Rows){<tr>
+<td data-label="@columns.Record">@if(audit){<strong>@ReportPresentation.Event(row.Title)</strong><small class="report-event-code"><code>@row.Title</code></small>}else if(ReportPresentation.Controller(s.Kind) is {} controller){<a asp-controller="@controller" asp-action="@ReportPresentation.Action(s.Kind)" asp-route-id="@row.Id">@row.Title</a>}else{<strong>@row.Title</strong>}</td>
+<td data-label="@columns.Detail">@if(audit){<span>@ReportPresentation.Label(row.RecordType??"Record")</span><small><code>@ReportPresentation.ShortId(row.RecordId)</code></small>}else{@row.Detail}</td>
+<td data-label="@columns.State"><span class="status @ReportPresentation.Tone(row.Status)">@ReportPresentation.Label(row.Status)</span></td>
+@if(quantity){<td data-label="@(s.Kind==ReportKind.Movements?"Change":"Balance")" class="quantity">@(row.Quantity is {} q?(s.Kind==ReportKind.Movements?StockPresentation.Delta(q):StockPresentation.Quantity(q)):"—") <span class="muted">@row.Unit</span></td>}
+@if(audit){<td data-label="Actor"><code>@ReportPresentation.ShortId(row.ActorId)</code></td>}
+<td data-label="@columns.Time">@if(row.AtUtc is {} at){<time datetime="@at.ToString("O")">@RequestPresentation.Local(at)</time>}else{<span>—</span>}</td>
+@if(audit){<td data-label="Details"><partial name="_AuditEventDetails" model="@(new AuditEventDetails(row.Title,row.RecordId,row.ActorId,row.Reason))" /></td>}
+</tr>}
+</tbody></table></div>}
+@{var pager=DirectoryPagination.Create(Model.Data,"Table","Report pages",("kind",s.Kind),("view",s.View),("term",s.Term),("sort",s.Sort),("pageSize",s.PageSize),("from",s.From?.ToString("yyyy-MM-dd")),("to",s.To?.ToString("yyyy-MM-dd")),("assetId",s.AssetId));}
+<partial name="_DirectoryPagination" model="pager" /></section>

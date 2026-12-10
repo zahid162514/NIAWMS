@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <partial name="_PageHead" model='@(new PageHead(ViewData["Title"]?.ToString(), true, !ViewData.ModelState.IsValid))' />
+</head>
+<body class="auth-shell">
+<a class="skip" href="#main">Skip to content</a>
+<partial name="_PreviewBanner" />
+<div class="auth-workspace">
+    <aside class="auth-context" aria-label="About NIAWMS">
+        <a class="brand auth-brand" asp-controller="Home" asp-action="Index"><span class="brand-mark" aria-hidden="true">N</span><span>NIAWMS<small>Nagorik TV</small></span></a>
+        <div class="auth-context-body">
+            <p class="auth-context-kicker">OPERATIONS WORKSPACE</p>
+            <p class="auth-context-title">Equipment and inventory, accounted for.</p>
+            <p class="auth-context-description">Manage equipment, stock and warehouse operations with your assigned Nagorik TV account.</p>
+            <ul class="auth-context-list"><li><partial name="_Icon" model='@("assets")' /> Equipment &amp; custody</li><li><partial name="_Icon" model='@("catalog")' /> Warehouse inventory</li><li><partial name="_Icon" model='@("review")' /> Requests &amp; approvals</li></ul>
+        </div>
+        <p class="auth-context-footer">Nagorik TV · Internal operations</p>
+    </aside>
+    <div class="auth-content">
+        <main id="main" tabindex="-1" class="auth-card">
+            @if(Context.Items["PresentationSample"] is true){<fieldset disabled class="sample-fields">@RenderBody()</fieldset>}else{@RenderBody()}
+        </main>
+        <p class="auth-footer">Authorized personnel only · Contact your administrator for access.</p>
+    </div>
+</div>
+</body></html>

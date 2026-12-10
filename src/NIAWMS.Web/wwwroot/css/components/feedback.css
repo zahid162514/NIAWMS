@@ -1,0 +1,32 @@
+/* U17: shared states, not a second visual theme. */
+.validation-summary {scroll-margin-block:var(--space-6); overflow-wrap:anywhere;}
+.validation-summary h2 {font-size:var(--type-subheading);}
+.validation-summary a {text-decoration:underline;text-underline-offset:3px;}
+.validation-summary li+li {margin-top:var(--space-2);}
+[aria-invalid="true"] {scroll-margin-block:var(--space-6);}
+fieldset[aria-invalid="true"] {border-color:var(--danger);}
+.field-error:not(:empty) {display:block;overflow-wrap:anywhere;}
+.form-pending:not(:empty) {border-inline-start:3px solid var(--control-border);padding:var(--space-2) var(--space-3);background:var(--surface-soft);color:var(--ink);overflow-wrap:anywhere;}
+.sidebar .form-pending:not(:empty), .nav-disclosure .form-pending:not(:empty) {background:var(--sidebar-active);color:var(--sidebar-text);}
+.empty-message {display:grid;justify-items:center;gap:var(--space-2);max-width:36rem;margin-inline:auto;text-align:center;}
+.empty-message h2,.empty-message p {margin:0;}
+.empty-message[data-empty-kind="complete"] .empty-symbol {background:var(--success-bg);color:var(--success);}
+.empty-message+.button,.empty-message+.text-link {margin-top:var(--space-3);}
+.recovery-notice {border-inline-start:4px solid var(--warning);overflow-wrap:anywhere;}
+.recovery-page {max-width:48rem;margin-inline:auto;overflow-wrap:anywhere;}
+@media print {.form-pending {display:none!important;}}
+
+/* U18: retain visible keyboard focus and selection in user-controlled palettes. */
+@media screen {
+  .skip {max-width:calc(100% - 32px);overflow-wrap:anywhere;}
+  .request-results {scroll-padding:var(--space-3);}
+  .directory-scroll :is(a,button,summary):focus-visible {outline-offset:1px;}
+  .page-content:focus-visible,.auth-card:focus-visible {outline-offset:-3px;}
+}
+@media (forced-colors:active) {
+  body :is(.sidebar,.nav-disclosure>nav,.mobile-nav,.auth-context) :focus-visible {outline-color:Highlight;box-shadow:none;}
+  body :is(.nav-link,.mobile-nav>a,.report-navigation a)[aria-current="page"],
+  body :is(.nav-link,.mobile-nav>a,.report-navigation a,.report-navigation span).is-active {outline:2px solid Highlight;outline-offset:-2px;}
+  .request-asset-option:has(input:checked),.tracking-option:has(input:checked) {border:2px solid Highlight;}
+  .status,.recovery-notice,.report-checkpoint-status {border:1px solid CanvasText;}
+}

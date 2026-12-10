@@ -1,0 +1,13 @@
+@model string[]
+@{ ViewData["Title"]="Save recovery codes"; }
+<p class="auth-stage">Account security · Setup 3 of 3</p>
+<h1>Save your recovery codes</h1>
+<ol class="auth-steps" aria-label="Authenticator setup progress"><li><span>1</span> Prepare</li><li><span>2</span> Verify</li><li aria-current="step"><span>3</span> Save codes</li></ol>
+<div class="feedback feedback--success" role="status">Authenticator enrollment is complete.</div>
+<p class="auth-intro">These codes are displayed only now. Each works once. Store them in a private password manager or another approved secure place.</p>
+<div class="secret-panel"><details><summary>Reveal recovery codes</summary><ul class="recovery-codes">@foreach(var code in Model){<li><code>@code</code></li>}</ul></details></div>
+<p>You have been signed out. Sign in again with your authenticator.</p>
+<form method="get" asp-action="Login" class="identity-form auth-acknowledgment">
+    <label class="check-label" for="SavedCodes"><input id="SavedCodes" type="checkbox" required /> I have saved my recovery codes securely.</label>
+    <button class="button button--primary" type="submit">Continue to sign-in</button>
+</form>

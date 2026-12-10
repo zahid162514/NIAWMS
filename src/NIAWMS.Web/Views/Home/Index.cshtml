@@ -1,0 +1,34 @@
+@model SessionState
+@{
+    ViewData["Title"]="Overview";
+    var administration=User.IsInRole(Roles.Administrator);
+    var inventory=User.IsInRole("WarehouseManager") || User.IsInRole("WarehouseOperator") || User.IsInRole("Employee") || User.IsInRole("DepartmentManager") || User.IsInRole("Auditor");
+}
+<div class="home-welcome"><p class="eyebrow">Nagorik TV · Organization workspace</p><h1>Welcome, @Model.UserName</h1><p>@(administration&&!inventory?"Manage people, access and security from your administration workspace.":"Equipment, people and places. Choose a task to get started.")</p></div>
+@if(Model.MustChangePassword){<section class="panel"><h2>Set your personal password</h2><p>Your initial password must be changed before using the workspace.</p><a class="button button--primary" asp-controller="Account" asp-action="ChangePassword">Change password</a></section>}
+else if(Model.NeedsMfaEnrollment){<section class="panel"><h2>Protect your privileged account</h2><p>Enroll an authenticator before using privileged operations.</p><a class="button button--primary" asp-controller="Account" asp-action="SetupMfa">Set up MFA</a></section>}
+else if(Model.NeedsMfaChallenge){<section class="panel"><h2>Verify your identity</h2><p>Sign in again and complete the authenticator challenge.</p><a class="button button--primary" asp-controller="Account" asp-action="Reauthenticate">Sign in again</a></section>}
+else{
+<div class="page-heading"><div><h2>@(administration&&!inventory?"Administration workspace":"Your workspace")</h2><p>Available tasks follow your assigned role. Record access is checked when you open each task.</p></div></div>
+<div class="shortcut-grid">
+@if(inventory){<a class="panel shortcut" asp-controller="Reports" asp-action="Index"><h2>Dashboard</h2><p>View current scoped summaries, matching lists and history.</p><span>Open dashboard →</span></a>}
+@if(User.IsInRole("WarehouseManager") || User.IsInRole("WarehouseOperator") || User.IsInRole("Auditor")){
+<a class="panel shortcut" asp-controller="Stock" asp-action="Index"><partial name="_Icon" model='@("catalog")' /><h2>Quantity stock</h2><p>Review item/location balances and posted movements.</p><span>Open stock →</span></a>
+}
+@if(inventory){
+<a class="panel shortcut" asp-controller="Maintenance" asp-action="Index"><partial name="_Icon" model='@("assets")' /><h2>Maintenance &amp; faults</h2><p>Follow authorized fault reports, inspections and service decisions.</p><span>Open maintenance →</span></a>
+<a class="panel shortcut" asp-controller="Custody" asp-action="Index"><partial name="_Icon" model='@("assets")' /><h2>Equipment custody</h2><p>Follow physical handovers, due dates and inspected returns.</p><span>Open custody →</span></a>
+<a class="panel shortcut" asp-controller="Requests" asp-action="Index"><partial name="_Icon" model='@("people")' /><h2>Equipment requests</h2><p>Follow requests for specific assets and their department review.</p><span>Open requests →</span></a>
+<a class="panel shortcut" asp-controller="Assets" asp-action="Find"><partial name="_Icon" model='@("find")' /><h2>Find equipment</h2><p>Enter a tag to open an asset record.</p><span>Find a tag →</span></a>
+<a class="panel shortcut" asp-controller="Assets" asp-action="Index"><partial name="_Icon" model='@("assets")' /><h2>Asset register</h2><p>Browse equipment records available to your role.</p><span>Browse assets →</span></a>
+<a class="panel shortcut" asp-controller="Catalog" asp-action="Index"><partial name="_Icon" model='@("catalog")' /><h2>Equipment catalog</h2><p>Review catalog items, tracking methods and units.</p><span>Open catalog →</span></a>
+}
+@if(User.IsInRole(Roles.Administrator)){
+<a class="panel shortcut" asp-controller="Admin" asp-action="Accounts"><partial name="_Icon" model='@("people")' /><h2>People &amp; access</h2><p>Manage accounts, roles and credential recovery.</p><span>Manage accounts →</span></a>
+<a class="panel shortcut" asp-controller="Admin" asp-action="Organization"><partial name="_Icon" model='@("location")' /><h2>Organization</h2><p>Maintain departments and employee records.</p><span>Open organization →</span></a>
+<a class="panel shortcut" asp-controller="Admin" asp-action="Audit"><partial name="_Icon" model='@("home")' /><h2>Security audit</h2><p>Review successful account and organization changes.</p><span>Review audit →</span></a>
+}
+</div>
+@if(Context.Items["SyntheticPreview"] is not true){<p class="divider-note"><a asp-controller="Account" asp-action="ChangePassword">Change your password</a> · Need a different role? Contact your administrator.</p>}
+}
+

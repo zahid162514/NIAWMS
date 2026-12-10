@@ -1,0 +1,225 @@
+{
+  "recorded_at_utc": "2026-12-10T11:45:49.293632+00:00",
+  "recorded_date_local": "2026-12-10",
+  "timezone": "Asia/Dhaka",
+  "status": "SOFT_FORMS_LOCAL_APP_RUNNING",
+  "release_accepted": false,
+  "implementation_inventory_sha256": "a8f307909e359737af9f60ba1d8a31c0739114a211679b13fd0149f083791f28",
+  "implementation_inventory_files": 472,
+  "inventory_hash_contract": "SHA-256 of UTF-8 sorted Path + space + lowercase content SHA-256 + LF per entry.",
+  "preceding_ui_inventory_sha256": "a1793810e4d34bcd4250a1be3bb47b9db336d7c95823ef6519ab69c06ee1c4d9",
+  "implementation_inventory_evidence": "artifacts/quality/soft-forms-candidate-files.json",
+  "affected_files": [
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/components/identity.css",
+      "before_sha256": "dc875788e968a493a293e740a30e8f8c604115a4057442fa951feea7b321e507",
+      "after_sha256": "4636d2efc8e9346fa81232d5d81bf74fde48e4f0bbc5e86395ab6a756b26482b"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/core/foundation.css",
+      "before_sha256": "3859156a3729e7bde39bcea249b5305fe72839eb22c85e99b59241bf553287dc",
+      "after_sha256": "29e75628467802070772f5e04d1f6b640e543b48cb80bff8f6381d8140ea78e8"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/features/administration.css",
+      "before_sha256": "1c58158b1be1ec8537615d8639add17a842ab234d51b68f20eb3b9829f035d65",
+      "after_sha256": "b4ddcfc6109ea71505a61ca227676934a336697ccd10b78ea525d1ef308ebb87"
+    },
+    {
+      "path": "src/NIAWMS.Web/wwwroot/css/layouts/auth.css",
+      "before_sha256": "cdd051458e1336e1e4d608284b634c8a80be15ff4f3c22ae8840309a2b5c7c45",
+      "after_sha256": "9fb8f1e62034c4abd2bb080a9b051dbfa32f6c0a20a40719f5f50d72c3bdf81b"
+    }
+  ],
+  "unchanged_non_css_implementation": true,
+  "new_migrations": 0,
+  "unchanged_migration_source_files": 17,
+  "locked_release_build": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0,
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build/validate.ps1 -WithoutSql"
+  },
+  "offline_tests": {
+    "passed": 585,
+    "failed": 0,
+    "skipped": 0,
+    "reports": [
+      {
+        "path": "artifacts/test-results/1d6f0c7dbf404260a59478f0bb46baf4/Application.trx",
+        "passed": 172,
+        "failed": 0,
+        "skipped": 0,
+        "sha256": "7926f6eafcb28b9e14c0c6789d24a50d49bbbcbdab18bbf82b4d8185001132bd"
+      },
+      {
+        "path": "artifacts/test-results/1d6f0c7dbf404260a59478f0bb46baf4/Domain.trx",
+        "passed": 83,
+        "failed": 0,
+        "skipped": 0,
+        "sha256": "d2358172417608179eacafd413f7f83c2100201367db75142303139be05c6953"
+      },
+      {
+        "path": "artifacts/test-results/1d6f0c7dbf404260a59478f0bb46baf4/Web.trx",
+        "passed": 330,
+        "failed": 0,
+        "skipped": 0,
+        "sha256": "505053436b1a135e225d54aabbba4b3c943f5f0a4fd3a101eb1ed45156d15264"
+      }
+    ]
+  },
+  "source_and_standalone_browser": {
+    "passed_suites": 27,
+    "reported_assertions": 1284,
+    "failed_suites": 0,
+    "command": "python scripts/quality/verify.py --browser --output artifacts/quality/soft-forms-browser.json"
+  },
+  "public_authentication_layout": {
+    "passed": 69,
+    "failed": 0,
+    "routes": [
+      "/Account/Login",
+      "/Account/ResetPassword"
+    ],
+    "viewport_widths": [
+      1440,
+      768,
+      390,
+      320
+    ],
+    "coverage": [
+      "Reflow/labels/text and target sizes",
+      "Keyboard focus and Show/Hide password",
+      "Inset toggle geometry and open form surface",
+      "Forced-colors system boundary",
+      "Reduced-motion transition",
+      "No-JavaScript required fields/reveal fallback"
+    ],
+    "command": "python artifacts/quality/soft-forms-capture.py after"
+  },
+  "operational_forms_and_tables": {
+    "rendered_cases": 94,
+    "passed_checks": 464,
+    "failed_checks": 0,
+    "roles": [
+      "Warehouse manager",
+      "System administrator",
+      "Employee",
+      "Department manager"
+    ],
+    "command": "python artifacts/quality/ui-form-table-audit.py soft-forms"
+  },
+  "new_field_surface_contrast": [
+    {
+      "foreground": "#1c2533",
+      "background": "#f5f7fa",
+      "ratio": 14.37,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "#526071",
+      "background": "#f5f7fa",
+      "ratio": 5.98,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "#7a8491",
+      "background": "#f5f7fa",
+      "ratio": 3.53,
+      "minimum": 3
+    }
+  ],
+  "strict_https_and_bindings": {
+    "VerifiedUtc": "2026-12-10T11:43:45.0241209Z",
+    "ProcessId": 3004,
+    "ProcessName": "dotnet",
+    "Checks": [
+      {
+        "Path": "/Account/Login",
+        "Status": 200,
+        "StrictHttps": true
+      },
+      {
+        "Path": "/health/live",
+        "Status": 200,
+        "StrictHttps": true
+      }
+    ],
+    "Listeners": [
+      {
+        "LocalAddress": "::1",
+        "LocalPort": 7243,
+        "OwningProcess": 3004
+      },
+      {
+        "LocalAddress": "::1",
+        "LocalPort": 5243,
+        "OwningProcess": 3004
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 7243,
+        "OwningProcess": 3004
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 5243,
+        "OwningProcess": 3004
+      }
+    ],
+    "LocalhostOnly": true
+  },
+  "sql_suites_and_six_role_posting_rerun": false,
+  "database_mutations_for_this_change": 0,
+  "prior_database_evidence": "docs/release/checkpoint07-form-table-verification.json",
+  "limitations": [
+    "Manual screen-reader, actual phone/keyboard and physical print/QR acceptance remain open.",
+    "SQL, recovery/load, restricted runtime identity and named UAT gates remain open for release."
+  ],
+  "raw_evidence": [
+    {
+      "path": "artifacts/quality/soft-forms-source-before.json",
+      "sha256": "8e117bb57b172cf76d72f02f613c42675b267426db27453832a789912b97251a"
+    },
+    {
+      "path": "artifacts/quality/soft-forms-candidate-files.json",
+      "sha256": "e2b28b14881bb2787bbc2d16e29e0b0d3692f68b0413ba16b6c6cce381a7c313"
+    },
+    {
+      "path": "artifacts/quality/soft-forms-runtime.log",
+      "sha256": "62fe7872595ac0ee9d99145259066d964a46f5e79a95848473ecfce7f0e6698c"
+    },
+    {
+      "path": "artifacts/quality/soft-forms-browser.json",
+      "sha256": "891fd2e043f2810c9559bf0cf7ef71a2a11229d4cc5344e468fa768c5d6eed90"
+    },
+    {
+      "path": "artifacts/quality/soft-forms-browser.log",
+      "sha256": "5d23527deca3854f44480aced85e55a357ea0e6b695f557114c6c2c300ff51b9"
+    },
+    {
+      "path": "artifacts/quality/soft-forms/after/checks.json",
+      "sha256": "c64de97fbdcf678b28ab045ead4b124c468861c40a76390e8cadf83a03c04ad9"
+    },
+    {
+      "path": "artifacts/quality/soft-forms-after.log",
+      "sha256": "a2a2ad31c3d6b32f8c82ef60c4a9d6790a5bbe7c7b1a536278fc69b1dbd5f536"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table/soft-forms/audit.json",
+      "sha256": "3e0ee717c562414344cdf1f1ab916ef6e29da5a847cfa68142155ec57b9340f2"
+    },
+    {
+      "path": "artifacts/quality/ui-form-table/soft-forms/interaction-checks.json",
+      "sha256": "3517d2f2baf5f93cc6c215aa76296f050b791d17f9a8f66d1b9fdc9ce9910b29"
+    },
+    {
+      "path": "artifacts/quality/soft-forms-layout.log",
+      "sha256": "ca789e7efea61da6afa77d78d7311277164b5a29667b37a387232438fca28a14"
+    },
+    {
+      "path": "artifacts/quality/soft-forms-live-host.json",
+      "sha256": "43dd559b9fe776ea89a8022dbe3b258091df05f819fff57a38e7abf962f7e4d7"
+    }
+  ]
+}

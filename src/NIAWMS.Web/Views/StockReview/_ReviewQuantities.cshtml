@@ -1,0 +1,12 @@
+@model ReviewQuantitySummary
+<section class="panel review-quantities" aria-label="Quantity reconciliation">
+    <div class="panel-heading"><h2>@(Model.IsCount?"Count reconciliation":"Correction summary")</h2><span class="field-help">Fixed unit: @Model.Unit</span></div>
+    <div class="review-metrics">
+        <div><span>@(Model.IsCount?"Snapshot expected":"Current stock")</span><strong>@StockPresentation.Quantity(Model.Expected) <small>@Model.Unit</small></strong></div>
+        <div><span>@(Model.IsCount?"Physical observed":"Submitted correction")</span><strong>@(Model.Observed is {} observed?StockPresentation.Quantity(observed)+" "+Model.Unit:!Model.IsCount&&Model.Delta is {} delta?StockPresentation.Delta(delta)+" "+Model.Unit:"Not submitted")</strong></div>
+        <div class="@(Model.Delta is {} change && change!=0 && Model.IsCount?"review-metric--attention":null)"><span>@(Model.IsCount?"Variance":Model.Pending?"Estimated after approval":"Decision recorded")</span><strong>@(Model.IsCount?(Model.Delta is {} variance?StockPresentation.Delta(variance)+" "+Model.Unit:"—"):Model.Pending&&Model.Delta is {} correction?StockPresentation.Quantity(Model.Expected+correction)+" "+Model.Unit:"See history")</strong></div>
+    </div>
+    @if(Model.IsCount){<p class="field-help">@(Model.Stale?"Snapshot is stale. Its historical values are retained; approval is blocked.":Model.Posted?"These are the recorded count facts, not the current stock balance.":"Variance is observed minus snapshot expected. Stock changes only after a valid independent approval.")</p>}
+    else if(Model.Pending){<p class="field-help">Estimate only, based on the current read. Stock will be checked again before posting.</p>@if(Model.Expected+Model.Delta.GetValueOrDefault()<0 || Model.Expected+Model.Delta.GetValueOrDefault()>999999999999999.999m){<p class="feedback feedback--warning">The estimated result is outside the supported balance range. Recheck current stock before approval; rejection remains available.</p>}}
+    else{<p class="field-help">Current stock may have changed since the decision. Consult the posted movement for immutable posting quantities.</p>}
+</section>

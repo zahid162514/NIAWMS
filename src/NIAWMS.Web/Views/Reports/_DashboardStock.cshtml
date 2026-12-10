@@ -1,0 +1,9 @@
+@model DashboardPage
+@{var stock=Model.Stock!;var summary=Model.Summary;}
+<section class="panel ops-stock" aria-labelledby="ops-stock-title">
+    <div class="ops-section-heading"><div><h2 id="ops-stock-title">Stock by item &amp; location</h2><p>Existing balances only; quantities retain their fixed units.</p></div><a class="text-link" asp-controller="Stock" asp-action="Index">Open stock →</a></div>
+    <div class="ops-stock-summary"><div><strong>@summary.StockPairs</strong><span>Item / location balances</span></div><a asp-controller="Reports" asp-action="Table" asp-route-kind="Balances" asp-route-view="Zero"><strong>@summary.ZeroStockPairs</strong><span>Zero stock balances ↗</span></a></div>
+    @if(stock.Data.Rows.Count==0){<p class="ops-note">No stock balances within your access.</p>}
+    else{<div class="ops-stock-table" role="region" aria-label="Stock balance preview" tabindex="0"><table><caption class="sr-only">First five authorized item and location balances</caption><thead><tr><th scope="col">Item</th><th scope="col">Location</th><th scope="col" class="quantity">Balance</th><th scope="col">Updated (Dhaka)</th></tr></thead><tbody>@foreach(var row in stock.Data.Rows){<tr><td>@row.Title</td><td>@row.Detail</td><td class="quantity">@(row.Quantity is {} q?StockPresentation.Quantity(q):"—") @row.Unit</td><td>@(row.AtUtc is {} at?RequestPresentation.Local(at):"—")</td></tr>}</tbody></table></div>}
+    <p class="ops-note">Showing @stock.Data.Rows.Count of @stock.Data.Total balances. Zero stock is not a reorder recommendation; no quantities are combined across units.</p>
+</section>

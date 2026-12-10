@@ -1,0 +1,9 @@
+@model WorkspaceNavigation
+@foreach(var group in Model.Destinations.GroupBy(x => x.Group)){
+    <div class="nav-section">
+        <p class="nav-group">@group.Key</p>
+        @foreach(var item in group){
+            <a class="nav-link @(Model.IsActive(item) ? "is-active" : null)" asp-controller="@item.Controller" asp-action="@item.Action" aria-current="@Model.AriaCurrent(item)" title="@item.Label"><partial name="_Icon" model="@item.Icon" /><span class="nav-label">@item.Label</span></a>
+        }
+    </div>
+}

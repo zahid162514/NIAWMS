@@ -1,0 +1,6 @@
+@model string
+@{ ViewData["Title"]="Action could not be completed"; }
+<div class="find-page"><p class="eyebrow">Action needs attention</p><h1>Action could not be completed</h1><div class="feedback feedback--error" role="alert"><p>@AssetPresentation.Error(Model)</p></div><p class="muted">No successful change has been confirmed. Return to the record and review its current state before trying again.</p><a class="button button--secondary" asp-controller="Home" asp-action="Index">Return to overview</a></div>
+@if(Model=="Conflict" && ViewContext.RouteData.Values["controller"]?.ToString()=="Assets" && Guid.TryParse(ViewContext.RouteData.Values["id"]?.ToString(),out var assetId)){
+    <a class="text-link" asp-controller="Assets" asp-action="Detail" asp-route-id="@assetId">Reload the asset record</a>
+}

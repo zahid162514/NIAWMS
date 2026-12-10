@@ -1,0 +1,8 @@
+@model FaultsPage
+@{ViewData["Title"]="Maintenance & faults";}
+<div class="page-heading"><partial name="_PageHeadingText" model='@(new PageHeadingText("Equipment service", "Maintenance & faults", "Resolve faults and record inspections while preserving the equipment\u0027s chain of care."))' /><div class="header-actions"><a class="button button--secondary" asp-action="Find">Find service record</a></div></div>
+<div class="maintenance-facts" aria-label="Fault directory summary"><div class="maintenance-fact"><span>@(Model.Search.IncludeClosed?"All matching visible faults":"Open matching visible faults")</span><strong>@Model.Data.Total</strong></div><div class="maintenance-fact"><span>Current filter</span><strong>@(Model.Search.IncludeClosed?"Includes closed":"Open only")</strong></div></div>
+<form method="get" class="panel stock-filters directory-toolbar"><input type="hidden" name="assetId" value="@Model.Search.AssetId" /><label class="check-label"><input type="checkbox" name="includeClosed" value="true" checked="@Model.Search.IncludeClosed" />Include closed faults</label><button type="submit" class="button button--secondary">Apply filters</button><a class="text-link" asp-action="Index" asp-route-assetId="@Model.Search.AssetId">Clear filters</a></form>
+<section class="panel review-section"><h2>Fault records</h2><partial name="_Rows" model="Model.Data" />
+@{var pager=DirectoryPagination.Create(Model.Data,"Index","Fault pages",("includeClosed",Model.Search.IncludeClosed),("assetId",Model.Search.AssetId));}
+<partial name="_DirectoryPagination" model="pager" /></section><p class="field-help">Fault closure and service clearance are separate. Custody remains open until physical return is recorded.</p>

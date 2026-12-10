@@ -1,0 +1,12 @@
+@{
+    var action=ViewContext.RouteData.Values["action"]?.ToString();var controller=ViewContext.RouteData.Values["controller"]?.ToString();
+    var section=WorkspaceNavigation.Section(controller,action);
+    string? Active(string key) => section==key || (key=="stock" && section=="receive") ? "is-active" : null;
+    string? Current(string c,string a) => controller==c && action==a && Context.Request.Method=="GET" ? "page" : null;
+}
+<nav class="admin-tabs stock-tabs" aria-label="Stock area">
+<a asp-controller="Stock" asp-action="Index" class="@(Active("stock"))" aria-current="@(Current("Stock","Index"))">Balances</a>
+<a asp-controller="Stock" asp-action="Movements" class="@(Active("movements"))" aria-current="@(Current("Stock","Movements"))">Movements</a>
+<a asp-controller="StockReview" asp-action="Counts" class="@(Active("counts"))" aria-current="@(Current("StockReview","Counts"))">Counts</a>
+<a asp-controller="StockReview" asp-action="Adjustments" class="@(Active("adjustments"))" aria-current="@(Current("StockReview","Adjustments"))">Adjustments</a>
+</nav>

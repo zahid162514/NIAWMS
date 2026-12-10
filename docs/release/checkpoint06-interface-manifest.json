@@ -1,0 +1,90 @@
+{
+  "baseline": "NIAWMS_Revision7_Checkpoint05.zip",
+  "baseline_sha256": "08bf44868746219ffcd02e701cec5084d2c3f08c646ee1ff297e701c7b4082a3",
+  "candidate_status": "uncompiled; no release acceptance",
+  "modified": {
+    "AGENTS.md": {
+      "before": "7a5f404800d5540f0c6fef43a737c178243c6e12158d9060382c385ad24ad224",
+      "after": "619032726459e1cccd4620240dab80ce9e7e7549886edc4ab76a036192722b75"
+    },
+    "CHANGELOG.md": {
+      "before": "9f38a373981e4c3511ffd26f55a70b8352bccb16656c8cb8716a3e5c44cf92c2",
+      "after": "18c795dcc8063e4e8f721021515c091f41514300653ea7c3947fc899785cef74"
+    },
+    "README.md": {
+      "before": "09aa39e8daa943aa38620433f1e57923fb3abd54c042d2aba814f388461c0069",
+      "after": "8ff7262a4e4176c83ed05fd3bc43ad62190fbc25e847a8786aab3242b1b87cb5"
+    },
+    "docs/IMPLEMENTATION_STATUS.md": {
+      "before": "644a91aa0ae22370a00dd4ce3af8a739213e236fafed052b5668570db85770af",
+      "after": "e521c2af48c64fc39130cc62790466e232d3833c1e269381e6e654ea4a5b455d"
+    },
+    "docs/README.md": {
+      "before": "8f3bca7352756493e7663a3c56f6b02655644e48269c5f646736718c33956bc7",
+      "after": "c013f7b284534e7ba1b9e89bf85809bedc6004e940c6ebd98ee030270ec2a423"
+    },
+    "docs/operations/verification.md": {
+      "before": "5322c881316be615eb99e53a21a09e6524ff0bb74e9aa826523bf11ffeb4ff5c",
+      "after": "a7e0f0b8ccef593e719707285e37cfeb4ad7678271deea57f3343983221a0083"
+    },
+    "docs/release/revision7-acceptance.md": {
+      "before": "18b171e294810406ebf11e17bff8ebd4fce4be6522fdbebed7850e2997de0497",
+      "after": "7c3a5484dc72b490e4ad0f90d9307f406d0f7c3cbd68158959d8d2f313224ad8"
+    },
+    "docs/release/revision7-people-directory-plan.md": {
+      "before": "4dcb014404da7aeef759c0b4acf3eecb007c80cbac2be3a376a93f8385b50ab0",
+      "after": "18b246e931ae26729e104e9d2b2a9ca677bba2a2e08a75353874d368cd7cf83e"
+    },
+    "docs/release/revision7-roadmap.md": {
+      "before": "cde73b44c2ce38d6d96d3716f8c4671bc2398e2120885b2623a57c3e31cb4592",
+      "after": "5c042f4fe9938c2c03243182a5f26d6cc5fc703d95957a5f84876d5b1aa426f8"
+    },
+    "scripts/quality/verify.py": {
+      "before": "ca9dc814d3883bc9babbe0c1d8f312238dc0a564f5bc43eac91d5bab13b3bfef",
+      "after": "1f5578bae6db8794b7942424125b122bbd5ae57992490a224d7526a59b727118"
+    },
+    "src/NIAWMS.Application/Import/PilotImporter.cs": {
+      "before": "62196d7c532300861a6dd69ce560be77268f87ff5f693812dc0e65dd4647eb9a",
+      "after": "6589c2e5d47ed00870607018969b245c3390baa1273039cd662b667cd6f08fbd"
+    },
+    "src/NIAWMS.Application/Maintenance/MaintenanceService.cs": {
+      "before": "453d1dfbbe5812c467f4c80d80b9995af32ea50100b121d0b744808c850881c8",
+      "after": "ab6453e209b3807737ea01f0e92f9074d41d25359e7e519fcf5c2e1d0f465881"
+    },
+    "src/NIAWMS.Application/Reporting/ReportingQueries.cs": {
+      "before": "aab6a548421cd44808e29280aeee8a255bde26fd0dfb7655b65ab91981625c65",
+      "after": "a74d2f07206c9ce00c6e0bf309d761d7f9e78ad8d80486573e44aa306addf912"
+    },
+    "src/NIAWMS.Application/Requests/IRequestStore.cs": {
+      "before": "b3b1484e2239fcad5217eaaeb03963c2653093f6fbf00a92fe2e7a9a9bfcb1aa",
+      "after": "5081a864147187c6ef6daf3950d2dca143201dc3eb7c7f18f7f8c3e12d722939"
+    },
+    "src/NIAWMS.Infrastructure/DependencyInjection.cs": {
+      "before": "8dbdded86a00b84dfa2f39cf8865ba5bf6302a186c5731ff145cbb733b25067e",
+      "after": "729e158479304497d7a8b2ecaa7281d3ba9e1f8468ef300ebdc32bd28fbe6b18"
+    },
+    "tests/NIAWMS.Integration.Tests/RequestSqlTests.cs": {
+      "before": "4848974231a5f046be0805fd1c9a3203ae5e7b3f93b7a910e099f298012d1870",
+      "after": "75f76dc74c1754d5e54688500b7490780fc0e909e220806e9747a3b461c65ee3"
+    },
+    "tools/NIAWMS.PreviewHost/Program.cs": {
+      "before": "07ac64d145a6c44e303a99403a8e8243ca0a16567559326aa0eebd5ce61ece8d",
+      "after": "a508ad9483ed646b1ef883e42c6297a81383bd9fbb70bf935443450ffcb6f751"
+    }
+  },
+  "added": {
+    "docs/release/checkpoint06-verification.json": "4cf9a5edf1c77bc1896edd3fde1b67ef84194a06062d49269f0fa972588de767",
+    "scripts/quality/check-people-directory.py": "5f8efae16253d130a97fc713cfd889cf6cdc0a11398675d894ec41ca011d6c78",
+    "src/NIAWMS.Application/Organization/IPeopleDirectory.cs": "010c2d5e273eb24ec5bbf3bcd5a946723e42dc1af47214a16118369ff75b04fe",
+    "tests/NIAWMS.Application.Tests/PeopleDirectoryTests.cs": "24c6792aa8bcaf59e3258e1fb48d48f286f0e276a2ba3b37eccf88762868d867",
+    "tests/NIAWMS.Web.Tests/PeopleDirectoryRegistrationTests.cs": "d75d03c608d9ea635c2f5bd5e807e2da3f2e0074be91c2a0f2370c5e4e4f0a41"
+  },
+  "removed": {
+    "docs/release/checkpoint05-verification.json": "a96628770c522c3d9c40b2b6ddc832faac26544701f892107000cea773f5dfa0",
+    "scripts/quality/check-r7-dead-code.py": "18476f1b1ec20e559e578225c5d9458cddd76622a3e195136aca57733e08cca1"
+  },
+  "unchanged_count": 485,
+  "source_comparison": "Four exact interface/signature substitutions and two DI alias insertions verified; all other preexisting production/preview files unchanged. The existing SQL integration test gained an eligibility probe; no old assertions removed. Manifest excludes itself.",
+  "rollback_archive": "NIAWMS_Revision7_Checkpoint06_RollbackEvidence.zip",
+  "relative_document_links_checked": 140
+}

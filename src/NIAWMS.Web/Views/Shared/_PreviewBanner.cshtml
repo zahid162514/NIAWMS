@@ -1,0 +1,16 @@
+@if(Context.Items["SyntheticPreview"] is true){
+    <aside class="preview-banner" aria-label="Synthetic preview notice">
+        <p><span class="preview-dot" aria-hidden="true"></span><strong>Synthetic preview</strong><span> — resets on restart.</span></p>
+        <details class="preview-controls"><summary>Demo role</summary>
+            <form action="/preview/role" method="post" asp-antiforgery="true">
+                <label for="preview-role">Demo role</label><select id="preview-role" name="role">
+                @foreach(var role in new[]{"WarehouseOperator","WarehouseManager","Employee","Auditor","DepartmentManager"}){<option selected="@User.IsInRole(role)" value="@role">@IdentityPresentation.Role(role)</option>}
+                </select><button class="button button--primary" type="submit">Use role</button><small>Only synthetic records. No real sign-in or SQL.</small>
+            </form>
+        </details>
+    </aside>
+    @if(Context.Items["PresentationSample"] is true){
+        <div class="sample-notice" role="note"><strong>Read-only presentation sample.</strong> Forms are disabled; real sign-in and administration remain unavailable here.
+        <nav aria-label="Presentation samples"><a href="/preview/screens/login">Sign in</a><a href="/preview/screens/accounts">Accounts</a><a href="/preview/screens/organization">Organization</a><a href="/preview/screens/audit">Audit</a><a href="/preview">Exit samples</a></nav></div>
+    }
+}

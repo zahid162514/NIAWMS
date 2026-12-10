@@ -1,0 +1,9 @@
+@model MaintenanceTicket
+@{var closed=Model.State==TicketState.Closed;var passed=Model.LastInspection==InspectionOutcome.Passed;}
+<section class="panel maintenance-lifecycle" aria-label="Fault lifecycle">
+<h2>Fault lifecycle</h2>
+<ol class="maintenance-stages">
+<li data-stage="done"><span class="maintenance-stage-number" aria-hidden="true">1</span><div><strong>Fault reported</strong><small>@RequestPresentation.Local(Model.ReportedAtUtc) · Recorded</small></div></li>
+<li data-stage="@(passed?"done":"current")" aria-current="@(!passed&&!closed?"step":null)"><span class="maintenance-stage-number" aria-hidden="true">2</span><div><strong>Ticket inspection</strong><small>@(passed?"Passed":Model.LastInspection==InspectionOutcome.Failed?"Failed — inspect again":"Fresh inspection required")</small>@if(Model.LastInspectedAtUtc is {} inspected){<small>@RequestPresentation.Local(inspected) Dhaka</small>}</div></li>
+<li data-stage="@(closed?"done":passed?"current":"waiting")" aria-current="@(!closed&&passed?"step":null)"><span class="maintenance-stage-number" aria-hidden="true">3</span><div><strong>Manager closure</strong><small>@(closed?"Closed":passed?"Ready for manager review":"Waiting for passed inspection")</small>@if(Model.ClosedAtUtc is {} at){<small>@RequestPresentation.Local(at) Dhaka</small>}</div></li>
+</ol><p class="divider-note">Service clearance is a separate asset decision; this timeline does not establish issue eligibility.</p></section>

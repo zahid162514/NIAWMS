@@ -1,0 +1,73 @@
+**/bin/
+**/obj/
+artifacts/
+.vs/
+.idea/
+*.user
+*.log
+*.bak
+*.mdf
+*.ldf
+.env
+appsettings.Local.json
+appsettings.*.Local.json
+data/
+keys/
+
+# Keep loader documentation and synthetic templates, never runtime imports
+!docs/data/
+docs/data/*
+!docs/data/README.md
+!docs/data/import-report.md
+!docs/data/database.md
+!docs/data/*.synthetic.csv
+TestResults/
+*.trx
+playwright/.auth/
+
+# Local secrets, private keys and database exports
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+*.snk
+*.db
+*.sqlite
+*.sqlite3
+*.bacpac
+*.dacpac
+secrets.json
+credentials.json
+
+# Local comparison checkouts; retain their documentation index only
+/references/*
+!/references/README.md
+/Pharmacy Management System/
+/izn-partners/
+**/node_modules/
+.DS_Store
+Thumbs.db
+
+# Python verification tool caches
+__pycache__/
+*.pyc
+
+# Local account vaults, archives, editor state and generated diagnostics
+*.dpapi
+*.zip
+*.7z
+*.rar
+*.dmp
+*.tmp
+*.suo
+*.swp
+*.orig
+.vscode/
+*.code-workspace
+**/coverage/
+*.coverage
+*.coveragexml
+*.nupkg
+*.snupkg

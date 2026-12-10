@@ -1,0 +1,42 @@
+@model Page<AssetRow>
+@{ ViewData["Title"]="Assets"; var lookups=(CatalogLookups)ViewBag.Lookups; var search=(AssetSearch)ViewBag.Search; string returnUrl=ViewBag.ReturnUrl; var selected=lookups.Items.FirstOrDefault(x=>x.Id==search.ItemId); var filtered=!string.IsNullOrWhiteSpace(search.Term)||search.ItemId is not null||search.IncludeArchived; }
+<div class="page-heading"><partial name="_PageHeadingText" model='@(new PageHeadingText("Inventory", "Equipment register", "Browse individually tracked equipment by tag or catalog item; see its current service state."))' />
+<div class="header-actions"><a class="button button--secondary" asp-action="Find"><partial name="_Icon" model='@("find")' /> Find by tag</a>@if(lookups.CanManage){<a class="button button--primary" asp-action="Create" asp-route-returnUrl="@returnUrl"><span aria-hidden="true">+</span> Register asset</a>}</div></div>
+<section class="panel register-panel" aria-label="Asset register">
+    <div class="asset-toolbar directory-toolbar">
+        <form method="get" asp-action="Index">
+            <div class="asset-search">
+                <div><label for="asset-search">Search tag, make or model</label><input type="search" id="asset-search" name="term" value="@search.Term" maxlength="100" placeholder="Find equipment…" /></div>
+                <details class="advanced-filters" open="@(search.ItemId is not null || search.IncludeArchived)"><summary class="disclosure-summary">Filters</summary><div class="filter-fields">
+                    <label for="item-filter">Catalog item</label><select id="item-filter" name="itemId"><option value="">All items</option>@foreach(var item in lookups.Items.Where(x=>x.TrackingType==TrackingType.Serialized)){<option value="@item.Id" selected="@(search.ItemId==item.Id)">@item.Code — @item.Name</option>}</select>
+                    <label class="check-label"><input type="checkbox" name="includeArchived" value="true" checked="@search.IncludeArchived" /> Include archived</label>
+                </div></details>
+                <button class="button button--secondary" type="submit">Search</button>
+            </div>
+            <div class="filter-options"><a class="text-link" asp-action="Index">Clear filters</a></div>
+        </form>
+    </div>
+    @if(!string.IsNullOrWhiteSpace(search.Term) || search.ItemId is not null || search.IncludeArchived){<div class="active-filters" aria-label="Applied filters">
+        @if(!string.IsNullOrWhiteSpace(search.Term)){<a class="filter-chip" asp-action="Index" asp-route-itemId="@search.ItemId" asp-route-includeArchived="@search.IncludeArchived" aria-label="Remove search filter">Search: @search.Term <span aria-hidden="true">×</span></a>}
+        @if(search.ItemId is not null){<a class="filter-chip" asp-action="Index" asp-route-term="@search.Term" asp-route-includeArchived="@search.IncludeArchived" aria-label="Remove item filter">Item: @(selected?.Name ?? "Selected item") <span aria-hidden="true">×</span></a>}
+        @if(search.IncludeArchived){<a class="filter-chip" asp-action="Index" asp-route-term="@search.Term" asp-route-itemId="@search.ItemId" aria-label="Remove archived filter">Archived included <span aria-hidden="true">×</span></a>}
+    </div>}
+    <div class="result-meta"><p><strong>@Model.Total</strong> matching assets</p><p>Serialized equipment register</p></div>
+    @if(Model.Rows.Count>0){
+    <partial name="_DirectoryScrollHint" /><div class="directory-scroll" role="region" aria-label="Asset register" tabindex="0"><table class="directory-table asset-table"><caption class="sr-only">Matching serialized assets with service and record state</caption><thead><tr><th scope="col">Asset tag</th><th scope="col">Equipment</th><th scope="col">Service / record state</th></tr></thead><tbody>
+    @foreach(var asset in Model.Rows){var status=AssetPresentation.Service(asset.ServiceStatus);<tr>
+        <td><a class="record-link" asp-action="Detail" asp-route-id="@asset.Id" asp-route-returnUrl="@returnUrl"><span class="record-glyph"><partial name="_Icon" model='@("assets")' /></span><span class="tag">@asset.Tag</span></a></td>
+        <td><span class="equipment-name">@asset.Item</span><span class="equipment-description">@asset.Make @asset.Model</span></td>
+        <td><div class="status-group"><span class="status status--@status.Tone">@status.Label</span>@if(!asset.IsActive){<span class="status">Archived</span>}</div></td>
+    </tr>}
+    </tbody></table></div>
+    }else{
+        <div class="empty-state">
+        @if(Model.Total>0){<partial name="_EmptyMessage" model='@(new EmptyMessage("No assets on this page","Return to the first page to see matching equipment.","filtered"))' /><a class="button button--secondary" asp-action="Index" asp-route-term="@search.Term" asp-route-includeArchived="@search.IncludeArchived" asp-route-itemId="@search.ItemId">Return to the first page</a>}
+        else if(filtered){<partial name="_EmptyMessage" model='@(new EmptyMessage("No matching equipment","Try a different tag, make or model, or remove filters.","filtered"))' /><a class="button button--secondary" asp-action="Index">Clear filters</a>}
+        else{<partial name="_EmptyMessage" model='@(new EmptyMessage("No active equipment in the register","Registered equipment will appear here. Archived assets may be included using Filters.","first-use"))' />@if(lookups.CanManage){<a class="button button--primary" asp-action="Create" asp-route-returnUrl="@returnUrl">Register asset</a>}}
+        </div>
+    }
+    @{var pager=DirectoryPagination.Create(Model,"Index","Asset pages",("term",search.Term),("includeArchived",search.IncludeArchived),("itemId",search.ItemId));}
+<partial name="_DirectoryPagination" model="pager" />
+</section>

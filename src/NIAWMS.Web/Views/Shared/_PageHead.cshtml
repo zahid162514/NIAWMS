@@ -1,0 +1,59 @@
+@model PageHead
+@{ var controller = ViewContext.RouteData.Values["controller"]?.ToString(); }
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@(Model.HasValidationErrors ? "Check information · " : "")@Model.Title · NIAWMS</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" asp-append-version="true" />
+    <link rel="preload" href="~/fonts/inter/InterVariable.v4.1.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="~/css/core/foundation.css" asp-append-version="true" />
+@if (!Model.Authentication)
+{
+        <link rel="stylesheet" href="~/css/layouts/pages.css" asp-append-version="true" />
+}
+    <link rel="stylesheet" href="~/css/components/identity.css" asp-append-version="true" />
+@if (Model.Authentication)
+{
+        <link rel="stylesheet" href="~/css/layouts/auth.css" asp-append-version="true" />
+}
+@if (!Model.Authentication)
+{
+    <text>
+        <link rel="stylesheet" href="~/css/features/stock.css" asp-append-version="true" />
+        @if(controller == "Reports" && ViewContext.RouteData.Values["action"]?.ToString() == "Index"){<link rel="stylesheet" href="~/css/features/dashboard.css" asp-append-version="true" />}
+        <link rel="stylesheet" href="~/css/components/directory.css" asp-append-version="true" />
+        @if(controller == "Assets"){<link rel="stylesheet" href="~/css/features/assets.css" asp-append-version="true" />}
+        @if(controller is "Assets" or "Catalog" or "Custody" or "Stock" or "StockReview" or "Admin" or "Locations" or "Requests"){<link rel="stylesheet" href="~/css/components/entity-picker.css" asp-append-version="true" />}
+        @if(controller == "Requests"){<link rel="stylesheet" href="~/css/features/requests.css" asp-append-version="true" />}
+        @if(controller is "Assets" or "Custody" or "Maintenance"){<link rel="stylesheet" href="~/css/features/custody.css" asp-append-version="true" />}
+        @if(controller is "Stock" or "StockReview"){<link rel="stylesheet" href="~/css/features/stock-transactions.css" asp-append-version="true" />}
+        @if(controller == "StockReview" || (controller == "Reports" && ViewContext.RouteData.Values["action"]?.ToString() == "Reconciliation")){<link rel="stylesheet" href="~/css/features/stock-review.css" asp-append-version="true" />}
+        @if(controller == "Maintenance"){<link rel="stylesheet" href="~/css/features/maintenance.css" asp-append-version="true" />}
+        @if(controller == "Admin"){<link rel="stylesheet" href="~/css/features/administration.css" asp-append-version="true" />}
+        @if(controller is "Reports" or "Admin"){<link rel="stylesheet" href="~/css/features/reporting.css" asp-append-version="true" />}
+        <link rel="stylesheet" href="~/css/layouts/mobile.css" asp-append-version="true" />
+    </text>
+}
+    <link rel="stylesheet" href="~/css/components/feedback.css" asp-append-version="true" />
+@if (Model.Authentication)
+{
+        <script src="~/js/features/auth.js" asp-append-version="true" defer></script>
+}
+    <script src="~/js/core/form-state.js" asp-append-version="true" defer></script>
+@if (!Model.Authentication)
+{
+    <text>
+        <script src="~/js/layouts/workspace-navigation.js" asp-append-version="true" defer></script>
+        @if(controller == "Assets"){<script src="~/js/features/assets.js" asp-append-version="true" defer></script>}
+        @if(controller is "Catalog" or "Locations"){<script src="~/js/features/catalog-setup.js" asp-append-version="true" defer></script>}
+        @if(controller is "Assets" or "Catalog" or "Custody" or "Stock" or "StockReview" or "Admin" or "Locations"){<script src="~/js/components/entity-picker.js" asp-append-version="true" defer></script>}
+        @if(controller is "Requests" or "Stock" or "StockReview"){<script src="~/js/core/interaction-utils.js" asp-append-version="true" defer></script>}
+        @if(controller == "Requests"){<script src="~/js/features/request-editor.js" asp-append-version="true" defer></script>}
+        @if(controller == "Requests"){<script src="~/js/features/request-decision.js" asp-append-version="true" defer></script>}
+        @if(controller is "Assets" or "Custody" or "Maintenance"){<script src="~/js/components/tag-scanner.js" asp-append-version="true" defer></script>}
+        @if(controller == "Custody"){<script src="~/js/features/custody-inspection.js" asp-append-version="true" defer></script>}
+        @if(controller is "Stock" or "StockReview"){<script src="~/js/features/stock-transactions.js" asp-append-version="true" defer></script>}
+        @if(controller == "StockReview"){<script src="~/js/features/stock-review.js" asp-append-version="true" defer></script>}
+        @if(controller == "Maintenance"){<script src="~/js/features/maintenance.js" asp-append-version="true" defer></script>}
+        <script src="~/js/layouts/mobile-workspace.js" asp-append-version="true" defer></script>
+    </text>
+}
+    <script src="~/js/core/site.js" asp-append-version="true" defer></script>

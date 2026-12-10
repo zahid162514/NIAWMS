@@ -1,0 +1,11 @@
+@model WorkspaceNavigation
+@if(Model.ShowAccount){
+    <details class="workspace-account nav-disclosure">
+        <summary><span class="account-avatar"><partial name="_Icon" model='@("people")' /></span><span class="account-summary"><strong>@(User.Identity?.Name ?? "My account")</strong><small>@Model.RoleLabel</small></span><partial name="_Icon" model='@("chevron")' /></summary>
+        <nav aria-label="Account" class="account-menu">
+            <p class="account-menu-identity"><strong>@(User.Identity?.Name ?? "My account")</strong><small>@Model.RoleLabel</small></p>
+            <a class="nav-link" asp-controller="Account" asp-action="ChangePassword"><partial name="_Icon" model='@("security")' /><span>Password &amp; security</span></a>
+            <form asp-controller="Account" asp-action="Logout" method="post"><button class="nav-link sign-out" type="submit"><partial name="_Icon" model='@("signout")' /><span>Sign out</span></button></form>
+        </nav>
+    </details>
+}else if(Model.IsPreview){<span class="session-label preview-role">@Model.RoleLabel</span>}

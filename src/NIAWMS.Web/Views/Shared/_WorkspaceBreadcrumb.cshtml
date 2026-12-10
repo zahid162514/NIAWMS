@@ -1,0 +1,13 @@
+@model WorkspaceNavigation
+@{var title = ViewData["Title"]?.ToString() ?? "Workspace"; var active = Model.Active; var overview = Model.Overview;}
+<nav class="workspace-breadcrumb" aria-label="Workspace location">
+    <ol>
+        @if(overview != null && active?.Key != "overview"){
+            <li><a asp-controller="@overview.Controller" asp-action="@overview.Action">Workspace</a></li>
+        }
+        @if(active != null && Model.CurrentKey != active.Key && active.Key != "overview"){
+            <li><a asp-controller="@active.Controller" asp-action="@active.Action">@active.Label</a></li>
+        }
+        <li aria-current="page">@title</li>
+    </ol>
+</nav>

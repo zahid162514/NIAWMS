@@ -1,0 +1,15 @@
+@using NIAWMS.Application.Reporting
+@model ReportFilterProblem
+@{ViewData["Title"]="Check report filters";var s=Model.Search;var dated=s.Kind is ReportKind.Movements or ReportKind.Audit or ReportKind.AssetHistory;}
+<section class="panel report-recovery">
+    <h1>Check report filters</h1>
+    <div class="feedback feedback--error" role="alert"><p>@(Model.Code=="InvalidReportDates"?"Choose an end date after the start date, with a range of no more than 366 days and years from 2000 to 2100. The end date is exclusive.":"Choose a supported report, scope and sort. Search terms must be 100 characters or fewer.")</p></div>
+    <p>No report results were loaded. Reset the report filters or return to your workspace.</p>
+    @if(Model.Code=="InvalidReportDates" && Enum.IsDefined(s.Kind) && Enum.IsDefined(s.View)){
+        <a class="button button--primary" asp-action="Table" asp-route-kind="@s.Kind" asp-route-view="@s.View" asp-route-assetId="@s.AssetId">Reset report filters</a>
+    }
+    else if(Enum.IsDefined(s.Kind) && s.Kind!=ReportKind.AssetHistory){<a class="button button--primary" asp-action="Table" asp-route-kind="@s.Kind" asp-route-view="All">Open unfiltered report</a>}
+    @if(s.Kind==ReportKind.AssetHistory && s.AssetId is {} assetId && assetId!=Guid.Empty && Model.Code!="InvalidReportDates"){<a class="button button--primary" asp-action="Table" asp-route-kind="AssetHistory" asp-route-view="All" asp-route-assetId="@assetId">Reset asset history filters</a>}
+    <a class="button button--secondary" asp-controller="Home" asp-action="Index">Return to workspace</a>
+    @if(dated){<p class="field-help">Date filters use Asia/Dhaka (UTC+06:00).</p>}
+</section>

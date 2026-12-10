@@ -1,0 +1,19 @@
+@model ReviewEditor
+@{var input=Model.Input;var choice=Model.Invalid?ViewData.ModelState["Approve"]?.AttemptedValue:null;}
+<form method="post" asp-controller="StockReview" asp-action="@Model.Action" asp-route-id="@input.Id" class="identity-form review-editor" id="@Model.Prefix">
+<input type="hidden" name="Id" value="@input.Id" /><input type="hidden" name="Version" value="@input.Version" /><input type="hidden" name="OperationKey" value="@input.OperationKey" />
+@if(Model.Observed){<div class="field"><label for="@(Model.Prefix)CountedQuantity">Physical count (@Model.Unit), including zero</label><input id="@(Model.Prefix)CountedQuantity" name="CountedQuantity" type="number" min="0" max="999999999999999.999" inputmode="decimal" step="@(Model.Unit=="EA"?"1":"0.001")" value="@(input.CountedQuantity is {} q?StockPresentation.InputQuantity(q):null)" required aria-invalid="@(Model.Invalid?Html.Invalid("CountedQuantity"):null)" aria-describedby="@(Model.Prefix)CountedQuantity-error" />@Html.IdentityFieldError("CountedQuantity",Model.Prefix,Model.Invalid)</div>
+@if(Model.Expected is {} expected){<partial name="_ReviewLivePreview" model="@(new ReviewLivePreview(Model.Unit,expected,true))" />}}
+@if(Model.Decision){
+<fieldset class="review-decision" id="@(Model.Prefix)Approve" tabindex="-1" aria-describedby="@(Model.Prefix)Approve-error" aria-invalid="@(Model.Invalid?Html.Invalid("Approve"):null)"><legend>Choose an independent decision</legend>
+<label class="review-choice"><input type="radio" name="Approve" value="true" checked="@(choice=="true"&&!Model.BlockApproval)" disabled="@Model.BlockApproval" required /><span><strong>Approve &amp; post</strong><small>@(Model.BlockApproval?"Unavailable: snapshot is stale.":"Post the verified correction if server checks pass.")</small></span></label>
+<label class="review-choice"><input type="radio" name="Approve" value="false" checked="@(choice=="false")" required /><span><strong>Reject</strong><small>Record the decision without changing stock.</small></span></label>
+@Html.IdentityFieldError("Approve",Model.Prefix,Model.Invalid)
+</fieldset>}
+<div class="field"><label for="@(Model.Prefix)Reason">@(Model.Observed?"Observation reason":Model.Decision?"Review reason":"Cancellation / recount reason")</label><textarea id="@(Model.Prefix)Reason" name="Reason" rows="3" maxlength="500" required aria-invalid="@(Model.Invalid?Html.Invalid("Reason"):null)" aria-describedby="@(Model.Prefix)Reason-error">@input.Reason</textarea>@Html.IdentityFieldError("Reason",Model.Prefix,Model.Invalid)</div>
+<details class="review-technical"><summary>Transaction recovery details</summary><p class="field-help">The server checks current state, version and operation key.</p><code>@input.OperationKey</code></details>
+<div class="form-actions">@if(Model.Decision){<button class="button button--primary" type="submit" data-review-confirm>Confirm decision</button>}else{<button class="button @(Model.Observed?"button--primary":"button--danger")" type="submit">@(Model.Observed?"Submit count for review":"Cancel count")</button>}</div>
+</form>
+
+
+

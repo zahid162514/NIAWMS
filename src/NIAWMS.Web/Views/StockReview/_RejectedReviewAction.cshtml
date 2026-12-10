@@ -1,0 +1,3 @@
+@model RejectedReviewAction
+@{ var failed = Model.Input; }
+<section class="panel review-section"><h2>Original rejected action</h2><p>@failed.Reason</p>@if(Model.ShowDecision){<p>Attempted decision: @(failed.Approve?"Approve":"Reject")</p>}@if(failed.CountedQuantity is {} attempted){<p>Attempted observation: @StockPresentation.Quantity(attempted)</p>}<p class="field-help">The original action was not accepted. Reload the record before another action.</p><p class="field-help">Operation key: <code>@failed.OperationKey</code>. @Model.ReloadGuidance</p><input type="hidden" name="OperationKey" value="@failed.OperationKey" /><input type="hidden" name="Version" value="@failed.Version" /></section>

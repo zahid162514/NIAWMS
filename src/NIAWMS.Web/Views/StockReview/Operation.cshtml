@@ -1,0 +1,32 @@
+@model StockOperationPage
+@{var transfer=Model.Kind=="Transfer";var count=Model.Kind=="NewCount";var input=Model.Input;ViewData["Title"]=transfer?"Transfer stock":count?"Open physical count":"Propose adjustment";}
+<nav class="breadcrumbs" aria-label="Record path"><a asp-controller="Stock" asp-action="Index">Quantity stock</a><span aria-hidden="true">/</span><span aria-current="page">@ViewData["Title"]</span></nav>
+<div class="page-heading"><div><p class="eyebrow">Controlled stock operations</p><h1>@ViewData["Title"]</h1><p>@(transfer?"Move one quantity item between two locations in the same warehouse. Both legs post together.":count?"Pause physical movement for this item/bin before counting. Opening a snapshot does not change its stock quantity.":"Submit a signed correction for a different warehouse manager to review. Proposing does not change stock.")</p></div></div>
+<partial name="_StockTabs" />@{ ViewData["ValidationTargets"] = Model.Target is null ? new string[] { "ItemId", "LocationId" } : transfer ? new string[] { "ToId", "Quantity", "Reason" } : count ? new string[] { "Reason" } : new string[] { "Quantity", "Reason" }; }<partial name="_AssetValidation" />
+@if(Model.Target is null){
+<section class="panel stock-post"><h2>Choose item and @(transfer?"source location":"location")</h2><p class="field-help">Choose the item and location to continue. Up to 500 eligible choices are loaded.</p>
+<form method="get" asp-action="@Model.Kind" class="identity-form">
+@if(input.RelatedMovementId is not null){<input type="hidden" name="relatedMovementId" value="@input.RelatedMovementId" />}
+@if(transfer && input.ToId is not null){<input type="hidden" name="toId" value="@input.ToId" />}
+<div class="field"><label for="ItemId">Quantity item</label><select id="ItemId" data-entity-select name="itemId" required><option value="">Choose quantity item</option>@foreach(var item in Model.Lookups.Items){<option value="@item.Id" selected="@(item.Id==input.ItemId)">@item.Code · @item.Name (@item.Unit)</option>}</select></div>
+<div class="field"><label for="LocationId">@(transfer?"Source":"Count / adjustment") location</label><select id="LocationId" data-entity-select name="locationId" required><option value="">Choose location</option>@foreach(var location in Model.Lookups.Locations){<option value="@location.Id" selected="@(location.Id==input.LocationId)">@location.Code · @location.Name</option>}</select></div>
+<button class="button button--primary" type="submit">Continue</button></form></section>
+}else{
+<section class="panel stock-post @(transfer?"stock-transaction-editor":null)">
+<partial name="_StockContext" model='@(new StockContext(Model.Target, "Selected target", false))' />
+@if(Model.RelatedReference is not null){<p class="feedback">Related posted movement: <a asp-controller="Stock" asp-action="Movement" asp-route-id="@input.RelatedMovementId">@Model.RelatedReference</a></p>}
+<form method="post" asp-action="@Model.Kind" class="identity-form @(transfer?"stock-transaction-form":null)">
+<input type="hidden" name="ItemId" value="@input.ItemId" /><input type="hidden" name="LocationId" value="@input.LocationId" /><input type="hidden" name="OperationKey" value="@input.OperationKey" /><input type="hidden" name="RelatedMovementId" value="@input.RelatedMovementId" />
+@if(transfer){
+<div class="field"><label for="ToId">Destination location</label><select id="ToId" data-entity-select name="ToId" required aria-invalid="@Html.Invalid("ToId")" aria-describedby="ToId-error"><option value="">Choose a different location</option>@foreach(var l in Model.Lookups.Locations.Where(l=>l.Id!=input.LocationId)){<option value="@l.Id" selected="@(input.ToId==l.Id)">@l.Code · @l.Name</option>}</select>@Html.IdentityFieldError("ToId","",true)</div>
+}
+@if(!count){
+<div class="field"><label for="Quantity">@(transfer?"Quantity":"Signed delta") (@Model.Target.Item.Unit)</label><input id="Quantity" name="Quantity" type="number" max="999999999999999.999" inputmode="decimal" step="@(Model.Target.Item.Unit=="EA"?"1":"0.001")" min="@(transfer?(Model.Target.Item.Unit=="EA"?"1":"0.001"):null)" value="@(input.Quantity is {} q?StockPresentation.InputQuantity(q):null)" required aria-invalid="@Html.Invalid("Quantity")" aria-describedby="quantity-help Quantity-error" /><p id="quantity-help" class="field-help">@(transfer?"Positive quantity to subtract at source and add at destination.":"Positive adds stock; negative removes stock after independent review. Zero is not a correction.")</p>@Html.IdentityFieldError("Quantity","",true)</div>
+@if(transfer){<partial name="~/Views/Stock/_BalancePreview.cshtml" model="@(new StockBalancePreview(Model.Target,"transfer"))" />}else{<partial name="_ReviewLivePreview" model="@(new ReviewLivePreview(Model.Target.Item.Unit ?? "",Model.Target.Balance,false))" />}
+<div class="field"><label for="Reason">Reason</label><textarea id="Reason" name="Reason" rows="3" maxlength="500" required aria-invalid="@Html.Invalid("Reason")" aria-describedby="Reason-error">@input.Reason</textarea>@Html.IdentityFieldError("Reason","",true)</div>
+}
+<div class="feedback stock-review"><h2>Review before continuing</h2><p>@(transfer?"The selected source, destination and fixed unit define this transfer. Stock is rechecked when posted.":count?"The server will capture current quantity and rowversion. Record your physical observation next, then request independent review. The system cannot detect unrecorded physical movements.":"The signed delta and reason become immutable submitted facts. A different warehouse manager decides whether to post against current stock.")</p><details><summary>Transaction recovery details</summary><p class="field-help">Keep the same operation key and information for a retry.</p><code>@input.OperationKey</code></details></div>
+<div class="form-actions"><button class="button button--primary" type="submit">@(transfer?"Post transfer":count?"Capture count snapshot":"Submit adjustment for review")</button><a asp-controller="Stock" asp-action="Index" class="text-link">Return to balances</a></div>
+</form></section>
+}
+

@@ -1,0 +1,169 @@
+﻿{
+    "recorded_date":  "2026-12-10",
+    "status":  "SEEDED_LOCAL_APP_RUNNING",
+    "release_accepted":  false,
+    "implementation_inventory_sha256":  "9aeca0ad9b6fc9ceb68053708dc3bc09645e048345ac8dc6fbafa55318782f34",
+    "implementation_inventory_files":  472,
+    "implementation_inventory_evidence":  "artifacts/quality/seed-candidate-files.json",
+    "owner_authorization":  [
+                                "Substantial synthetic seed in local development database",
+                                "Run and correct project errors",
+                                "Temporary current Windows SQL operator account for localhost synthetic demo only",
+                                "Windows localhost HTTPS certificate trust confirmed by owner"
+                            ],
+    "sdk":  "10.0.405",
+    "runtime_and_ef":  "10.0.16",
+    "new_ef_migrations":  0,
+    "unchanged_migration_source_files":  17,
+    "database":  "Niawms_Development",
+    "seed_tool":  "tools/NIAWMS.DevelopmentData",
+    "counts":  {
+                   "accounts":  17,
+                   "departments":  6,
+                   "employees":  48,
+                   "categories":  8,
+                   "warehouses":  1,
+                   "bins":  16,
+                   "catalogItems":  32,
+                   "assets":  240,
+                   "stockBalances":  64,
+                   "stockMovements":  225,
+                   "requests":  84,
+                   "custodies":  24,
+                   "openCustodies":  12,
+                   "returns":  12,
+                   "faults":  18,
+                   "counts":  16,
+                   "adjustments":  16,
+                   "auditEvents":  1000,
+                   "operationReceipts":  549
+               },
+    "reconciliation":  {
+                           "AsOfUtc":  "2026-12-10T10:39:04.7004006+00:00",
+                           "BalanceMismatches":  0,
+                           "DuplicateOpenCustody":  0,
+                           "CheckoutMismatches":  0,
+                           "TransferMismatches":  0,
+                           "IsClean":  true
+                       },
+    "request_states":  [
+                           {
+                               "state":  "Approved",
+                               "count":  12
+                           },
+                           {
+                               "state":  "Cancelled",
+                               "count":  12
+                           },
+                           {
+                               "state":  "Closed",
+                               "count":  12
+                           },
+                           {
+                               "state":  "Draft",
+                               "count":  12
+                           },
+                           {
+                               "state":  "Issued",
+                               "count":  12
+                           },
+                           {
+                               "state":  "Rejected",
+                               "count":  12
+                           },
+                           {
+                               "state":  "Submitted",
+                               "count":  12
+                           }
+                       ],
+    "seed_replay_counts_unchanged":  true,
+    "remote_server_refused":  true,
+    "nondevelopment_database_refused":  true,
+    "redirected_credential_output_refused":  true,
+    "credentials":  "Generated individually; Windows DPAPI CurrentUser outside repository; no plaintext export",
+    "tests":  {
+                  "command":  "scripts/build/validate.ps1 with fresh allowlisted isolated SQL target",
+                  "reports":  "artifacts/test-results/ef0d0d5b9d7348f08a6e2ad08a931811/",
+                  "projects":  [
+                                   {
+                                       "project":  "Domain",
+                                       "total":  83,
+                                       "passed":  83,
+                                       "failed":  0,
+                                       "skipped":  0
+                                   },
+                                   {
+                                       "project":  "Application",
+                                       "total":  172,
+                                       "passed":  172,
+                                       "failed":  0,
+                                       "skipped":  0
+                                   },
+                                   {
+                                       "project":  "Web",
+                                       "total":  330,
+                                       "passed":  330,
+                                       "failed":  0,
+                                       "skipped":  0
+                                   },
+                                   {
+                                       "project":  "Integration",
+                                       "total":  8,
+                                       "passed":  8,
+                                       "failed":  0,
+                                       "skipped":  0
+                                   }
+                               ],
+                  "total":  593,
+                  "failed":  0,
+                  "skipped":  0
+              },
+    "source_checks":  {
+                          "suites":  23,
+                          "all_requested_passed":  true,
+                          "assertions":  1133,
+                          "evidence":  "artifacts/quality/seed-source-results.json"
+                      },
+    "real_app_browser":  {
+                             "passed":  123,
+                             "failed":  0,
+                             "real_roles":  6,
+                             "evidence":  "artifacts/quality/development-app-smoke.json"
+                         },
+    "https":  {
+                  "CertificateTrusted":  true,
+                  "TlsValidationBypassed":  false,
+                  "HealthStatus":  200,
+                  "LoginStatus":  200,
+                  "HealthBody":  "{\"status\":\"alive\"}"
+              },
+    "app":  {
+                "origin":  "https://localhost:7243",
+                "process_id":  19272,
+                "running":  true,
+                "bound_addresses":  [
+                                        "127.0.0.1",
+                                        "::1"
+                                    ],
+                "http_redirect_port":  5243,
+                "https_port":  7243,
+                "restricted_pilot_identity_provisioned":  false,
+                "current_operator_exception":  "Owner authorized localhost synthetic testing only; never pilot/network deployment",
+                "stop_restart_verified":  true,
+                "occupied_port_refused":  true,
+                "web_assembly_sha256":  "59b94e6f792fbac5bc5a0f99ec2aba6f0b1c80bcc0bc9daf24b400f71f5abefc"
+            },
+    "dependency_scan":  {
+                            "projects":  11,
+                            "vulnerable_packages_reported":  0,
+                            "evidence":  "artifacts/quality/seed-dependency-vulnerabilities.json"
+                        },
+    "unhandled_app_exceptions_recorded":  0,
+    "remaining":  [
+                      "Restricted runtime identity, serviced SQL and real pilot configuration",
+                      "Approved real pilot data, named owners/role assignments",
+                      "Scheduled off-PC backup, isolated restore and tested rollback",
+                      "Physical devices/accessibility/load, named UAT and remaining G/L gates"
+                  ],
+    "report":  "checkpoint07-seeded-app.md"
+}

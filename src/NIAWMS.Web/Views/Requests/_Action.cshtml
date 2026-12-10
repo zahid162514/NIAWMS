@@ -1,0 +1,17 @@
+@model RequestEditor
+@{var i=Model.Input;var decision=Model.Action=="Decide";}
+<form method="post" asp-action="@Model.Action" asp-route-id="@Model.Id" class="identity-form review-editor request-decision" data-request-decision="@(decision?"true":"false")">
+    <input type="hidden" name="Version" value="@i.Version" /><input type="hidden" name="OperationKey" value="@i.OperationKey" />
+    @if(decision){
+        <fieldset class="request-choice" id="@(Model.Prefix)Approve" tabindex="-1" aria-describedby="@(Model.Prefix)Approve-error" aria-invalid="@(Model.Invalid?Html.Invalid("Approve"):null)"><legend>Choose a decision</legend>
+            <label class="request-asset-option"><input type="radio" name="Approve" value="true" checked="@(i.Approve==true)" required /><span><strong>Approve request</strong><small>Grant permission for physical handover checks.</small></span></label>
+            <label class="request-asset-option"><input type="radio" name="Approve" value="false" checked="@(i.Approve==false)" required /><span><strong>Reject request</strong><small>End this request and record the reason.</small></span></label>
+            @Html.IdentityFieldError("Approve",Model.Prefix,Model.Invalid)
+        </fieldset>
+    }
+    @if(Model.Action!="Submit"){
+        <div class="field"><label for="@(Model.Prefix)Reason" data-decision-label>@(Model.Action=="Cancel"?"Cancellation reason":"Review reason (required for rejection)")</label><textarea id="@(Model.Prefix)Reason" name="Reason" rows="4" maxlength="500" required="@(Model.Action=="Cancel")" aria-describedby="@(Model.Prefix)Reason-error @(Model.Prefix)reason-help" aria-invalid="@(Model.Invalid?Html.Invalid("Reason"):null)">@i.Reason</textarea><p id="@(Model.Prefix)reason-help" class="field-help">@(decision?"Required for rejection; optional for approval. The decision and reason become part of the record.":"Explain why the request is no longer needed.")</p>@Html.IdentityFieldError("Reason",Model.Prefix,Model.Invalid)</div>
+    }
+    @if(decision){<p class="request-decision-review" role="status" data-decision-summary>Choose a decision, then confirm it below.</p>}
+    <div class="form-actions"><button type="submit" data-decision-submit class="button @(Model.Action=="Cancel"?"button--danger":"button--primary")">@(decision?"Confirm decision":Model.Action=="Submit"?"Confirm & submit for approval":"Confirm cancellation")</button></div>
+</form>

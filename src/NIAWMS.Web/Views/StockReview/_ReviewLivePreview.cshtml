@@ -1,0 +1,11 @@
+@model ReviewLivePreview
+<div class="review-preview" data-review-preview data-unit="@Model.Unit" data-balance="@StockPresentation.InputQuantity(Model.Balance)" data-mode="@(Model.Count?"count":"adjustment")">
+    <h3>@(Model.Count?"Observation preview":"Proposed correction preview")</h3>
+    <div class="review-metrics">
+        <div><span>@(Model.Count?"Snapshot expected":"Current stock")</span><strong>@StockPresentation.Quantity(Model.Balance) @Model.Unit</strong></div>
+        <div><span>@(Model.Count?"Observed":"Signed change")</span><strong data-review-entered>—</strong></div>
+        <div><span>@(Model.Count?"Variance":"Estimated after approval")</span><strong data-review-result>—</strong></div>
+    </div>
+    <p class="field-help" role="status" data-review-message>Enter a quantity to preview the difference. Without JavaScript, the saved review will show the recorded facts.</p>
+    <p class="field-help">No stock has changed. The server validates all quantities and decisions.</p>
+</div>

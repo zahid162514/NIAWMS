@@ -1,0 +1,12 @@
+using NIAWMS.Application.Common.Pagination;
+using NIAWMS.Application.Catalog;
+using NIAWMS.Application.Inventory;
+using NIAWMS.Domain.Catalog;
+using NIAWMS.Domain.EquipmentOperations;
+using NIAWMS.Domain.Maintenance;
+namespace NIAWMS.Application.Maintenance;
+public sealed record MaintenanceScope(Guid UserId,Guid EmployeeId,Guid DepartmentId,bool All,bool Department);
+public sealed record FaultSearch(int Page=1,bool IncludeClosed=false,Guid? AssetId=null);
+public sealed record FaultRow(Guid Id,Guid AssetId,string Asset,string Description,TicketState State,DateTimeOffset ReportedUtc,ServiceStatus ServiceStatus);
+public sealed record MaintenanceAsset(Asset Asset,string Item,Guid? CustodyId,string? Custodian,int VisibleOpenFaults,bool CanReport,bool CanWork,bool CanManage,IReadOnlyList<ServiceAction> Actions);
+public sealed record FaultDetails(MaintenanceTicket Ticket,MaintenanceAsset Context,IReadOnlyList<ServiceAction> Actions);

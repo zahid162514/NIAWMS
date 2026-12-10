@@ -1,0 +1,5 @@
+@model EmptyMessage
+<div class="empty-message" data-empty-kind="@Model.Kind">
+    <div class="empty-symbol" aria-hidden="true"><partial name="_Icon" model='@(Model.Kind=="complete"?"review":Model.Kind=="first-use"?"catalog":"find")' /></div>
+    <h2>@Model.Title</h2><p>@Model.Description</p>
+</div>

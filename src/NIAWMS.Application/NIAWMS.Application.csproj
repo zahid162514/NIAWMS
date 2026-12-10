@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../NIAWMS.Domain/NIAWMS.Domain.csproj" /></ItemGroup></Project>

@@ -1,0 +1,51 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var workspace = (User.Identity?.IsAuthenticated == true || Context.Items["PresentationSample"] is true) && controller != "Account";
+    var navigation = WorkspaceNavigation.Create(User, controller, ViewContext.RouteData.Values["action"]?.ToString(),
+        Context.Items["SyntheticPreview"] is true, Context.Items["PresentationSample"] is true,
+        Context.Request.Query["kind"].ToString(), Context.Request.Method == "GET");
+    var pageTitle = ViewData["Title"]?.ToString() ?? controller ?? "Workspace";
+    var home = Context.Items["SyntheticPreview"] is true ? "/preview" : Url.Action("Index", "Home");
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <partial name="_PageHead" model='@(new PageHead(pageTitle, false, !ViewData.ModelState.IsValid))' />
+</head>
+<body class="@(workspace ? "workspace" : "public-shell")">
+<a class="skip" href="#main">Skip to content</a>
+<partial name="_PreviewBanner" />
+<div class="shell-grid">
+@if(workspace){
+    <aside class="sidebar no-print" id="workspace-sidebar">
+        <a class="brand" href="@home"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-copy">NIAWMS<small>Nagorik TV</small></span></a>
+        <nav aria-label="Main navigation" class="sidebar-navigation"><partial name="_Navigation" model="navigation" /></nav>
+        <p class="sidebar-note">Nagorik TV · Operations</p>
+    </aside>
+}
+<div class="shell-body">
+    <header class="topbar no-print">
+        <a class="brand compact-brand" href="@home"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-copy">NIAWMS<small>Nagorik TV</small></span></a>
+        @if(workspace){
+            <button type="button" class="button button--secondary button--icon sidebar-toggle" data-sidebar-toggle aria-controls="workspace-sidebar" aria-expanded="true" aria-label="Collapse navigation" hidden><partial name="_Icon" model='@("menu")' /></button>
+            <partial name="_WorkspaceBreadcrumb" model="navigation" />
+            <div class="topbar-actions">
+                @if(navigation.CanFind){<a class="global-lookup" aria-label="Find equipment" asp-controller="Assets" asp-action="Find"><partial name="_Icon" model='@("find")' /><span>Find equipment</span></a>}
+                @if(navigation.Destinations.Count > 0){<details class="tablet-menu nav-disclosure"><summary><partial name="_Icon" model='@("menu")' /><span>Menu</span></summary><nav aria-label="Tablet navigation"><partial name="_Navigation" model="navigation" /></nav></details>}
+                <partial name="_WorkspaceAccount" model="navigation" />
+            </div>
+        }else{<p class="session-label">Asset &amp; warehouse management</p>}
+    </header>
+    <main id="main" tabindex="-1" class="page-content inventory-pages">@if(Context.Items["PresentationSample"] is true){<fieldset disabled class="sample-fields">@RenderBody()</fieldset>}else{@RenderBody()}</main>
+    <footer class="workspace-footer no-print">NIAWMS <span>·</span> Nagorik asset &amp; warehouse management</footer>
+</div>
+</div>
+@if(workspace && navigation.Mobile.Count > 0){
+    <nav class="mobile-nav no-print mobile-nav--@(navigation.Mobile.Count + 1)" aria-label="Mobile navigation">
+        @foreach(var item in navigation.Mobile){
+            <a asp-controller="@item.Controller" asp-action="@item.Action" class="@(navigation.IsActive(item) ? "is-active" : null)" aria-current="@navigation.AriaCurrent(item)"><partial name="_Icon" model="@item.Icon" /><span>@(item.MobileLabel ?? item.Label)</span></a>
+        }
+        <details class="mobile-more nav-disclosure @(navigation.Active != null && !navigation.HasMobileActive ? "is-active" : null)"><summary><partial name="_Icon" model='@("menu")' /><span>More</span></summary><nav aria-label="More destinations"><partial name="_Navigation" model="navigation" /></nav></details>
+    </nav>
+}
+</body></html>

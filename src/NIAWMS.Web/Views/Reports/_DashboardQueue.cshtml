@@ -1,0 +1,16 @@
+@using NIAWMS.Application.Reporting
+@model DashboardQueue
+@{var card=Model.Card;var reportPage=Model.Page;var destination=DashboardPresentation.Destination(card);var titleId=$"queue-{card.Kind}-{card.View}";}
+<section class="ops-queue panel" aria-labelledby="@titleId">
+    <header class="ops-queue-heading"><div><h3 id="@titleId">@card.Label</h3><p>@DashboardPresentation.Hint(card)</p></div><span class="ops-queue-count" aria-label="@reportPage.Data.Total matching records">@reportPage.Data.Total</span></header>
+    @if(reportPage.Data.Rows.Count==0){<div class="ops-queue-empty"><partial name="_Icon" model='@("review")' /><p>@DashboardPresentation.Empty(card)</p></div>}
+    else{
+        <ul class="ops-queue-list">
+        @foreach(var row in reportPage.Data.Rows){
+            var overdue=card.View==ReportView.Overdue || (card.Kind==ReportKind.Assignments && row.AtUtc is {} due && due<reportPage.Query.AsOfUtc && row.Status=="Open");
+            <li><div><a asp-controller="@ReportPresentation.Controller(card.Kind)" asp-action="@ReportPresentation.Action(card.Kind)" asp-route-id="@row.Id">@row.Title</a><p>@row.Detail</p></div><div class="ops-row-state"><span class="status @(overdue?"status--danger":ReportPresentation.Tone(row.Status))">@(overdue?"Overdue":ReportPresentation.Label(row.Status))</span>@if(row.AtUtc is {} at){<time datetime="@at.ToString("O")">@DashboardPresentation.DateLabel(card.Kind) · @RequestPresentation.Local(at)</time>}</div></li>
+        }
+        </ul>
+    }
+    <footer class="ops-queue-footer"><span>Showing @reportPage.Data.Rows.Count of @reportPage.Data.Total</span><a class="text-link" asp-controller="@destination.Controller" asp-action="@destination.Action" asp-all-route-data="destination.Route">View all<span class="sr-only"> @card.Label</span> →</a></footer>
+</section>
